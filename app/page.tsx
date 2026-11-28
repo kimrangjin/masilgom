@@ -1,5 +1,6 @@
 import { createClient } from '@/lib/supabase/server'
 import { Product } from '@/lib/types'
+import Image from 'next/image'
 import ProductSection from '@/components/ProductSection'
 import RequestForm from '@/components/RequestForm'
 import FAQ from '@/components/FAQ'
@@ -17,7 +18,6 @@ export default async function Home() {
     .order('vote_count', { ascending: false })
 
   const products: Product[] = (data as Product[]) || []
-  const topProduct = products[0] || null
 
   return (
     <div>
@@ -61,41 +61,17 @@ export default async function Home() {
               </div>
             </div>
 
-            {/* 오른쪽: 가장 뜨거운 요청 카드 */}
-            {topProduct && (
-              <div className="w-full md:w-72 flex-shrink-0 rounded-[20px] p-5" style={{background:'rgba(255,255,255,0.08)'}}>
-                <div className="flex items-center justify-between mb-3">
-                  <span className="text-xs font-bold" style={{color:'#f2b866'}}>지금 가장 뜨거운 요청</span>
-                  <span className="text-[10px]" style={{color:'#6a8a7a'}}>시안용 예시 데이터</span>
-                </div>
-                <p className="font-bold text-white mb-1">{topProduct.name}</p>
-                {(topProduct.summary || topProduct.description) && (
-                  <p className="text-xs mb-3 leading-relaxed line-clamp-2" style={{color:'#8aad9d'}}>
-                    {topProduct.summary || topProduct.description}
-                  </p>
-                )}
-                <div className="mb-2">
-                  <div className="w-full h-1.5 rounded-full overflow-hidden" style={{background:'rgba(255,255,255,0.15)'}}>
-                    <div
-                      className="h-full rounded-full"
-                      style={{
-                        width:`${Math.min(Math.round((topProduct.vote_count / Math.max(topProduct.goal_votes, 1)) * 100), 100)}%`,
-                        background:'#e8a33d',
-                      }}
-                    />
-                  </div>
-                </div>
-                <div className="flex items-center justify-between text-xs">
-                  <span style={{color:'#8aad9d'}}>목표 {topProduct.goal_votes}명 달성!</span>
-                  <span className="font-bold text-white">{topProduct.vote_count.toLocaleString()}명 참여</span>
-                </div>
-                {topProduct.vote_count >= topProduct.goal_votes && (
-                  <p className="mt-3 text-xs leading-relaxed" style={{color:'#8aad9d'}}>
-                    목표 인원이 모여 제조사 협의를 시작했어요. 확정되면 카카오톡으로 가장 먼저 알려드립니다.
-                  </p>
-                )}
-              </div>
-            )}
+            {/* 오른쪽: 마실곰 캐릭터 */}
+            <div className="hidden md:flex flex-shrink-0 items-end justify-center w-72 relative">
+              <Image
+                src="/hero-bear.webp"
+                alt="마실곰 캐릭터"
+                width={320}
+                height={380}
+                className="object-contain drop-shadow-2xl"
+                priority
+              />
+            </div>
           </div>
         </div>
       </section>
