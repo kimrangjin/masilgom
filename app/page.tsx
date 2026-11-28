@@ -63,14 +63,14 @@ export default async function Home() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center justify-center gap-2 h-[48px] px-6 rounded-btn font-bold text-sm transition-opacity hover:opacity-80"
-                  style={{background:'rgba(255,255,255,0.12)', color:'white', border:'1.5px solid rgba(255,255,255,0.25)'}}
+                  style={{background:'linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%)', color:'white'}}
                 >
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                     <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
                     <circle cx="12" cy="12" r="4"/>
-                    <circle cx="17.5" cy="6.5" r="1" fill="white" stroke="none"/>
+                    <circle cx="17.5" cy="6.5" r="1.2" fill="white" stroke="none"/>
                   </svg>
-                  인스타그램
+                  마실곰 Instagram
                 </a>
               </div>
             </div>
