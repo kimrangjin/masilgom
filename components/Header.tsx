@@ -2,10 +2,9 @@ import Link from 'next/link'
 import Image from 'next/image'
 
 const NAV_LINKS = [
-  { href: '#vote',         label: '소싱 투표' },
-  { href: '#how-it-works', label: '이용 방법' },
-  { href: '#request',      label: '상품 요청' },
-  { href: '#faq',          label: '자주 묻는 질문' },
+  { href: '#vote',    label: '소싱 투표' },
+  { href: '#request', label: '상품 요청' },
+  { href: '#faq',     label: '자주 묻는 질문' },
 ]
 
 export default function Header() {
