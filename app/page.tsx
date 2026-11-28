@@ -28,7 +28,7 @@ export default async function Home() {
             {/* 왼쪽: 텍스트 + 버튼 */}
             <div className="flex-1 py-10 md:py-12 md:pr-10 flex flex-col justify-center">
               <p className="text-xs font-bold tracking-widest uppercase mb-3" style={{color:'#e8a33d'}}>
-                MASILGOM · SNS 공동구매 중개
+                MASILGOM · SNS 공동구매 중개 에이전트
               </p>
               <h1 className="text-4xl md:text-5xl leading-tight mb-4 text-white">
                 투표로 시작되는 공동구매,<br />
