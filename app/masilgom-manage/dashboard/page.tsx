@@ -52,6 +52,9 @@ export default function AdminDashboardPage() {
         <div>
           <h1 className="text-2xl font-bold" style={{color:'#183328'}}>관리자 대시보드</h1>
           <p className="text-sm mt-1" style={{color:'#4d5f55'}}>상품을 추가하고 소싱 상태를 관리하세요.</p>
+          <a href="/masilgom-manage/proposals" className="inline-block mt-2 text-xs font-bold px-3 py-1 rounded-full" style={{background:'#fff8ec', color:'#183328', border:'1px solid #eadcc2'}}>
+            📋 브랜드 제안서 보기
+          </a>
         </div>
         <button
           onClick={handleLogout}
