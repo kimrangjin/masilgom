@@ -33,10 +33,10 @@ export default function VoteCompleteModal({ productName, kakaoUrl, onClose }: Vo
             목표 인원이 모이면 제조사 협의를 시작합니다.
           </p>
 
-          {/* 카카오 유도 박스 */}
+          {/* 오픈카톡 유도 박스 */}
           <div className="rounded-[16px] p-4 mb-5" style={{background:'#fee9a8'}}>
-            <p className="font-bold text-sm mb-1" style={{color:'#5a3500'}}>공구가 열리면 카톡으로 알려드릴까요?</p>
-            <p className="text-xs" style={{color:'#7a5c00'}}>채널을 추가하면 오픈 일정 · 공구가 · 마감 임박 소식을 가장 먼저 알려드려요.</p>
+            <p className="font-bold text-sm mb-1" style={{color:'#5a3500'}}>🎉 오픈카톡방에서 함께 공구 준비해요!</p>
+            <p className="text-xs" style={{color:'#7a5c00'}}>333명이 모이면 바로 공구 추진! 오픈카톡방에 입장해서 소식을 가장 먼저 받아보세요.</p>
           </div>
 
           {/* 주 버튼 */}
@@ -50,7 +50,7 @@ export default function VoteCompleteModal({ productName, kakaoUrl, onClose }: Vo
             <svg width="18" height="18" viewBox="0 0 24 24" fill="#191600">
               <path d="M12 3C6.477 3 2 6.701 2 11.249c0 2.916 1.878 5.482 4.717 6.993L5.6 21.5a.5.5 0 00.73.544l4.14-2.75A11.9 11.9 0 0012 19.5c5.523 0 10-3.701 10-8.251S17.523 3 12 3z"/>
             </svg>
-            카카오톡으로 오픈 알림 받기
+            오픈카톡방 입장하기
           </a>
 
           {/* 보조 링크 */}

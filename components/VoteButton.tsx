@@ -100,6 +100,14 @@ export default function VoteButton({
 
   return (
     <div className="flex flex-col gap-3">
+      {/* 333표 달성 배너 */}
+      {isGoalReached && (
+        <div className="rounded-xl px-3 py-2.5 text-center" style={{background:'#183328'}}>
+          <p className="text-xs font-bold" style={{color:'#f2b866'}}>🎉 목표 달성! 공구 추진 예정</p>
+          <p className="text-xs mt-0.5" style={{color:'#8aad9d'}}>곧 공구 일정을 안내드릴게요.</p>
+        </div>
+      )}
+
       {/* 진행률 바 */}
       <div>
         <div className="w-full h-1.5 rounded-full overflow-hidden" style={{background:'#eadcc2'}}>
