@@ -24,9 +24,9 @@ export default async function Home() {
       {/* ━━━━━━ 히어로 ━━━━━━ */}
       <section style={{background:'#183328'}} className="overflow-hidden">
         <div className="container-main">
-          <div className="flex flex-col md:flex-row items-end gap-8 md:gap-12 pt-10 md:pt-12">
+          <div className="flex flex-col md:flex-row items-stretch">
             {/* 왼쪽: 텍스트 + 버튼 */}
-            <div className="flex-1 pb-10 md:pb-12">
+            <div className="flex-1 py-10 md:py-12 md:pr-10 flex flex-col justify-center">
               <p className="text-xs font-bold tracking-widest uppercase mb-3" style={{color:'#e8a33d'}}>
                 MASILGOM MARKET · 수요 기반 공동구매
               </p>
@@ -61,17 +61,13 @@ export default async function Home() {
               </div>
             </div>
 
-            {/* 오른쪽: 마실곰 캐릭터 (하단 정렬, 가장자리 페이드) */}
-            <div className="hidden md:block flex-shrink-0 w-56 relative" style={{height:'260px'}}>
+            {/* 오른쪽: 마실곰 캐릭터 (섹션 높이 꽉 채움) */}
+            <div className="hidden md:block flex-shrink-0 w-72 relative self-stretch" style={{minHeight:'280px'}}>
               <Image
                 src="/hero-bear.webp"
                 alt="마실곰 캐릭터"
                 fill
                 className="object-contain object-bottom"
-                style={{
-                  maskImage: 'radial-gradient(ellipse 85% 92% at 52% 52%, black 60%, transparent 100%)',
-                  WebkitMaskImage: 'radial-gradient(ellipse 85% 92% at 52% 52%, black 60%, transparent 100%)',
-                }}
                 priority
               />
             </div>
