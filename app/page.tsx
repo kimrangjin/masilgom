@@ -28,15 +28,14 @@ export default async function Home() {
             {/* 왼쪽: 텍스트 + 버튼 */}
             <div className="flex-1 py-10 md:py-12 md:pr-10 flex flex-col justify-center">
               <p className="text-xs font-bold tracking-widest uppercase mb-3" style={{color:'#e8a33d'}}>
-                MASILGOM MARKET · 수요 기반 공동구매
+                MASILGOM · SNS 공동구매 중개
               </p>
               <h1 className="text-4xl md:text-5xl leading-tight mb-4 text-white">
-                갖고 싶은 상품에 투표하세요,<br />
-                마실곰의 <span style={{color:'#f2b866'}}>꿀템</span>으로 만나요.
+                투표로 시작되는 공동구매,<br />
+                마실곰 <span style={{color:'#f2b866'}}>꿀템</span>으로 만나요!
               </h1>
               <p className="text-sm md:text-base leading-relaxed mb-7" style={{color:'#8aad9d'}}>
-                원하는 상품에 한 표를 눌러주세요. 수요가 모이면 마실곰이 제조사·브랜드와 직접 협의해,<br className="hidden md:inline" />
-                가격과 조건을 갖춘 공동구매로 열어드립니다.
+                브랜드와 협업해 공구를 열어드려요.
               </p>
               <div className="flex flex-col sm:flex-row gap-3 flex-wrap">
                 <a
