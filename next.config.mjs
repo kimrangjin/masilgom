@@ -9,6 +9,20 @@ const nextConfig = {
       },
     ],
   },
+  async redirects() {
+    return [
+      {
+        source: '/admin',
+        destination: '/masilgom-manage',
+        permanent: true,
+      },
+      {
+        source: '/admin/dashboard/:path*',
+        destination: '/masilgom-manage/dashboard/:path*',
+        permanent: true,
+      },
+    ]
+  },
 };
 
 export default nextConfig;
