@@ -31,8 +31,8 @@ export default async function Home() {
                 MASILGOM · SNS 공동구매 중개 에이전트
               </p>
               <h1 className="text-4xl md:text-5xl leading-tight mb-4 text-white">
-                투표로 시작되는 공동구매,<br />
-                마실곰 <span style={{color:'#f2b866'}}>꿀템</span>으로 만나요!
+                투표로 만나는 공동구매,<br />
+                마실곰 <span style={{color:'#f2b866'}}>꿀템</span>으로 찾아와요!
               </h1>
               <p className="text-sm md:text-base leading-relaxed mb-7" style={{color:'#8aad9d'}}>
                 브랜드와 협업해 공구를 열어드려요.
