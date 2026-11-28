@@ -36,7 +36,12 @@ export default function ProductSection({ products, kakaoUrl }: ProductSectionPro
         <div className="mb-8">
           <p className="text-xs font-bold tracking-widest uppercase mb-2" style={{color:'#e8a33d'}}>PICK YOUR ITEM</p>
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <h2 className="text-3xl" style={{color:'#183328'}}>어떤 꿀템으로 공구할까요?</h2>
+            <div>
+              <h2 className="text-3xl mb-2" style={{color:'#183328'}}>어떤 꿀템으로 공구할까요?</h2>
+              <span className="inline-flex items-center gap-1 text-xs font-bold px-3 py-1.5 rounded-full" style={{background:'#fff3cd', color:'#7a5c00'}}>
+                🔥 333표 모이면 바로 공구 추진!
+              </span>
+            </div>
             <select
               value={sort}
               onChange={(e) => setSort(e.target.value as 'votes' | 'newest')}
@@ -47,6 +52,7 @@ export default function ProductSection({ products, kakaoUrl }: ProductSectionPro
               <option value="newest">최신순</option>
             </select>
           </div>
+
         </div>
 
         {/* 필터 칩 */}
