@@ -41,14 +41,15 @@ export default function ProductForm({ onSuccess }: ProductFormProps) {
       if (imageFile) {
         const supabase = createClient()
         const fileName = `${Date.now()}-${imageFile.name.replace(/[^a-zA-Z0-9.]/g, '_')}`
+        const BUCKET = process.env.NEXT_PUBLIC_STORAGE_BUCKET || 'product-images'
         const { error: uploadError } = await supabase.storage
-          .from('product-images')
+          .from(BUCKET)
           .upload(fileName, imageFile)
 
         if (uploadError) throw new Error('이미지 업로드 실패: ' + uploadError.message)
 
         const { data: urlData } = supabase.storage
-          .from('product-images')
+          .from(BUCKET)
           .getPublicUrl(fileName)
 
         image_url = urlData.publicUrl

@@ -80,9 +80,9 @@ export default function VoteButton({ productId, status, initialVoteCount }: Vote
           disabled={isEnded || hasVoted || isLoading}
           className={`text-sm font-medium px-4 py-2 rounded-full transition-all ${
             isEnded
-              ? 'bg-gray-100 text-gray-400 cursor-not-allowed'
+              ? 'bg-secondary text-gray-400 cursor-not-allowed'
               : hasVoted
-              ? 'bg-green/10 text-green cursor-default'
+              ? 'bg-secondary text-green cursor-default'
               : 'bg-green hover:bg-green-dark text-white active:scale-95'
           }`}
         >

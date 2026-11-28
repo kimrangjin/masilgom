@@ -1,20 +1,30 @@
+@import url('https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Nanum+Gothic:wght@400;700&display=swap');
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
   --background: #F7F4EC;
-  --foreground: #292C27;
-  --color-green: #315B45;
-  --color-orange: #D98B48;
+  --foreground: #34443B;
+  --color-green: #315B48;
+  --color-gold: #D99B50;
+  --color-secondary: #E8EDE6;
   --color-card: #FFFFFF;
 }
 
 body {
   color: var(--foreground);
   background: var(--background);
-  font-family: 'Pretendard', 'Apple SD Gothic Neo', Arial, sans-serif;
+  font-family: 'Pretendard', 'Nanum Gothic', 'Apple SD Gothic Neo', sans-serif;
   -webkit-font-smoothing: antialiased;
+  letter-spacing: -0.01em;
+}
+
+h1, h2, h3 {
+  font-family: 'Gowun Batang', 'Apple SD Gothic Neo', serif;
+  letter-spacing: -0.02em;
 }
 
 @layer utilities {

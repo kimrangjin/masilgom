@@ -8,14 +8,19 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      fontFamily: {
+        serif: ['Gowun Batang', 'serif'],
+        sans: ['Pretendard', 'Nanum Gothic', 'sans-serif'],
+      },
       colors: {
         background: "var(--background)",
         foreground: "var(--foreground)",
         bg: '#F7F4EC',
-        green: { DEFAULT: '#315B45', dark: '#264a38' },
-        orange: { DEFAULT: '#D98B48', dark: '#c47a3a' },
-        'text-main': '#292C27',
+        green: { DEFAULT: '#315B48', dark: '#264a38' },
+        gold: { DEFAULT: '#D99B50', dark: '#b8803d' },
+        'text-main': '#34443B',
         card: '#FFFFFF',
+        secondary: '#E8EDE6',
       },
     },
   },

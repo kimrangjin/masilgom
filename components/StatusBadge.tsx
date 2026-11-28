@@ -26,7 +26,7 @@ const statusConfig: Record<SourceStatus, { label: string; className: string }> =
 export default function StatusBadge({ status }: { status: SourceStatus }) {
   const config = statusConfig[status]
   return (
-    <span className={`inline-block text-xs font-medium px-2.5 py-1 rounded-full ${config.className}`}>
+    <span className={`inline-block text-[11px] font-semibold px-3 py-1 rounded-full tracking-wide ${config.className}`}>
       {config.label}
     </span>
   )

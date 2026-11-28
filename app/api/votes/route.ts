@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
+import { sendKakaoChannelNotify, VOTE_THRESHOLD } from '@/lib/kakao-notify'
 
 export async function POST(request: NextRequest) {
   try {
@@ -15,7 +16,7 @@ export async function POST(request: NextRequest) {
     // 상품 존재 여부 및 종료 상태 확인
     const { data: product, error: productError } = await supabase
       .from('products')
-      .select('id, status')
+      .select('id, name, status, notified_at')
       .eq('id', product_id)
       .single()
 
@@ -37,6 +38,42 @@ export async function POST(request: NextRequest) {
         return NextResponse.json({ error: '이미 투표하셨습니다.' }, { status: 409 })
       }
       return NextResponse.json({ error: '투표 처리 중 오류가 발생했습니다.' }, { status: 500 })
+    }
+
+    // 임계값 도달 여부 확인 (이미 알림 발송된 상품은 건너뜀)
+    if (!product.notified_at) {
+      const { count } = await supabase
+        .from('votes')
+        .select('*', { count: 'exact', head: true })
+        .eq('product_id', product_id)
+
+      if (count !== null && count >= VOTE_THRESHOLD) {
+        // 상태 변경 + notified_at 기록 (동시 요청 중복 방지)
+        const { data: updated } = await supabase
+          .from('products')
+          .update({
+            status: '공동구매 예정',
+            notified_at: new Date().toISOString(),
+          })
+          .eq('id', product_id)
+          .is('notified_at', null) // 아직 알림 안 간 경우에만
+          .select('id')
+          .single()
+
+        // updated가 있으면 이번 요청이 알림 발송 담당
+        if (updated) {
+          try {
+            await sendKakaoChannelNotify({
+              productId: product_id,
+              productName: product.name,
+              voteCount: count,
+            })
+          } catch (notifyErr) {
+            // 알림 실패는 투표 자체를 실패로 만들지 않음
+            console.error('[votes] 카카오 알림 발송 실패:', notifyErr)
+          }
+        }
+      }
     }
 
     return NextResponse.json({ success: true }, { status: 201 })

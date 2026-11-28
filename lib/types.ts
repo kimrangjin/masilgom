@@ -21,5 +21,6 @@ export interface Product {
   status: SourceStatus
   display_order: number
   created_at: string
+  notified_at: string | null
   vote_count?: number
 }
