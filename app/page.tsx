@@ -179,7 +179,7 @@ export default async function Home() {
             <svg width="16" height="16" viewBox="0 0 24 24" fill="white">
               <path d="M12 3C6.477 3 2 6.701 2 11.249c0 2.916 1.878 5.482 4.717 6.993L5.6 21.5a.5.5 0 00.73.544l4.14-2.75A11.9 11.9 0 0012 19.5c5.523 0 10-3.701 10-8.251S17.523 3 12 3z"/>
             </svg>
-            카카오톡 채널 추가하기
+            카톡 알림 신청
           </a>
         </div>
       </section>
