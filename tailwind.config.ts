@@ -10,7 +10,7 @@ const config: Config = {
     extend: {
       fontFamily: {
         serif: ['Paperlogy', '"Noto Sans KR"', 'sans-serif'],
-        sans:  ['"Noto Sans KR"', 'sans-serif'],
+        sans:  ['Paperlogy', '"Noto Sans KR"', 'sans-serif'],
       },
       colors: {
         // 브랜드 그린
