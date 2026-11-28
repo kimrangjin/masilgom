@@ -22,26 +22,26 @@ export default async function Home() {
   return (
     <div>
       {/* ━━━━━━ 히어로 ━━━━━━ */}
-      <section style={{background:'#183328'}} className="py-16 md:py-20">
+      <section style={{background:'#183328'}} className="overflow-hidden">
         <div className="container-main">
-          <div className="flex flex-col md:flex-row items-start gap-10 md:gap-16">
+          <div className="flex flex-col md:flex-row items-end gap-8 md:gap-12 pt-10 md:pt-12">
             {/* 왼쪽: 텍스트 + 버튼 */}
-            <div className="flex-1">
-              <p className="text-xs font-bold tracking-widest uppercase mb-4" style={{color:'#e8a33d'}}>
+            <div className="flex-1 pb-10 md:pb-12">
+              <p className="text-xs font-bold tracking-widest uppercase mb-3" style={{color:'#e8a33d'}}>
                 MASILGOM MARKET · 수요 기반 공동구매
               </p>
-              <h1 className="text-4xl md:text-5xl leading-tight mb-5 text-white">
+              <h1 className="text-4xl md:text-5xl leading-tight mb-4 text-white">
                 사고 싶은 상품,<br />
                 투표로 <span style={{color:'#f2b866'}}>소싱</span>해 드립니다
               </h1>
-              <p className="text-sm md:text-base leading-relaxed mb-8" style={{color:'#8aad9d'}}>
+              <p className="text-sm md:text-base leading-relaxed mb-7" style={{color:'#8aad9d'}}>
                 원하는 상품에 한 표를 눌러주세요. 수요가 모이면 마실곰이 제조사·브랜드와 직접 협의해,<br className="hidden md:inline" />
                 가격과 조건을 갖춘 공동구매로 열어드립니다.
               </p>
               <div className="flex flex-col sm:flex-row gap-3">
                 <a
                   href="#vote"
-                  className="flex items-center justify-center h-[52px] px-7 rounded-btn font-bold text-sm transition-opacity hover:opacity-90"
+                  className="flex items-center justify-center h-[48px] px-6 rounded-btn font-bold text-sm transition-opacity hover:opacity-90"
                   style={{background:'#f2b866', color:'#183328'}}
                 >
                   지금 투표하기
@@ -50,7 +50,7 @@ export default async function Home() {
                   href={kakaoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-2 h-[52px] px-7 rounded-btn font-bold text-sm transition-opacity hover:opacity-90"
+                  className="flex items-center justify-center gap-2 h-[48px] px-6 rounded-btn font-bold text-sm transition-opacity hover:opacity-90"
                   style={{background:'#fee500', color:'#191600'}}
                 >
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="#191600">
@@ -61,14 +61,17 @@ export default async function Home() {
               </div>
             </div>
 
-            {/* 오른쪽: 마실곰 캐릭터 */}
-            <div className="hidden md:flex flex-shrink-0 items-end justify-center w-72 relative">
+            {/* 오른쪽: 마실곰 캐릭터 (하단 정렬, 가장자리 페이드) */}
+            <div className="hidden md:block flex-shrink-0 w-56 relative" style={{height:'260px'}}>
               <Image
                 src="/hero-bear.webp"
                 alt="마실곰 캐릭터"
-                width={320}
-                height={380}
-                className="object-contain drop-shadow-2xl"
+                fill
+                className="object-contain object-bottom"
+                style={{
+                  maskImage: 'radial-gradient(ellipse 85% 92% at 52% 52%, black 60%, transparent 100%)',
+                  WebkitMaskImage: 'radial-gradient(ellipse 85% 92% at 52% 52%, black 60%, transparent 100%)',
+                }}
                 priority
               />
             </div>
@@ -155,7 +158,7 @@ export default async function Home() {
             <svg width="16" height="16" viewBox="0 0 24 24" fill="white">
               <path d="M12 3C6.477 3 2 6.701 2 11.249c0 2.916 1.878 5.482 4.717 6.993L5.6 21.5a.5.5 0 00.73.544l4.14-2.75A11.9 11.9 0 0012 19.5c5.523 0 10-3.701 10-8.251S17.523 3 12 3z"/>
             </svg>
-            카톡 알림 신청
+            공구 알림 서비스 받기
           </a>
         </div>
       </section>
