@@ -1,34 +1,73 @@
-@import url('https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Nanum+Gothic:wght@400;700&display=swap');
-@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@900&family=Noto+Sans+KR:wght@400;500;700&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --background: #F7F4EC;
-  --foreground: #34443B;
-  --color-green: #315B48;
-  --color-gold: #D99B50;
-  --color-secondary: #E8EDE6;
-  --color-card: #FFFFFF;
+  --bg:          #fff8ec;
+  --fg:          #183328;
+  --fg-sub:      #4d5f55;
+  --border:      #eadcc2;
+  --green:       #24493a;
+  --green-deep:  #183328;
+  --amber:       #f2b866;
+  --amber-dark:  #e8a33d;
+  --kakao:       #fee500;
+  --kakao-light: #fee9a8;
+  --card:        #ffffff;
+}
+
+* {
+  box-sizing: border-box;
 }
 
 body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: 'Pretendard', 'Nanum Gothic', 'Apple SD Gothic Neo', sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: 'Noto Sans KR', sans-serif;
+  font-weight: 400;
   -webkit-font-smoothing: antialiased;
   letter-spacing: -0.01em;
 }
 
-h1, h2, h3 {
-  font-family: 'Gowun Batang', 'Apple SD Gothic Neo', serif;
-  letter-spacing: -0.02em;
+h1, h2, h3, h4 {
+  font-family: 'Noto Serif KR', serif;
+  font-weight: 900;
+  letter-spacing: -0.03em;
 }
 
 @layer utilities {
-  .text-balance {
-    text-wrap: balance;
+  .container-main {
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 32px;
+    padding-right: 32px;
   }
+}
+
+@media (max-width: 640px) {
+  .container-main {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+}
+
+/* 필터 칩 가로 스크롤 (모바일) */
+.filter-chips {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.filter-chips::-webkit-scrollbar {
+  display: none;
+}
+
+/* 아코디언 애니메이션 */
+.accordion-content {
+  overflow: hidden;
+  transition: max-height 0.3s ease;
 }

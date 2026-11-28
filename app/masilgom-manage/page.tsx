@@ -22,7 +22,7 @@ export default function AdminLoginPage() {
       })
 
       if (res.ok) {
-        router.push('/admin/dashboard')
+        router.push('/masilgom-manage/dashboard')
       } else {
         const data = await res.json()
         setError(data.error || '비밀번호가 올바르지 않습니다.')

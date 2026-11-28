@@ -1,0 +1,93 @@
+'use client'
+
+import { useState } from 'react'
+import { Product } from '@/lib/types'
+import ProductCard from './ProductCard'
+
+const FILTER_OPTIONS = [
+  { value: 'all',         label: '전체' },
+  { value: 'surveying',   label: '수요 조사 중' },
+  { value: 'negotiating', label: '소싱 협의 중' },
+  { value: 'upcoming',    label: '공구 오픈 예정' },
+]
+
+interface ProductSectionProps {
+  products: Product[]
+  kakaoUrl: string
+}
+
+export default function ProductSection({ products, kakaoUrl }: ProductSectionProps) {
+  const [filter, setFilter] = useState('all')
+  const [sort, setSort] = useState<'votes' | 'newest'>('votes')
+
+  const visible = products
+    .filter((p) => p.status !== 'closed' && p.status !== 'dropped')
+    .filter((p) => filter === 'all' || p.status === filter)
+    .sort((a, b) =>
+      sort === 'votes'
+        ? b.vote_count - a.vote_count
+        : new Date(b.created_at).getTime() - new Date(a.created_at).getTime()
+    )
+
+  return (
+    <section id="vote" className="py-16">
+      <div className="container-main">
+        {/* 헤더 */}
+        <div className="mb-8">
+          <p className="text-xs font-bold tracking-widest uppercase mb-2" style={{color:'#e8a33d'}}>SOURCING WISHLIST</p>
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <h2 className="text-3xl" style={{color:'#183328'}}>소싱 희망 상품 투표</h2>
+            <select
+              value={sort}
+              onChange={(e) => setSort(e.target.value as 'votes' | 'newest')}
+              className="text-xs border rounded-btn px-3 py-1.5 self-start sm:self-auto"
+              style={{borderColor:'#eadcc2', color:'#4d5f55', background:'white'}}
+            >
+              <option value="votes">투표 많은 순</option>
+              <option value="newest">최신순</option>
+            </select>
+          </div>
+        </div>
+
+        {/* 필터 칩 */}
+        <div className="filter-chips pb-1 mb-8">
+          {FILTER_OPTIONS.map((opt) => {
+            const active = filter === opt.value
+            return (
+              <button
+                key={opt.value}
+                onClick={() => setFilter(opt.value)}
+                className="flex-shrink-0 text-sm font-medium px-4 h-9 rounded-btn transition-all"
+                style={active
+                  ? {background:'#183328', color:'white'}
+                  : {background:'white', color:'#4d5f55', border:'1.5px solid #eadcc2'}
+                }
+              >
+                {opt.label}
+              </button>
+            )
+          })}
+        </div>
+
+        {/* 그리드 */}
+        {visible.length === 0 ? (
+          <div className="text-center py-20" style={{color:'#8a9e96'}}>
+            <p className="text-base">해당 상태의 상품이 없습니다.</p>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {visible.map((product) => (
+              <ProductCard key={product.id} product={product} kakaoUrl={kakaoUrl} />
+            ))}
+          </div>
+        )}
+
+        {products.some((p) => p.status === 'dropped' || p.status === 'closed') && (
+          <p className="text-xs text-center mt-8" style={{color:'#8a9e96'}}>
+            ※ 종료되거나 소싱이 어려워진 상품은 목록에서 제외됩니다.
+          </p>
+        )}
+      </div>
+    </section>
+  )
+}

@@ -1,105 +1,174 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { SourceStatus } from '@/lib/types'
+import { ProductStatus } from '@/lib/types'
+import VoteCompleteModal from './VoteCompleteModal'
 
 interface VoteButtonProps {
   productId: string
-  status: SourceStatus
+  productName: string
+  status: ProductStatus
   initialVoteCount: number
+  goalVotes: number
+  kakaoUrl: string
 }
 
-export default function VoteButton({ productId, status, initialVoteCount }: VoteButtonProps) {
+export default function VoteButton({
+  productId, productName, status, initialVoteCount, goalVotes, kakaoUrl,
+}: VoteButtonProps) {
   const [voteCount, setVoteCount] = useState(initialVoteCount)
   const [hasVoted, setHasVoted] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
+  const [showModal, setShowModal] = useState(false)
   const [toast, setToast] = useState<string | null>(null)
-  const isEnded = status === '종료'
+
+  const isEnded = status === 'closed' || status === 'dropped'
+  const isUpcoming = status === 'upcoming'
+  const pct = Math.min(Math.round((voteCount / Math.max(goalVotes, 1)) * 100), 100)
+  const isGoalReached = voteCount >= goalVotes
 
   useEffect(() => {
     try {
-      const voted = localStorage.getItem(`voted_${productId}`)
-      if (voted === 'true') setHasVoted(true)
+      if (localStorage.getItem(`voted_${productId}`) === 'true') setHasVoted(true)
     } catch {}
   }, [productId])
 
-  const showToast = (message: string) => {
-    setToast(message)
+  const showToast = (msg: string) => {
+    setToast(msg)
     setTimeout(() => setToast(null), 3000)
   }
 
   const handleVote = async () => {
-    if (isEnded || hasVoted || isLoading) return
-
+    if (isEnded || isUpcoming || hasVoted || isLoading) return
     setIsLoading(true)
+    setVoteCount((c) => c + 1) // optimistic
     try {
-      let voterId: string
-      try {
-        voterId = localStorage.getItem('masilgom_voter_id') || ''
-        if (!voterId) {
-          voterId = crypto.randomUUID()
-          localStorage.setItem('masilgom_voter_id', voterId)
-        }
-      } catch {
-        voterId = Math.random().toString(36).slice(2)
-      }
-
-      const res = await fetch('/api/votes', {
+      const res = await fetch('/api/vote', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ product_id: productId, voter_id: voterId }),
+        body: JSON.stringify({ productId }),
       })
-
       if (res.status === 201) {
-        setVoteCount((c) => c + 1)
         setHasVoted(true)
         try { localStorage.setItem(`voted_${productId}`, 'true') } catch {}
-        showToast('소중한 의견 감사합니다!\n마실곰이 제조사와 소싱을 검토하겠습니다.')
+        try {
+          if (!localStorage.getItem(`vote_modal_${productId}`)) {
+            localStorage.setItem(`vote_modal_${productId}`, 'shown')
+            setShowModal(true)
+          }
+        } catch {}
       } else if (res.status === 409) {
+        setVoteCount((c) => c - 1)
         setHasVoted(true)
+        try { localStorage.setItem(`voted_${productId}`, 'true') } catch {}
         showToast('이미 투표하셨습니다.')
       } else {
+        setVoteCount((c) => c - 1) // rollback
         showToast('잠시 후 다시 시도해 주세요.')
       }
     } catch {
+      setVoteCount((c) => c - 1)
       showToast('네트워크 오류가 발생했습니다.')
     } finally {
       setIsLoading(false)
     }
   }
 
-  return (
-    <div className="relative">
-      <div className="flex items-center justify-between">
-        <span className="text-sm text-gray-500">
-          <span className="font-semibold text-text-main">{voteCount.toLocaleString()}</span>명이 소싱을 희망해요
-        </span>
+  const handleCancel = async () => {
+    if (!hasVoted || isLoading) return
+    setIsLoading(true)
+    setVoteCount((c) => c - 1)
+    try {
+      const res = await fetch('/api/vote', {
+        method: 'DELETE',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ productId }),
+      })
+      if (res.ok) {
+        setHasVoted(false)
+        try { localStorage.removeItem(`voted_${productId}`) } catch {}
+      } else {
+        setVoteCount((c) => c + 1) // rollback
+        showToast('취소 처리 중 오류가 발생했습니다.')
+      }
+    } catch {
+      setVoteCount((c) => c + 1)
+    } finally {
+      setIsLoading(false)
+    }
+  }
 
-        <button
-          onClick={handleVote}
-          disabled={isEnded || hasVoted || isLoading}
-          className={`text-sm font-medium px-4 py-2 rounded-full transition-all ${
-            isEnded
-              ? 'bg-secondary text-gray-400 cursor-not-allowed'
-              : hasVoted
-              ? 'bg-secondary text-green cursor-default'
-              : 'bg-green hover:bg-green-dark text-white active:scale-95'
-          }`}
-        >
-          {isLoading
-            ? '처리 중...'
-            : isEnded
-            ? '소싱 종료'
-            : hasVoted
-            ? '✓ 투표 완료'
-            : '저도 소싱을 희망해요!'}
-        </button>
+  return (
+    <div className="flex flex-col gap-3">
+      {/* 진행률 바 */}
+      <div>
+        <div className="w-full h-1.5 rounded-full overflow-hidden" style={{background:'#eadcc2'}}>
+          <div
+            className="h-full rounded-full transition-all duration-500"
+            style={{
+              width: `${pct}%`,
+              background: isGoalReached ? '#24493a' : '#e8a33d',
+            }}
+          />
+        </div>
+        <div className="flex items-center justify-between mt-1.5">
+          <span className="text-xs font-medium" style={{color:'#183328'}}>
+            <strong>{voteCount.toLocaleString()}명</strong>이 소싱을 희망해요
+          </span>
+          <span className="text-xs" style={{color:'#8a9e96'}}>목표 {goalVotes.toLocaleString()}명</span>
+        </div>
       </div>
 
-      {toast && (
-        <div className="absolute bottom-full left-0 right-0 mb-2 bg-text-main text-white text-xs px-3 py-2 rounded-lg shadow-lg whitespace-pre-line text-center z-10">
-          {toast}
-        </div>
+      {/* 버튼 */}
+      <div className="relative">
+        {isEnded ? (
+          <button disabled className="w-full h-11 rounded-btn text-sm font-medium" style={{background:'#f3f4f6', color:'#9ca3af'}}>
+            {status === 'dropped' ? '소싱 어려움' : '종료'}
+          </button>
+        ) : isUpcoming ? (
+          <a
+            href={kakaoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center justify-center gap-1.5 w-full h-11 rounded-btn text-sm font-bold transition-opacity hover:opacity-90"
+            style={{background:'#fee500', color:'#191600'}}
+          >
+            오픈 알림 받기
+          </a>
+        ) : hasVoted ? (
+          <button
+            onClick={handleCancel}
+            disabled={isLoading}
+            className="w-full h-11 rounded-btn text-sm font-medium border transition-colors hover:bg-cream disabled:opacity-50"
+            style={{border:'1.5px solid #24493a', color:'#24493a', background:'white'}}
+          >
+            {isLoading ? '처리 중...' : '소싱 희망 완료 · 취소하기'}
+          </button>
+        ) : (
+          <button
+            onClick={handleVote}
+            disabled={isLoading}
+            className="w-full h-11 rounded-btn text-sm font-bold text-white transition-colors hover:opacity-90 disabled:opacity-50 active:scale-95"
+            style={{background:'#24493a'}}
+          >
+            {isLoading ? '처리 중...' : '저도 소싱을 희망해요!'}
+          </button>
+        )}
+
+        {toast && (
+          <div className="absolute bottom-full left-0 right-0 mb-2 text-white text-xs px-3 py-2 rounded-xl shadow-lg text-center z-10"
+            style={{background:'#183328'}}>
+            {toast}
+          </div>
+        )}
+      </div>
+
+      {showModal && (
+        <VoteCompleteModal
+          productName={productName}
+          kakaoUrl={kakaoUrl}
+          onClose={() => setShowModal(false)}
+        />
       )}
     </div>
   )

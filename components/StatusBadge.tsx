@@ -1,33 +1,22 @@
-import { SourceStatus } from '@/lib/types'
+import { ProductStatus, STATUS_LABELS } from '@/lib/types'
 
-const statusConfig: Record<SourceStatus, { label: string; className: string }> = {
-  '수요 조사 중': {
-    label: '수요 조사 중',
-    className: 'bg-gray-100 text-gray-600',
-  },
-  '소싱 검토 중': {
-    label: '소싱 검토 중',
-    className: 'bg-blue-50 text-blue-600',
-  },
-  '제조사 협의 중': {
-    label: '제조사 협의 중',
-    className: 'bg-yellow-50 text-yellow-700',
-  },
-  '공동구매 예정': {
-    label: '공동구매 예정',
-    className: 'bg-green/10 text-green',
-  },
-  종료: {
-    label: '종료',
-    className: 'bg-red-50 text-red-500',
-  },
+const BADGE_STYLES: Record<ProductStatus, { bg: string; color: string }> = {
+  surveying:   { bg: '#fff8ec', color: '#4d5f55' },
+  negotiating: { bg: '#fee9a8', color: '#7a5c00' },
+  upcoming:    { bg: '#183328', color: '#fee500' },
+  live:        { bg: '#f2b866', color: '#5a3500' },
+  closed:      { bg: '#d1d5db', color: '#6b7280' },
+  dropped:     { bg: '#d1d5db', color: '#6b7280' },
 }
 
-export default function StatusBadge({ status }: { status: SourceStatus }) {
-  const config = statusConfig[status]
+export default function StatusBadge({ status }: { status: ProductStatus }) {
+  const style = BADGE_STYLES[status] || BADGE_STYLES.surveying
   return (
-    <span className={`inline-block text-[11px] font-semibold px-3 py-1 rounded-full tracking-wide ${config.className}`}>
-      {config.label}
+    <span
+      className="inline-block text-[11px] font-bold px-2.5 py-1 rounded-full leading-none"
+      style={{ background: style.bg, color: style.color, border: `1px solid ${style.bg === '#fff8ec' ? '#eadcc2' : style.bg}` }}
+    >
+      {STATUS_LABELS[status]}
     </span>
   )
 }
