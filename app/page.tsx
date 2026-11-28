@@ -119,7 +119,7 @@ export default async function Home() {
                   {n}
                 </div>
                 <p className="font-bold text-sm mb-1" style={{color:'#183328'}}>{title}</p>
-                <p className="text-xs leading-relaxed" style={{color: highlight ? '#7a5c00' : '#4d5f55'}}>{desc}</p>
+                <p className="text-xs font-semibold leading-relaxed" style={{color: highlight ? '#7a5c00' : '#4d5f55'}}>{desc}</p>
               </div>
             ))}
           </div>
