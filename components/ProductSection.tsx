@@ -6,8 +6,8 @@ import ProductCard from './ProductCard'
 
 const FILTER_OPTIONS = [
   { value: 'all',         label: '전체' },
-  { value: 'surveying',   label: '수요 조사 중' },
-  { value: 'negotiating', label: '소싱 협의 중' },
+  { value: 'surveying',   label: '수요 확인 중' },
+  { value: 'negotiating', label: '공구 협의중' },
   { value: 'upcoming',    label: '공구 오픈 예정' },
 ]
 
@@ -36,7 +36,7 @@ export default function ProductSection({ products, kakaoUrl }: ProductSectionPro
         <div className="mb-8">
           <p className="text-xs font-bold tracking-widest uppercase mb-2" style={{color:'#e8a33d'}}>SOURCING WISHLIST</p>
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <h2 className="text-3xl" style={{color:'#183328'}}>소싱 희망 상품 투표</h2>
+            <h2 className="text-3xl" style={{color:'#183328'}}>공구 희망 상품 투표</h2>
             <select
               value={sort}
               onChange={(e) => setSort(e.target.value as 'votes' | 'newest')}
