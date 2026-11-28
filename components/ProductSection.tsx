@@ -36,7 +36,7 @@ export default function ProductSection({ products, kakaoUrl }: ProductSectionPro
         <div className="mb-8">
           <p className="text-xs font-bold tracking-widest uppercase mb-2" style={{color:'#e8a33d'}}>PICK YOUR ITEM</p>
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <h2 className="text-3xl" style={{color:'#183328'}}>어떤 꿀템을 공구할까요?</h2>
+            <h2 className="text-3xl" style={{color:'#183328'}}>어떤 꿀템으로 공구할까요?</h2>
             <select
               value={sort}
               onChange={(e) => setSort(e.target.value as 'votes' | 'newest')}
