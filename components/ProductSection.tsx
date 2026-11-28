@@ -39,7 +39,7 @@ export default function ProductSection({ products, kakaoUrl }: ProductSectionPro
             <div>
               <h2 className="text-3xl mb-2" style={{color:'#183328'}}>어떤 꿀템으로 공구할까요?</h2>
               <span className="inline-flex items-center gap-1 text-xs font-bold px-3 py-1.5 rounded-full" style={{background:'#fff3cd', color:'#7a5c00'}}>
-                🔥 333표 모이면 바로 공구 추진!
+                🔥 333표 달성하면 바로 공구 추진!
               </span>
             </div>
             <select
