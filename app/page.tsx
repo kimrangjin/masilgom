@@ -31,14 +31,14 @@ export default async function Home() {
                 MASILGOM MARKET · 수요 기반 공동구매
               </p>
               <h1 className="text-4xl md:text-5xl leading-tight mb-4 text-white">
-                사고 싶은 상품,<br />
-                투표로 <span style={{color:'#f2b866'}}>소싱</span>해 드립니다
+                갖고 싶은 상품에 투표하세요,<br />
+                마실곰의 <span style={{color:'#f2b866'}}>꿀템</span>으로 만나요.
               </h1>
               <p className="text-sm md:text-base leading-relaxed mb-7" style={{color:'#8aad9d'}}>
                 원하는 상품에 한 표를 눌러주세요. 수요가 모이면 마실곰이 제조사·브랜드와 직접 협의해,<br className="hidden md:inline" />
                 가격과 조건을 갖춘 공동구매로 열어드립니다.
               </p>
-              <div className="flex flex-col sm:flex-row gap-3">
+              <div className="flex flex-col sm:flex-row gap-3 flex-wrap">
                 <a
                   href="#vote"
                   className="flex items-center justify-center h-[48px] px-6 rounded-btn font-bold text-sm transition-opacity hover:opacity-90"
@@ -57,6 +57,20 @@ export default async function Home() {
                     <path d="M12 3C6.477 3 2 6.701 2 11.249c0 2.916 1.878 5.482 4.717 6.993L5.6 21.5a.5.5 0 00.73.544l4.14-2.75A11.9 11.9 0 0012 19.5c5.523 0 10-3.701 10-8.251S17.523 3 12 3z"/>
                   </svg>
                   카카오톡으로 오픈 알림 받기
+                </a>
+                <a
+                  href={process.env.NEXT_PUBLIC_INSTAGRAM_URL || '#'}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-center gap-2 h-[48px] px-6 rounded-btn font-bold text-sm transition-opacity hover:opacity-80"
+                  style={{background:'rgba(255,255,255,0.12)', color:'white', border:'1.5px solid rgba(255,255,255,0.25)'}}
+                >
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                    <circle cx="12" cy="12" r="4"/>
+                    <circle cx="17.5" cy="6.5" r="1" fill="white" stroke="none"/>
+                  </svg>
+                  인스타그램
                 </a>
               </div>
             </div>
