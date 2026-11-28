@@ -76,12 +76,12 @@ export default async function Home() {
             </div>
 
             {/* 오른쪽: 마실곰 캐릭터 (섹션 높이 꽉 채움) */}
-            <div className="hidden md:block flex-shrink-0 w-72 relative self-stretch" style={{minHeight:'280px'}}>
+            <div className="hidden md:block flex-shrink-0 w-80 relative self-stretch" style={{minHeight:'280px'}}>
               <Image
                 src="/hero-bear.webp"
                 alt="마실곰 캐릭터"
                 fill
-                className="object-contain object-bottom"
+                className="object-cover object-center"
                 priority
               />
             </div>
