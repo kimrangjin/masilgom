@@ -68,13 +68,14 @@ export default function RequestForm() {
         />
       </div>
       <div>
-        <label className="block text-xs font-medium mb-1.5" style={{color:'#8aad9d'}}>참고 링크 (선택)</label>
+        <label className="block text-xs font-medium mb-1.5" style={{color:'#8aad9d'}}>판매링크 <span style={{color:'#f2b866'}}>*</span></label>
         <input
           type="url"
           value={link}
           onChange={(e) => setLink(e.target.value)}
           placeholder="https://"
           style={inputStyle}
+          required
         />
       </div>
       <div>
