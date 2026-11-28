@@ -108,10 +108,9 @@ export default async function Home() {
           <div className="flex flex-col lg:flex-row gap-10 lg:gap-20">
             <div className="flex-1">
               <p className="text-xs font-bold tracking-widest uppercase mb-3" style={{color:'#f2b866'}}>REQUEST</p>
-              <h2 className="text-3xl text-white mb-3">찾는 상품이 없나요?<br />직접 요청해 주세요</h2>
+              <h2 className="text-3xl text-white mb-3">찾는 꿀템이 없다면?<br />직접 제안해 주세요!</h2>
               <p className="text-sm leading-relaxed" style={{color:'#8aad9d'}}>
-                상품명이나 링크만 남겨주시면, 투표 목록에 올려 수요를 확인해 드립니다.<br />
-                요청이 쌓일수록 소싱 우선순위가 올라가요.
+                상품명이나 링크만 남겨주시면 투표 리스트에 추가돼요.
               </p>
             </div>
             <div className="flex-1">
