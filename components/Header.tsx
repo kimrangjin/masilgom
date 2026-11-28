@@ -10,7 +10,6 @@ const NAV_LINKS = [
 
 export default function Header() {
   const kakaoUrl = process.env.NEXT_PUBLIC_KAKAO_URL || '#'
-  const instaUrl = process.env.NEXT_PUBLIC_INSTAGRAM_URL || '#'
 
   return (
     <header className="bg-white border-b sticky top-0 z-50" style={{borderColor:'#eadcc2'}}>

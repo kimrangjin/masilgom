@@ -9,7 +9,6 @@ export const revalidate = 0
 export default async function Home() {
   const supabase = createClient()
   const kakaoUrl = process.env.NEXT_PUBLIC_KAKAO_URL || '#'
-  const instaUrl = process.env.NEXT_PUBLIC_INSTAGRAM_URL || '#'
 
   const { data, error } = await supabase
     .from('products')
