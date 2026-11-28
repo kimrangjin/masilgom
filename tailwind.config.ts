@@ -9,7 +9,7 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
-        serif: ['"Noto Serif KR"', 'serif'],
+        serif: ['Paperlogy', '"Noto Sans KR"', 'sans-serif'],
         sans:  ['"Noto Sans KR"', 'sans-serif'],
       },
       colors: {
