@@ -62,7 +62,7 @@ export default function RequestForm() {
           type="text"
           value={name}
           onChange={(e) => setName(e.target.value)}
-          placeholder="예: 국산 들기름 300ml"
+          placeholder="예: 초음파식 가습기 2L"
           style={inputStyle}
           required
         />
