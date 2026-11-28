@@ -68,7 +68,7 @@ export default function RequestForm() {
         />
       </div>
       <div>
-        <label className="block text-xs font-medium mb-1.5" style={{color:'#8aad9d'}}>판매링크 <span style={{color:'#f2b866'}}>*</span></label>
+        <label className="block text-xs font-medium mb-1.5" style={{color:'#8aad9d'}}>현재 최저가 사이트 링크 <span style={{color:'#f2b866'}}>*</span></label>
         <input
           type="url"
           value={link}
