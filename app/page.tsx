@@ -93,39 +93,6 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* ━━━━━━ 이용 방법 ━━━━━━ */}
-      <section id="how-it-works" className="py-16 bg-white">
-        <div className="container-main">
-          <p className="text-xs font-bold tracking-widest uppercase mb-3" style={{color:'#e8a33d'}}>HOW IT WORKS</p>
-          <h2 className="text-3xl mb-10" style={{color:'#183328'}}>투표부터 공구 오픈까지, 네 걸음</h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {[
-              { n:1, title:'투표하기',       desc:'갖고 싶은 상품에 "소싱 희망" 버튼을 눌러주세요. 로그인 없이 가능해요.' },
-              { n:2, title:'수요 확인',       desc:'목표 인원이 모이면 마실곰이 소싱 가능 여부를 검토합니다.' },
-              { n:3, title:'제조사와 협의',   desc:'마실곰이 직접 제조사·브랜드에 연락해 공급가와 조건을 협의합니다.' },
-              { n:4, title:'카톡으로 오픈 알림', desc:'공구가 열리면 투표하신 분께 카카오톡으로 먼저 안내드려요.', highlight: true },
-            ].map(({ n, title, desc, highlight }) => (
-              <div
-                key={n}
-                className="rounded-[20px] p-5"
-                style={highlight
-                  ? {background:'#fee9a8'}
-                  : {background:'#fff8ec', border:'1px solid #eadcc2'}
-                }
-              >
-                <div
-                  className="w-8 h-8 rounded-full flex items-center justify-center text-sm font-black mb-3"
-                  style={highlight ? {background:'#183328', color:'#fee500'} : {background:'#24493a', color:'white'}}
-                >
-                  {n}
-                </div>
-                <p className="font-bold text-sm mb-1" style={{color:'#183328'}}>{title}</p>
-                <p className="text-xs font-semibold leading-relaxed" style={{color: highlight ? '#7a5c00' : '#4d5f55'}}>{desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* ━━━━━━ 소싱 희망 상품 투표 (ProductSection) ━━━━━━ */}
       {error ? (
