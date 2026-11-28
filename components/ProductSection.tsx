@@ -5,10 +5,10 @@ import { Product } from '@/lib/types'
 import ProductCard from './ProductCard'
 
 const FILTER_OPTIONS = [
-  { value: 'all',         label: '전체' },
-  { value: 'surveying',   label: '함께 고르는 중' },
-  { value: 'negotiating', label: '열심히 조율 중' },
-  { value: 'upcoming',    label: '커밍순! 오픈 임박' },
+  { value: 'all',         label: '전체',           activeStyle: { background:'#183328', color:'white' },         inactiveStyle: { background:'white', color:'#4d5f55', border:'1.5px solid #eadcc2' } },
+  { value: 'surveying',   label: '함께 고르는 중', activeStyle: { background:'#183328', color:'white' },         inactiveStyle: { background:'white', color:'#4d5f55', border:'1.5px solid #eadcc2' } },
+  { value: 'negotiating', label: '열심히 조율 중', activeStyle: { background:'#0ea5e9', color:'white' },         inactiveStyle: { background:'#e0f2fe', color:'#0369a1', border:'1.5px solid #7dd3fc' } },
+  { value: 'upcoming',    label: '커밍순! 오픈 임박', activeStyle: { background:'#16a34a', color:'white' },      inactiveStyle: { background:'#dcfce7', color:'#15803d', border:'1.5px solid #86efac' } },
 ]
 
 interface ProductSectionProps {
@@ -64,10 +64,7 @@ export default function ProductSection({ products, kakaoUrl }: ProductSectionPro
                 key={opt.value}
                 onClick={() => setFilter(opt.value)}
                 className="flex-shrink-0 text-sm font-medium px-4 h-9 rounded-btn transition-all"
-                style={active
-                  ? {background:'#183328', color:'white'}
-                  : {background:'white', color:'#4d5f55', border:'1.5px solid #eadcc2'}
-                }
+                style={active ? opt.activeStyle : opt.inactiveStyle}
               >
                 {opt.label}
               </button>
