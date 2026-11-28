@@ -77,12 +77,12 @@ export default async function Home() {
 
             {/* 오른쪽: 마실곰 캐릭터 (원형) */}
             <div className="hidden md:flex flex-shrink-0 items-center justify-center self-center py-8">
-              <div className="relative rounded-full overflow-hidden flex items-center justify-center" style={{width:'300px', height:'300px', background:'white'}}>
+              <div className="relative rounded-full overflow-hidden flex items-center justify-center" style={{width:'380px', height:'380px', background:'white'}}>
                 <Image
                   src="/hero-bear.webp"
                   alt="마실곰 캐릭터"
-                  width={300}
-                  height={300}
+                  width={380}
+                  height={380}
                   className="object-contain w-full h-full"
                   priority
                 />
