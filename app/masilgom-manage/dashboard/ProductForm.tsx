@@ -17,8 +17,9 @@ export default function ProductForm({ onSuccess, editProduct, onCancelEdit }: Pr
   const [summary, setSummary] = useState('')
   const [category, setCategory] = useState('')
   const [description, setDescription] = useState('')
+  const [saleUrl, setSaleUrl] = useState('')
   const [status, setStatus] = useState<ProductStatus>('surveying')
-  const [goalVotes, setGoalVotes] = useState(200)
+  const [goalVotes, setGoalVotes] = useState(333)
   const [sortOrder, setSortOrder] = useState(0)
   const [imageFile, setImageFile] = useState<File | null>(null)
   const [imagePreview, setImagePreview] = useState<string | null>(null)
@@ -31,14 +32,15 @@ export default function ProductForm({ onSuccess, editProduct, onCancelEdit }: Pr
       setSummary(editProduct.summary || '')
       setCategory(editProduct.category || '')
       setDescription(editProduct.description || '')
+      setSaleUrl(editProduct.sale_url || '')
       setStatus(editProduct.status)
-      setGoalVotes(editProduct.goal_votes ?? 200)
+      setGoalVotes(editProduct.goal_votes ?? 333)
       setSortOrder(editProduct.sort_order ?? 0)
       setImagePreview(editProduct.image_url || null)
       setImageFile(null)
     } else {
       setName(''); setSummary(''); setCategory(''); setDescription('')
-      setStatus('surveying'); setGoalVotes(200); setSortOrder(0)
+      setSaleUrl(''); setStatus('surveying'); setGoalVotes(333); setSortOrder(0)
       setImagePreview(null); setImageFile(null)
     }
     setError('')
@@ -74,6 +76,7 @@ export default function ProductForm({ onSuccess, editProduct, onCancelEdit }: Pr
         name, summary: summary || null, category: category || null,
         description: description || null, image_url, status,
         goal_votes: goalVotes, sort_order: sortOrder,
+        sale_url: saleUrl || null,
       }
 
       if (isEdit && editProduct) {
@@ -139,6 +142,10 @@ export default function ProductForm({ onSuccess, editProduct, onCancelEdit }: Pr
         <div>
           <label className="block text-sm font-medium mb-1.5" style={{color:'#183328'}}>노출 순서</label>
           <input type="number" value={sortOrder} onChange={(e) => setSortOrder(Number(e.target.value))} className={inputCls} style={style} min={0} />
+        </div>
+        <div className="md:col-span-2">
+          <label className="block text-sm font-medium mb-1.5" style={{color:'#183328'}}>상품 링크 (선택)</label>
+          <input type="url" value={saleUrl} onChange={(e) => setSaleUrl(e.target.value)} placeholder="https://..." className={inputCls} style={style} />
         </div>
         <div className="md:col-span-2">
           <label className="block text-sm font-medium mb-1.5" style={{color:'#183328'}}>상세 설명 (선택)</label>

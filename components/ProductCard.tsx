@@ -66,6 +66,17 @@ export default function ProductCard({ product, kakaoUrl }: { product: Product; k
           )}
         </div>
 
+        {product.sale_url && (
+          <a
+            href={product.sale_url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center justify-center gap-1.5 w-full h-9 rounded-btn text-xs font-bold border transition-colors hover:opacity-80"
+            style={{borderColor:'#eadcc2', color:'#183328', background:'#fff8ec'}}
+          >
+            🔗 상품 링크 보기
+          </a>
+        )}
         <VoteButton
           productId={product.id}
           productName={product.name}
