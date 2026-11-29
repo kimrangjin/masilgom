@@ -9,7 +9,7 @@ const FILTER_OPTIONS = [
   { value: 'surveying',   label: '함께 고르는 중', activeStyle: { background:'#183328', color:'white' },         inactiveStyle: { background:'white', color:'#4d5f55', border:'1.5px solid #eadcc2' } },
   { value: 'negotiating', label: '열심히 조율 중', activeStyle: { background:'#0ea5e9', color:'white' },         inactiveStyle: { background:'#e0f2fe', color:'#0369a1', border:'1.5px solid #7dd3fc' } },
   { value: 'upcoming',    label: '커밍순! 오픈 임박', activeStyle: { background:'#16a34a', color:'white' },      inactiveStyle: { background:'#dcfce7', color:'#15803d', border:'1.5px solid #86efac' } },
-  { value: 'live',        label: '공구 진행중',       activeStyle: { background:'#ec4899', color:'white' },      inactiveStyle: { background:'#fce7f3', color:'#9d174d', border:'1.5px solid #f9a8d4' } },
+  { value: 'live',        label: '지금 공구 중!',     activeStyle: { background:'#ec4899', color:'white' },      inactiveStyle: { background:'#fce7f3', color:'#9d174d', border:'1.5px solid #f9a8d4' } },
 ]
 
 interface ProductSectionProps {
