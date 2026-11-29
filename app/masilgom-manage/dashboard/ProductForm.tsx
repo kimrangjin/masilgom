@@ -34,7 +34,7 @@ export default function ProductForm({ onSuccess, editProduct, onCancelEdit }: Pr
       setCategory(editProduct.category || '')
       setDescription(editProduct.description || '')
       setSaleUrl(editProduct.sale_url || '')
-      setOpenChatUrl((editProduct as any).open_chat_url || '')
+      setOpenChatUrl(editProduct.open_chat_url || '')
       setStatus(editProduct.status)
       setGoalVotes(editProduct.goal_votes ?? 333)
       setSortOrder(editProduct.sort_order ?? 0)
