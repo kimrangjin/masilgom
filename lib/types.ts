@@ -7,7 +7,7 @@ export type ProductStatus =
   | 'dropped'
 
 export const STATUS_LABELS: Record<ProductStatus, string> = {
-  surveying:   '수요 조사 중',
+  surveying:   '공구 오픈 희망',
   negotiating: '소싱 협의 중',
   upcoming:    '공구 오픈 예정',
   live:        '공구 진행 중',
@@ -31,6 +31,7 @@ export interface Product {
   vote_count: number
   status_note: string | null
   sale_url: string | null
+  open_chat_url: string | null
   open_at: string | null
   sort_order: number
   created_at: string

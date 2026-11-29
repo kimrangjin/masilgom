@@ -12,7 +12,7 @@ export default function Footer() {
           <div className="flex flex-col gap-4">
             <div className="flex items-center gap-2.5">
               <div className="relative w-8 h-8 rounded-lg overflow-hidden">
-                <Image src="/masilgom-logo.jpg" alt="마실곰" fill className="object-cover" />
+                <Image src="/masilgom-logo.jpg" alt="마실곰" fill sizes="40px" className="object-cover" />
               </div>
               <span className="font-serif font-black text-sm tracking-tight">마실곰</span>
             </div>

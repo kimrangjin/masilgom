@@ -22,13 +22,13 @@ export default function ProductCard({ product, kakaoUrl }: { product: Product; k
   return (
     <div className="bg-white rounded-card shadow-card hover:shadow-card-hover transition-all duration-300 overflow-hidden border" style={{borderColor:'#eadcc2'}}>
       {/* 이미지 or 색상 타일 */}
-      <div className="relative w-full" style={{paddingTop:'62%'}}>
+      <div className="relative w-full bg-white" style={{paddingTop:'62%'}}>
         {product.image_url ? (
           <Image
             src={product.image_url}
             alt={product.name}
             fill
-            className="object-cover"
+            className="object-contain"
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
           />
         ) : (
@@ -84,6 +84,7 @@ export default function ProductCard({ product, kakaoUrl }: { product: Product; k
           initialVoteCount={product.vote_count}
           goalVotes={product.goal_votes}
           kakaoUrl={kakaoUrl}
+          openChatUrl={product.open_chat_url}
         />
       </div>
     </div>

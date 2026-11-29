@@ -11,10 +11,11 @@ interface VoteButtonProps {
   initialVoteCount: number
   goalVotes: number
   kakaoUrl: string
+  openChatUrl: string | null
 }
 
 export default function VoteButton({
-  productId, productName, status, initialVoteCount, goalVotes, kakaoUrl,
+  productId, productName, status, initialVoteCount, goalVotes, kakaoUrl, openChatUrl,
 }: VoteButtonProps) {
   const [voteCount, setVoteCount] = useState(initialVoteCount)
   const [hasVoted, setHasVoted] = useState(false)
@@ -51,12 +52,7 @@ export default function VoteButton({
       if (res.status === 201) {
         setHasVoted(true)
         try { localStorage.setItem(`voted_${productId}`, 'true') } catch {}
-        try {
-          if (!localStorage.getItem(`vote_modal_${productId}`)) {
-            localStorage.setItem(`vote_modal_${productId}`, 'shown')
-            setShowModal(true)
-          }
-        } catch {}
+        setShowModal(true)
       } else if (res.status === 409) {
         setVoteCount((c) => c - 1)
         setHasVoted(true)
@@ -121,7 +117,7 @@ export default function VoteButton({
         </div>
         <div className="flex items-center justify-between mt-1.5">
           <span className="text-xs font-medium" style={{color:'#183328'}}>
-            <strong>{voteCount.toLocaleString()}명</strong>이 소싱을 희망해요
+            <strong>{voteCount.toLocaleString()}명</strong>이 공구를 기다려요
           </span>
           <span className="text-xs" style={{color:'#8a9e96'}}>목표 {goalVotes.toLocaleString()}명</span>
         </div>
@@ -150,7 +146,7 @@ export default function VoteButton({
             className="w-full h-11 rounded-btn text-sm font-medium border transition-colors hover:bg-cream disabled:opacity-50"
             style={{border:'1.5px solid #24493a', color:'#24493a', background:'white'}}
           >
-            {isLoading ? '처리 중...' : '소싱 희망 완료 · 취소하기'}
+            {isLoading ? '처리 중...' : '알림 신청 완료 · 취소하기'}
           </button>
         ) : (
           <button
@@ -159,7 +155,7 @@ export default function VoteButton({
             className="w-full h-11 rounded-btn text-sm font-bold text-white transition-colors hover:opacity-90 disabled:opacity-50 active:scale-95"
             style={{background:'#24493a'}}
           >
-            {isLoading ? '처리 중...' : '저도 소싱을 희망해요!'}
+            {isLoading ? '처리 중...' : '공구 오픈 알림받기'}
           </button>
         )}
 
@@ -174,7 +170,7 @@ export default function VoteButton({
       {showModal && (
         <VoteCompleteModal
           productName={productName}
-          kakaoUrl={kakaoUrl}
+          kakaoUrl={openChatUrl || kakaoUrl}
           onClose={() => setShowModal(false)}
         />
       )}

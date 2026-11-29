@@ -18,6 +18,7 @@ export default function ProductForm({ onSuccess, editProduct, onCancelEdit }: Pr
   const [category, setCategory] = useState('')
   const [description, setDescription] = useState('')
   const [saleUrl, setSaleUrl] = useState('')
+  const [openChatUrl, setOpenChatUrl] = useState('')
   const [status, setStatus] = useState<ProductStatus>('surveying')
   const [goalVotes, setGoalVotes] = useState(333)
   const [sortOrder, setSortOrder] = useState(0)
@@ -33,6 +34,7 @@ export default function ProductForm({ onSuccess, editProduct, onCancelEdit }: Pr
       setCategory(editProduct.category || '')
       setDescription(editProduct.description || '')
       setSaleUrl(editProduct.sale_url || '')
+      setOpenChatUrl((editProduct as any).open_chat_url || '')
       setStatus(editProduct.status)
       setGoalVotes(editProduct.goal_votes ?? 333)
       setSortOrder(editProduct.sort_order ?? 0)
@@ -40,7 +42,7 @@ export default function ProductForm({ onSuccess, editProduct, onCancelEdit }: Pr
       setImageFile(null)
     } else {
       setName(''); setSummary(''); setCategory(''); setDescription('')
-      setSaleUrl(''); setStatus('surveying'); setGoalVotes(333); setSortOrder(0)
+      setSaleUrl(''); setOpenChatUrl(''); setStatus('surveying'); setGoalVotes(333); setSortOrder(0)
       setImagePreview(null); setImageFile(null)
     }
     setError('')
@@ -77,6 +79,7 @@ export default function ProductForm({ onSuccess, editProduct, onCancelEdit }: Pr
         description: description || null, image_url, status,
         goal_votes: goalVotes, sort_order: sortOrder,
         sale_url: saleUrl || null,
+        open_chat_url: openChatUrl || null,
       }
 
       if (isEdit && editProduct) {
@@ -146,6 +149,10 @@ export default function ProductForm({ onSuccess, editProduct, onCancelEdit }: Pr
         <div className="md:col-span-2">
           <label className="block text-sm font-medium mb-1.5" style={{color:'#183328'}}>상품 링크 (선택)</label>
           <input type="url" value={saleUrl} onChange={(e) => setSaleUrl(e.target.value)} placeholder="https://..." className={inputCls} style={style} />
+        </div>
+        <div className="md:col-span-2">
+          <label className="block text-sm font-medium mb-1.5" style={{color:'#183328'}}>오픈카톡 링크 (투표 완료 시 공유)</label>
+          <input type="url" value={openChatUrl} onChange={(e) => setOpenChatUrl(e.target.value)} placeholder="https://open.kakao.com/..." className={inputCls} style={style} />
         </div>
         <div className="md:col-span-2">
           <label className="block text-sm font-medium mb-1.5" style={{color:'#183328'}}>상세 설명 (선택)</label>

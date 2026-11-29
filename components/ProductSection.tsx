@@ -9,6 +9,7 @@ const FILTER_OPTIONS = [
   { value: 'surveying',   label: '함께 고르는 중', activeStyle: { background:'#183328', color:'white' },         inactiveStyle: { background:'white', color:'#4d5f55', border:'1.5px solid #eadcc2' } },
   { value: 'negotiating', label: '열심히 조율 중', activeStyle: { background:'#0ea5e9', color:'white' },         inactiveStyle: { background:'#e0f2fe', color:'#0369a1', border:'1.5px solid #7dd3fc' } },
   { value: 'upcoming',    label: '커밍순! 오픈 임박', activeStyle: { background:'#16a34a', color:'white' },      inactiveStyle: { background:'#dcfce7', color:'#15803d', border:'1.5px solid #86efac' } },
+  { value: 'live',        label: '공구 진행중',       activeStyle: { background:'#ec4899', color:'white' },      inactiveStyle: { background:'#fce7f3', color:'#9d174d', border:'1.5px solid #f9a8d4' } },
 ]
 
 interface ProductSectionProps {
@@ -39,7 +40,7 @@ export default function ProductSection({ products, kakaoUrl }: ProductSectionPro
             <div>
               <h2 className="text-3xl mb-2" style={{color:'#183328'}}>어떤 꿀템으로 공구할까요?</h2>
               <span className="inline-flex items-center gap-1 text-sm font-bold px-4 py-2 rounded-full" style={{background:'#fff3cd', color:'#7a5c00'}}>
-                🔥 333표 달성하면 바로 공구 추진!
+                🔥 333명 모이면 바로 공구 런칭!
               </span>
             </div>
             <select

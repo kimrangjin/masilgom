@@ -68,9 +68,11 @@ export async function DELETE(request: NextRequest) {
   try {
     const body = await request.json()
     const { productId } = body
+    console.log('[vote DELETE] productId:', productId)
     if (!productId) return NextResponse.json({ error: '상품 ID가 필요합니다.' }, { status: 400 })
 
     const voterKey = request.cookies.get('mg_voter')?.value
+    console.log('[vote DELETE] voterKey:', voterKey ? '있음' : '없음')
     if (!voterKey) return NextResponse.json({ error: '투표 기록이 없습니다.' }, { status: 404 })
 
     const supabase = createClient()
@@ -80,9 +82,13 @@ export async function DELETE(request: NextRequest) {
       .eq('product_id', productId)
       .eq('voter_key', voterKey)
 
-    if (error) return NextResponse.json({ error: '취소 처리 중 오류가 발생했습니다.' }, { status: 500 })
+    if (error) {
+      console.error('[vote DELETE] supabase error:', error)
+      return NextResponse.json({ error: '취소 처리 중 오류가 발생했습니다.', detail: error.message }, { status: 500 })
+    }
     return NextResponse.json({ success: true })
-  } catch {
+  } catch (e) {
+    console.error('[vote DELETE] catch:', e)
     return NextResponse.json({ error: '서버 오류가 발생했습니다.' }, { status: 500 })
   }
 }

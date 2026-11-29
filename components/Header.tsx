@@ -16,7 +16,7 @@ export default function Header() {
         {/* 로고 */}
         <Link href="/" className="flex items-center gap-2.5 flex-shrink-0">
           <div className="relative w-9 h-9 rounded-xl overflow-hidden">
-            <Image src="/masilgom-logo.jpg" alt="마실곰" fill className="object-cover" />
+            <Image src="/masilgom-logo.jpg" alt="마실곰" fill sizes="40px" className="object-cover" />
           </div>
           <div className="flex flex-col leading-none">
             <span className="font-serif text-[15px] font-black text-green-deep tracking-tight">마실곰</span>

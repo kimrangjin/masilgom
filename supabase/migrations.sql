@@ -38,3 +38,7 @@ CREATE POLICY "Anyone can insert votes"
 -- 6. 보안 정책: 누구나 투표 조회 가능 (투표 수 확인용)
 CREATE POLICY "Anyone can read votes"
   ON votes FOR SELECT USING (true);
+
+-- 7. 보안 정책: 누구나 투표 취소 가능 (API에서 voter_key로 본인 확인)
+CREATE POLICY "Anyone can delete own votes"
+  ON votes FOR DELETE USING (true);

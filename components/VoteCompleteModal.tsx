@@ -27,16 +27,15 @@ export default function VoteCompleteModal({ productName, kakaoUrl, onClose }: Vo
             </div>
           </div>
 
-          <h3 className="font-serif text-xl text-center mb-2" style={{color:'#183328'}}>소싱 희망 투표 완료!</h3>
+          <h3 className="font-serif text-xl text-center mb-2" style={{color:'#183328'}}>공구 희망템 요청 완료!</h3>
           <p className="text-sm text-center mb-5" style={{color:'#4d5f55'}}>
-            <strong style={{color:'#183328'}}>{productName}</strong>에 한 표를 보태셨어요.<br />
-            목표 인원이 모이면 제조사 협의를 시작합니다.
+            <strong style={{color:'#183328'}}>{productName}</strong> 공구 요청에 참여하셨어요.
           </p>
 
-          {/* 오픈카톡 유도 박스 */}
+          {/* 오픈링크 유도 박스 */}
           <div className="rounded-[16px] p-4 mb-5" style={{background:'#fee9a8'}}>
             <p className="font-bold text-sm mb-1" style={{color:'#5a3500'}}>🎉 오픈카톡방에서 함께 공구 준비해요!</p>
-            <p className="text-xs" style={{color:'#7a5c00'}}>333명이 모이면 바로 공구 추진! 오픈카톡방에 입장해서 소식을 가장 먼저 받아보세요.</p>
+            <p className="text-xs" style={{color:'#7a5c00'}}>공구 소식을 가장 먼저 받아보실 수 있어요. 오픈카톡방에서 함께해요!</p>
           </div>
 
           {/* 주 버튼 */}
