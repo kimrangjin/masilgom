@@ -45,7 +45,7 @@ export default async function LivePage() {
   return (
     <div>
       {/* 페이지 헤더 */}
-      <section className="py-12" style={{background:'#183328'}}>
+      <section className="py-14" style={{background:'#183328'}}>
         <div className="container-main">
           <p className="text-xs font-bold tracking-widest uppercase mb-2" style={{color:'#f2b866'}}>LIVE GROUP BUY</p>
           <div className="flex items-center gap-3 mb-2">
