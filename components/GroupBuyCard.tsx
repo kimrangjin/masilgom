@@ -1,5 +1,4 @@
 import Image from 'next/image'
-import Link from 'next/link'
 import { Product } from '@/lib/types'
 import { calcDiscount, formatPrice, calcDday } from '@/lib/utils'
 
@@ -49,20 +48,23 @@ export default function GroupBuyCard({ product }: Props) {
       {/* 콘텐츠 */}
       <div className="p-5 flex flex-col flex-1">
         <p className="font-bold text-lg leading-snug mb-1" style={{color:'#183328'}}>{product.name}</p>
+        {product.promo_text && (
+          <p className="text-sm font-semibold mb-1" style={{color:'#f2b866'}}>{product.promo_text}</p>
+        )}
         {product.key_benefit && (
-          <p className="text-sm mb-3 line-clamp-1" style={{color:'#4d5f55'}}>{product.key_benefit}</p>
+          <p className="text-sm mb-3 line-clamp-2" style={{color:'#4d5f55'}}>{product.key_benefit}</p>
         )}
 
         {/* 가격 */}
         <div className="mt-auto">
           {product.store_price && (
-            <p className="text-sm line-through mb-0.5" style={{color:'#8a9e96'}}>
+            <p className="text-base line-through mb-0.5" style={{color:'#8a9e96'}}>
               스토어가 {formatPrice(product.store_price)}
             </p>
           )}
           <div className="flex items-center gap-2 flex-wrap mb-3">
             {product.group_price && (
-              <p className="text-xl font-bold" style={{color:'#183328'}}>
+              <p className="text-2xl font-bold" style={{color:'#183328'}}>
                 공구가 {formatPrice(product.group_price)}
               </p>
             )}
@@ -74,28 +76,17 @@ export default function GroupBuyCard({ product }: Props) {
           </div>
 
           {/* 버튼 */}
-          <div className="flex gap-2">
-            {product.payment_url && (
-              <a
-                href={product.payment_url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex-1 text-center text-sm font-bold py-2.5 rounded-btn text-white transition-opacity hover:opacity-90"
-                style={{background:'#183328'}}
-              >
-                공구가로 구매하기
-              </a>
-            )}
-            {product.slug && (
-              <Link
-                href={`/products/${product.slug}`}
-                className="flex-shrink-0 text-sm font-medium px-4 py-2.5 rounded-btn border transition-colors hover:bg-cream"
-                style={{borderColor:'#eadcc2', color:'#183328'}}
-              >
-                자세히 보기
-              </Link>
-            )}
-          </div>
+          {product.payment_url && (
+            <a
+              href={product.payment_url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block text-center text-sm font-bold py-2.5 rounded-btn text-white transition-opacity hover:opacity-90"
+              style={{background:'#183328'}}
+            >
+              공구가로 구매하기
+            </a>
+          )}
         </div>
       </div>
     </div>
