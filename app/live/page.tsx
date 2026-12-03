@@ -52,7 +52,7 @@ export default async function LivePage() {
             <h1 className="text-4xl text-white">진행중인 공구</h1>
             <span className="text-xs font-bold px-2.5 py-1 rounded-full" style={{background:'#f2b866', color:'#183328'}}>고객 전용</span>
           </div>
-          <p className="text-sm" style={{color:'#8aad9d'}}>마실곰이 직접 운영하는 공동구매입니다. 네이버스토어에서 바로 구매하세요.</p>
+          <p className="text-sm text-white opacity-80">마실곰이 직접 운영하는 공동구매입니다. 네이버스토어에서 바로 구매하세요.</p>
         </div>
       </section>
 
