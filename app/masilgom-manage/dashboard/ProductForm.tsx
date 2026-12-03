@@ -234,22 +234,22 @@ export default function ProductForm({ onSuccess, editProduct, onCancelEdit }: Pr
           </select>
         </div>
 
-        {/* 가격 (두 타입 공통 — group_price는 공통, store_price는 active만 의미 있음) */}
+        {/* 가격 (두 타입 공통) */}
+        <div>
+          <label className="block text-sm font-medium mb-1.5" style={{color:'#183328'}}>
+            스토어가 (원)
+            {discount !== null && (
+              <span className="ml-2 text-xs font-bold px-2 py-0.5 rounded-full" style={{background:'#f2b866', color:'#183328'}}>{discount}% 할인</span>
+            )}
+          </label>
+          <input type="number" value={storePrice} onChange={(e) => setStorePrice(e.target.value)} placeholder="예: 25000" className={cls} style={st} min={0} />
+        </div>
         <div>
           <label className="block text-sm font-medium mb-1.5" style={{color:'#183328'}}>공구가 (원)</label>
           <input type="number" value={groupPrice} onChange={(e) => setGroupPrice(e.target.value)} placeholder="예: 18000" className={cls} style={st} min={0} />
         </div>
         {isActive && (
           <>
-            <div>
-              <label className="block text-sm font-medium mb-1.5" style={{color:'#183328'}}>
-                스토어가 (원)
-                {discount !== null && (
-                  <span className="ml-2 text-xs font-bold px-2 py-0.5 rounded-full" style={{background:'#f2b866', color:'#183328'}}>{discount}% 할인</span>
-                )}
-              </label>
-              <input type="number" value={storePrice} onChange={(e) => setStorePrice(e.target.value)} placeholder="예: 25000" className={cls} style={st} min={0} />
-            </div>
             <div className="md:col-span-2">
               <label className="block text-sm font-medium mb-1.5" style={{color:'#183328'}}>결제 링크 (네이버스토어)</label>
               <input type="url" value={paymentUrl} onChange={(e) => setPaymentUrl(e.target.value)} placeholder="https://smartstore.naver.com/..." className={cls} style={st} />
