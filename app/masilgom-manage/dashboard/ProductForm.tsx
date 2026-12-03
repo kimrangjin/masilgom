@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from 'react'
 import { createClient } from '@/lib/supabase/client'
-import { Product, STATUS_LABELS, ALL_STATUSES, ProductStatus } from '@/lib/types'
+import { Product, STATUS_LABELS, ALL_STATUSES, ProductStatus, ProductType } from '@/lib/types'
+import { calcDiscount, generateSlug } from '@/lib/utils'
 
 interface ProductFormProps {
   onSuccess: () => void
@@ -13,37 +14,71 @@ interface ProductFormProps {
 export default function ProductForm({ onSuccess, editProduct, onCancelEdit }: ProductFormProps) {
   const isEdit = !!editProduct
 
+  const [type, setType] = useState<ProductType>('influencer_available')
   const [name, setName] = useState('')
+  const [slug, setSlug] = useState('')
   const [summary, setSummary] = useState('')
   const [category, setCategory] = useState('')
-  const [description, setDescription] = useState('')
-  const [saleUrl, setSaleUrl] = useState('')
-  const [openChatUrl, setOpenChatUrl] = useState('')
-  const [status, setStatus] = useState<ProductStatus>('surveying')
-  const [goalVotes, setGoalVotes] = useState(333)
+  const [keyBenefit, setKeyBenefit] = useState('')
+  const [status, setStatus] = useState<ProductStatus>('live')
   const [sortOrder, setSortOrder] = useState(0)
   const [imageFile, setImageFile] = useState<File | null>(null)
   const [imagePreview, setImagePreview] = useState<string | null>(null)
+  // 가격 (active_groupbuy)
+  const [storePrice, setStorePrice] = useState('')
+  const [groupPrice, setGroupPrice] = useState('')
+  const [paymentUrl, setPaymentUrl] = useState('')
+  const [startDate, setStartDate] = useState('')
+  const [endDate, setEndDate] = useState('')
+  // 상세 (active_groupbuy 상세 페이지)
+  const [promoText, setPromoText] = useState('')
+  const [promoImages, setPromoImages] = useState('')
+  const [benefits, setBenefits] = useState('')
+  const [shippingFee, setShippingFee] = useState('')
+  const [shippingSchedule, setShippingSchedule] = useState('')
+  const [exchangePolicy, setExchangePolicy] = useState('')
+  const [csContact, setCsContact] = useState('')
+  const [productInfo, setProductInfo] = useState('')
+  const [sellerInfo, setSellerInfo] = useState('')
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState('')
 
+  const discount = calcDiscount(Number(storePrice) || null, Number(groupPrice) || null)
+
   useEffect(() => {
     if (editProduct) {
+      setType(editProduct.type || 'influencer_available')
       setName(editProduct.name)
+      setSlug(editProduct.slug || '')
       setSummary(editProduct.summary || '')
       setCategory(editProduct.category || '')
-      setDescription(editProduct.description || '')
-      setSaleUrl(editProduct.sale_url || '')
-      setOpenChatUrl(editProduct.open_chat_url || '')
+      setKeyBenefit(editProduct.key_benefit || '')
       setStatus(editProduct.status)
-      setGoalVotes(editProduct.goal_votes ?? 333)
       setSortOrder(editProduct.sort_order ?? 0)
       setImagePreview(editProduct.image_url || null)
       setImageFile(null)
+      setStorePrice(editProduct.store_price?.toString() || '')
+      setGroupPrice(editProduct.group_price?.toString() || '')
+      setPaymentUrl(editProduct.payment_url || '')
+      setStartDate(editProduct.start_date ? editProduct.start_date.slice(0, 16) : '')
+      setEndDate(editProduct.end_date ? editProduct.end_date.slice(0, 16) : '')
+      setPromoText(editProduct.promo_text || '')
+      setPromoImages((editProduct.promo_images || []).join('\n'))
+      setBenefits((editProduct.benefits || []).join('\n'))
+      setShippingFee(editProduct.shipping_fee || '')
+      setShippingSchedule(editProduct.shipping_schedule || '')
+      setExchangePolicy(editProduct.exchange_policy || '')
+      setCsContact(editProduct.cs_contact || '')
+      setProductInfo(editProduct.product_info || '')
+      setSellerInfo(editProduct.seller_info || '')
     } else {
-      setName(''); setSummary(''); setCategory(''); setDescription('')
-      setSaleUrl(''); setOpenChatUrl(''); setStatus('surveying'); setGoalVotes(333); setSortOrder(0)
-      setImagePreview(null); setImageFile(null)
+      setType('influencer_available')
+      setName(''); setSlug(''); setSummary(''); setCategory(''); setKeyBenefit('')
+      setStatus('live'); setSortOrder(0); setImagePreview(null); setImageFile(null)
+      setStorePrice(''); setGroupPrice(''); setPaymentUrl(''); setStartDate(''); setEndDate('')
+      setPromoText(''); setPromoImages(''); setBenefits('')
+      setShippingFee(''); setShippingSchedule(''); setExchangePolicy('')
+      setCsContact(''); setProductInfo(''); setSellerInfo('')
     }
     setError('')
   }, [editProduct])
@@ -74,12 +109,39 @@ export default function ProductForm({ onSuccess, editProduct, onCancelEdit }: Pr
         image_url = urlData.publicUrl
       }
 
+      // URL 전체가 입력된 경우 마지막 경로만 추출
+      const cleanSlug = (s: string) => {
+        let v = s.trim()
+        try { v = new URL(v.startsWith('http') ? v : 'https://' + v).pathname.split('/').filter(Boolean).pop() || v } catch { /* not a URL */ }
+        return v.toLowerCase().replace(/[^a-z0-9가-힣]+/g, '-').replace(/^-|-$/g, '')
+      }
+      const rawSlug = slug.trim() || (!isEdit ? generateSlug(name) : editProduct?.slug || generateSlug(name))
+      const finalSlug = cleanSlug(rawSlug)
+
       const payload = {
-        name, summary: summary || null, category: category || null,
-        description: description || null, image_url, status,
-        goal_votes: goalVotes, sort_order: sortOrder,
-        sale_url: saleUrl || null,
-        open_chat_url: openChatUrl || null,
+        type,
+        name,
+        slug: finalSlug,
+        summary: summary || null,
+        category: category || null,
+        key_benefit: keyBenefit || null,
+        image_url,
+        status,
+        sort_order: sortOrder,
+        store_price: storePrice ? Number(storePrice) : null,
+        group_price: groupPrice ? Number(groupPrice) : null,
+        payment_url: paymentUrl || null,
+        start_date: startDate ? new Date(startDate).toISOString() : null,
+        end_date: endDate ? new Date(endDate).toISOString() : null,
+        promo_text: promoText || null,
+        promo_images: promoImages ? promoImages.split('\n').filter(Boolean) : null,
+        benefits: benefits ? benefits.split('\n').filter(Boolean) : null,
+        shipping_fee: shippingFee || null,
+        shipping_schedule: shippingSchedule || null,
+        exchange_policy: exchangePolicy || null,
+        cs_contact: csContact || null,
+        product_info: productInfo || null,
+        seller_info: sellerInfo || null,
       }
 
       if (isEdit && editProduct) {
@@ -97,9 +159,6 @@ export default function ProductForm({ onSuccess, editProduct, onCancelEdit }: Pr
           body: JSON.stringify(payload),
         })
         if (!res.ok) { const d = await res.json(); throw new Error(d.error || '등록 실패') }
-        setName(''); setSummary(''); setCategory(''); setDescription('')
-        setStatus('surveying'); setGoalVotes(200); setSortOrder(0)
-        setImageFile(null); setImagePreview(null)
       }
       onSuccess()
     } catch (err) {
@@ -109,55 +168,106 @@ export default function ProductForm({ onSuccess, editProduct, onCancelEdit }: Pr
     }
   }
 
-  const inputCls = "w-full border rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-green-600"
-  const style = {borderColor:'#eadcc2'}
+  const cls = "w-full border rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-green-600"
+  const st = {borderColor:'#eadcc2'}
+  const isActive = type === 'active_groupbuy'
 
   return (
-    <form onSubmit={handleSubmit} className="bg-white border rounded-2xl p-6" style={style}>
+    <form onSubmit={handleSubmit} className="bg-white border rounded-2xl p-6" style={st}>
       <div className="flex items-center justify-between mb-5">
         <h2 className="text-lg font-bold" style={{color:'#183328'}}>{isEdit ? '상품 수정' : '상품 추가'}</h2>
         {isEdit && <button type="button" onClick={onCancelEdit} className="text-sm" style={{color:'#8a9e96'}}>취소</button>}
       </div>
 
+      {/* 상품 구분 */}
+      <div className="mb-5 p-4 rounded-xl" style={{background:'#f9f7f0'}}>
+        <label className="block text-sm font-bold mb-3" style={{color:'#183328'}}>상품 구분 *</label>
+        <div className="flex gap-3">
+          <label className={`flex-1 flex items-center gap-2 p-3 rounded-xl border cursor-pointer transition-colors ${type === 'influencer_available' ? 'border-green-deep bg-white' : 'border-transparent'}`}
+            style={{border: type === 'influencer_available' ? '2px solid #183328' : '2px solid #eadcc2'}}>
+            <input type="radio" name="type" value="influencer_available" checked={type === 'influencer_available'} onChange={() => setType('influencer_available')} className="sr-only" />
+            <div>
+              <p className="text-sm font-bold" style={{color:'#183328'}}>공구 가능 상품</p>
+              <p className="text-xs" style={{color:'#8a9e96'}}>인플루언서용 — DM 문의 유도</p>
+            </div>
+          </label>
+          <label className={`flex-1 flex items-center gap-2 p-3 rounded-xl border cursor-pointer transition-colors`}
+            style={{border: type === 'active_groupbuy' ? '2px solid #183328' : '2px solid #eadcc2'}}>
+            <input type="radio" name="type" value="active_groupbuy" checked={type === 'active_groupbuy'} onChange={() => setType('active_groupbuy')} className="sr-only" />
+            <div>
+              <p className="text-sm font-bold" style={{color:'#183328'}}>진행중 공구</p>
+              <p className="text-xs" style={{color:'#8a9e96'}}>마실곰 직접 운영 — 결제 링크 연결</p>
+            </div>
+          </label>
+        </div>
+      </div>
+
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {/* 기본 정보 */}
         <div className="md:col-span-2">
-          <label className="block text-sm font-medium mb-1.5" style={{color:'#183328'}}>상품명 <span className="text-red-500">*</span></label>
-          <input type="text" value={name} onChange={(e) => setName(e.target.value)} placeholder="상품명" className={inputCls} style={style} required />
+          <label className="block text-sm font-medium mb-1.5" style={{color:'#183328'}}>상품명 *</label>
+          <input type="text" value={name} onChange={(e) => setName(e.target.value)} placeholder="상품명" className={cls} style={st} required />
         </div>
         <div className="md:col-span-2">
-          <label className="block text-sm font-medium mb-1.5" style={{color:'#183328'}}>한 줄 설명 (카드에 표시)</label>
-          <input type="text" value={summary} onChange={(e) => setSummary(e.target.value)} placeholder="상품의 핵심 특징을 한 줄로" className={inputCls} style={style} />
+          <label className="block text-sm font-medium mb-1.5" style={{color:'#183328'}}>
+            URL 슬러그
+            <span className="ml-2 text-xs font-normal" style={{color:'#8a9e96'}}>공백 → 자동 생성 (/products/[슬러그])</span>
+          </label>
+          <input type="text" value={slug} onChange={(e) => setSlug(e.target.value)} placeholder="비우면 자동 생성" className={cls} style={st} />
+        </div>
+        <div className="md:col-span-2">
+          <label className="block text-sm font-medium mb-1.5" style={{color:'#183328'}}>핵심 이점 한 줄 (카드에 표시)</label>
+          <input type="text" value={keyBenefit} onChange={(e) => setKeyBenefit(e.target.value)} placeholder="예: 국내산 100% 압착 참기름, 500ml" className={cls} style={st} />
         </div>
         <div>
-          <label className="block text-sm font-medium mb-1.5" style={{color:'#183328'}}>카테고리 (한두 글자)</label>
-          <input type="text" value={category} onChange={(e) => setCategory(e.target.value)} placeholder="예: 오일, 김, 참깨" className={inputCls} style={style} maxLength={4} />
-        </div>
-        <div>
-          <label className="block text-sm font-medium mb-1.5" style={{color:'#183328'}}>소싱 상태</label>
-          <select value={status} onChange={(e) => setStatus(e.target.value as ProductStatus)} className={inputCls} style={style}>
-            {ALL_STATUSES.map((s) => <option key={s} value={s}>{STATUS_LABELS[s]}</option>)}
-          </select>
-        </div>
-        <div>
-          <label className="block text-sm font-medium mb-1.5" style={{color:'#183328'}}>목표 인원</label>
-          <input type="number" value={goalVotes} onChange={(e) => setGoalVotes(Number(e.target.value))} className={inputCls} style={style} min={1} />
+          <label className="block text-sm font-medium mb-1.5" style={{color:'#183328'}}>카테고리</label>
+          <input type="text" value={category} onChange={(e) => setCategory(e.target.value)} placeholder="예: 오일, 김, 참깨" className={cls} style={st} maxLength={6} />
         </div>
         <div>
           <label className="block text-sm font-medium mb-1.5" style={{color:'#183328'}}>노출 순서</label>
-          <input type="number" value={sortOrder} onChange={(e) => setSortOrder(Number(e.target.value))} className={inputCls} style={style} min={0} />
+          <input type="number" value={sortOrder} onChange={(e) => setSortOrder(Number(e.target.value))} className={cls} style={st} min={0} />
         </div>
-        <div className="md:col-span-2">
-          <label className="block text-sm font-medium mb-1.5" style={{color:'#183328'}}>상품 링크 (선택)</label>
-          <input type="url" value={saleUrl} onChange={(e) => setSaleUrl(e.target.value)} placeholder="https://..." className={inputCls} style={style} />
+        <div>
+          <label className="block text-sm font-medium mb-1.5" style={{color:'#183328'}}>상태</label>
+          <select value={status} onChange={(e) => setStatus(e.target.value as ProductStatus)} className={cls} style={st}>
+            {ALL_STATUSES.map((s) => <option key={s} value={s}>{STATUS_LABELS[s]}</option>)}
+          </select>
         </div>
-        <div className="md:col-span-2">
-          <label className="block text-sm font-medium mb-1.5" style={{color:'#183328'}}>오픈카톡 링크 (투표 완료 시 공유)</label>
-          <input type="url" value={openChatUrl} onChange={(e) => setOpenChatUrl(e.target.value)} placeholder="https://open.kakao.com/..." className={inputCls} style={style} />
+
+        {/* 가격 (두 타입 공통 — group_price는 공통, store_price는 active만 의미 있음) */}
+        <div>
+          <label className="block text-sm font-medium mb-1.5" style={{color:'#183328'}}>공구가 (원)</label>
+          <input type="number" value={groupPrice} onChange={(e) => setGroupPrice(e.target.value)} placeholder="예: 18000" className={cls} style={st} min={0} />
         </div>
-        <div className="md:col-span-2">
-          <label className="block text-sm font-medium mb-1.5" style={{color:'#183328'}}>상세 설명 (선택)</label>
-          <textarea value={description} onChange={(e) => setDescription(e.target.value)} rows={2} className={`${inputCls} resize-none`} style={style} />
-        </div>
+        {isActive && (
+          <>
+            <div>
+              <label className="block text-sm font-medium mb-1.5" style={{color:'#183328'}}>
+                스토어가 (원)
+                {discount !== null && (
+                  <span className="ml-2 text-xs font-bold px-2 py-0.5 rounded-full" style={{background:'#f2b866', color:'#183328'}}>{discount}% 할인</span>
+                )}
+              </label>
+              <input type="number" value={storePrice} onChange={(e) => setStorePrice(e.target.value)} placeholder="예: 25000" className={cls} style={st} min={0} />
+            </div>
+            <div className="md:col-span-2">
+              <label className="block text-sm font-medium mb-1.5" style={{color:'#183328'}}>결제 링크 (네이버스토어)</label>
+              <input type="url" value={paymentUrl} onChange={(e) => setPaymentUrl(e.target.value)} placeholder="https://smartstore.naver.com/..." className={cls} style={st} />
+            </div>
+            <div>
+              <label className="block text-sm font-medium mb-1.5" style={{color:'#183328'}}>공구 시작일
+                <span className="ml-2 text-xs font-normal" style={{color:'#8a9e96'}}>도달 시 자동으로 "진행중"으로 전환</span>
+              </label>
+              <input type="datetime-local" value={startDate} onChange={(e) => setStartDate(e.target.value)} className={cls} style={st} />
+            </div>
+            <div>
+              <label className="block text-sm font-medium mb-1.5" style={{color:'#183328'}}>공구 마감일</label>
+              <input type="datetime-local" value={endDate} onChange={(e) => setEndDate(e.target.value)} className={cls} style={st} />
+            </div>
+          </>
+        )}
+
+        {/* 이미지 */}
         <div className="md:col-span-2">
           <label className="block text-sm font-medium mb-1.5" style={{color:'#183328'}}>대표 이미지</label>
           <input type="file" accept="image/*" onChange={handleImageChange}
@@ -169,6 +279,59 @@ export default function ProductForm({ onSuccess, editProduct, onCancelEdit }: Pr
             </div>
           )}
         </div>
+
+        {/* 상세 페이지 필드 (active_groupbuy 또는 선택 입력) */}
+        {isActive && (
+          <>
+            <div className="md:col-span-2 mt-2">
+              <div className="border-t pt-4" style={{borderColor:'#f0ebe0'}}>
+                <p className="text-xs font-bold tracking-wide uppercase mb-4" style={{color:'#8a9e96'}}>상세 페이지 내용</p>
+              </div>
+            </div>
+            <div className="md:col-span-2">
+              <label className="block text-sm font-medium mb-1.5" style={{color:'#183328'}}>추천 이유 / 홍보 내용</label>
+              <textarea value={promoText} onChange={(e) => setPromoText(e.target.value)} rows={4} className={`${cls} resize-none`} style={st} placeholder="상품의 특징, 사용 장면, 추천 이유 등" />
+            </div>
+            <div className="md:col-span-2">
+              <label className="block text-sm font-medium mb-1.5" style={{color:'#183328'}}>
+                공구 혜택
+                <span className="ml-2 text-xs font-normal" style={{color:'#8a9e96'}}>한 줄에 하나씩 입력</span>
+              </label>
+              <textarea value={benefits} onChange={(e) => setBenefits(e.target.value)} rows={3} className={`${cls} resize-none`} style={st} placeholder={"가격 할인 20%\n사은품: 미니 샘플 증정\n무료배송"} />
+            </div>
+            <div className="md:col-span-2">
+              <label className="block text-sm font-medium mb-1.5" style={{color:'#183328'}}>
+                상세 사진 URL
+                <span className="ml-2 text-xs font-normal" style={{color:'#8a9e96'}}>한 줄에 하나씩</span>
+              </label>
+              <textarea value={promoImages} onChange={(e) => setPromoImages(e.target.value)} rows={2} className={`${cls} resize-none`} style={st} placeholder="https://..." />
+            </div>
+            <div>
+              <label className="block text-sm font-medium mb-1.5" style={{color:'#183328'}}>배송비</label>
+              <input type="text" value={shippingFee} onChange={(e) => setShippingFee(e.target.value)} placeholder="예: 무료배송 / 3,000원" className={cls} style={st} />
+            </div>
+            <div>
+              <label className="block text-sm font-medium mb-1.5" style={{color:'#183328'}}>발송 일정</label>
+              <input type="text" value={shippingSchedule} onChange={(e) => setShippingSchedule(e.target.value)} placeholder="예: 마감 후 3~5일 이내 발송" className={cls} style={st} />
+            </div>
+            <div>
+              <label className="block text-sm font-medium mb-1.5" style={{color:'#183328'}}>교환·환불 정책</label>
+              <input type="text" value={exchangePolicy} onChange={(e) => setExchangePolicy(e.target.value)} placeholder="예: 수령 후 7일 이내 가능" className={cls} style={st} />
+            </div>
+            <div>
+              <label className="block text-sm font-medium mb-1.5" style={{color:'#183328'}}>CS 연락처</label>
+              <input type="text" value={csContact} onChange={(e) => setCsContact(e.target.value)} placeholder="예: 카카오톡 채널 / 이메일" className={cls} style={st} />
+            </div>
+            <div className="md:col-span-2">
+              <label className="block text-sm font-medium mb-1.5" style={{color:'#183328'}}>상품정보고시</label>
+              <textarea value={productInfo} onChange={(e) => setProductInfo(e.target.value)} rows={3} className={`${cls} resize-none`} style={st} />
+            </div>
+            <div className="md:col-span-2">
+              <label className="block text-sm font-medium mb-1.5" style={{color:'#183328'}}>네이버스토어 판매자 정보</label>
+              <textarea value={sellerInfo} onChange={(e) => setSellerInfo(e.target.value)} rows={2} className={`${cls} resize-none`} style={st} />
+            </div>
+          </>
+        )}
       </div>
 
       {error && <p className="text-red-500 text-sm mt-3">{error}</p>}

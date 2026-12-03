@@ -4,19 +4,19 @@ import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 
 export const metadata: Metadata = {
-  title: '마실곰 | 투표로 소싱하는 공동구매',
-  description: '원하는 상품에 투표하면 마실곰이 제조사와 협의해 공동구매로 열어드립니다.',
+  title: '마실곰 | 인플루언서 공동구매 파트너',
+  description: '취급 상품과 공구가를 확인하고 DM으로 상세내역을 받아보세요.',
   openGraph: {
-    title: '마실곰 | 투표로 소싱하는 공동구매',
-    description: '원하는 상품에 투표하면 마실곰이 제조사와 협의해 공동구매로 열어드립니다.',
+    title: '마실곰 | 인플루언서 공동구매 파트너',
+    description: '취급 상품과 공구가를 확인하고 DM으로 상세내역을 받아보세요.',
     type: 'website',
     url: 'https://www.masilgom.com',
     siteName: '마실곰',
   },
   twitter: {
     card: 'summary_large_image',
-    title: '마실곰 | 투표로 소싱하는 공동구매',
-    description: '원하는 상품에 투표하면 마실곰이 제조사와 협의해 공동구매로 열어드립니다.',
+    title: '마실곰 | 인플루언서 공동구매 파트너',
+    description: '취급 상품과 공구가를 확인하고 DM으로 상세내역을 받아보세요.',
   },
 }
 
@@ -25,7 +25,7 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="ko">
-      <body className="min-h-screen flex flex-col bg-cream">
+      <body className="min-h-screen flex flex-col bg-white">
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />

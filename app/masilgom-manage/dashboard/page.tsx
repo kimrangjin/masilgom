@@ -3,7 +3,9 @@
 import { useCallback, useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import Image from 'next/image'
+import Link from 'next/link'
 import { Product, STATUS_LABELS, ALL_STATUSES, ProductStatus } from '@/lib/types'
+import { calcDiscount, formatPrice } from '@/lib/utils'
 import ProductForm from './ProductForm'
 
 export default function AdminDashboardPage() {
@@ -11,6 +13,7 @@ export default function AdminDashboardPage() {
   const [products, setProducts] = useState<Product[]>([])
   const [isLoading, setIsLoading] = useState(true)
   const [editingProduct, setEditingProduct] = useState<Product | null>(null)
+  const [filterType, setFilterType] = useState<'all' | 'active_groupbuy' | 'influencer_available'>('all')
 
   const fetchProducts = useCallback(async () => {
     setIsLoading(true)
@@ -36,7 +39,7 @@ export default function AdminDashboardPage() {
   }
 
   const handleDelete = async (id: string, name: string) => {
-    if (!window.confirm(`"${name}" 상품을 삭제하시겠습니까?\n해당 상품의 투표 데이터도 함께 삭제됩니다.`)) return
+    if (!window.confirm(`"${name}" 상품을 삭제하시겠습니까?`)) return
     await fetch(`/api/admin/products/${id}`, { method: 'DELETE' })
     setProducts((prev) => prev.filter((p) => p.id !== id))
   }
@@ -46,15 +49,17 @@ export default function AdminDashboardPage() {
     router.push('/masilgom-manage')
   }
 
+  const visible = filterType === 'all' ? products : products.filter((p) => p.type === filterType)
+
   return (
     <div className="max-w-6xl mx-auto px-4 py-8">
-      <div className="flex items-center justify-between mb-8">
+      <div className="flex items-center justify-between mb-6">
         <div>
           <h1 className="text-2xl font-bold" style={{color:'#183328'}}>관리자 대시보드</h1>
-          <p className="text-sm mt-1" style={{color:'#4d5f55'}}>상품을 추가하고 소싱 상태를 관리하세요.</p>
-          <a href="/masilgom-manage/proposals" className="inline-block mt-2 text-xs font-bold px-3 py-1 rounded-full" style={{background:'#fff8ec', color:'#183328', border:'1px solid #eadcc2'}}>
+          <p className="text-sm mt-1" style={{color:'#4d5f55'}}>상품을 추가하고 상태를 관리하세요.</p>
+          <Link href="/masilgom-manage/proposals" className="inline-block mt-2 text-xs font-bold px-3 py-1 rounded-full" style={{background:'#fff8ec', color:'#183328', border:'1px solid #eadcc2'}}>
             📋 브랜드 제안서 보기
-          </a>
+          </Link>
         </div>
         <button
           onClick={handleLogout}
@@ -65,7 +70,7 @@ export default function AdminDashboardPage() {
         </button>
       </div>
 
-      {/* 상품 추가 / 수정 폼 */}
+      {/* 상품 추가/수정 폼 */}
       <div className="mb-8">
         <ProductForm
           onSuccess={fetchProducts}
@@ -76,81 +81,113 @@ export default function AdminDashboardPage() {
 
       {/* 상품 목록 */}
       <div className="bg-white border rounded-2xl overflow-hidden" style={{borderColor:'#eadcc2'}}>
-        <div className="px-6 py-4 border-b" style={{borderColor:'#eadcc2'}}>
-          <h2 className="font-bold" style={{color:'#183328'}}>상품 목록 ({products.length}개)</h2>
+        <div className="px-6 py-4 border-b flex items-center justify-between gap-4" style={{borderColor:'#eadcc2'}}>
+          <h2 className="font-bold" style={{color:'#183328'}}>상품 목록 ({visible.length}개)</h2>
+          <div className="flex gap-2">
+            {(['all','active_groupbuy','influencer_available'] as const).map((t) => (
+              <button key={t} onClick={() => setFilterType(t)}
+                className="text-xs px-3 py-1.5 rounded-full font-medium transition-colors"
+                style={filterType === t
+                  ? {background:'#183328', color:'white'}
+                  : {background:'#f9f7f0', color:'#4d5f55'}}>
+                {t === 'all' ? '전체' : t === 'active_groupbuy' ? '진행중 공구' : '공구 가능 상품'}
+              </button>
+            ))}
+          </div>
         </div>
 
         {isLoading ? (
           <div className="text-center py-12" style={{color:'#8a9e96'}}>불러오는 중...</div>
-        ) : products.length === 0 ? (
+        ) : visible.length === 0 ? (
           <div className="text-center py-12" style={{color:'#8a9e96'}}>등록된 상품이 없습니다.</div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead style={{background:'#f9f7f0'}}>
                 <tr>
-                  <th className="text-left px-4 py-3 font-medium" style={{color:'#4d5f55'}}>순서</th>
+                  <th className="text-left px-4 py-3 font-medium" style={{color:'#4d5f55'}}>구분</th>
                   <th className="text-left px-4 py-3 font-medium" style={{color:'#4d5f55'}}>이미지</th>
                   <th className="text-left px-4 py-3 font-medium" style={{color:'#4d5f55'}}>상품명</th>
-                  <th className="text-left px-4 py-3 font-medium" style={{color:'#4d5f55'}}>소싱 상태</th>
-                  <th className="text-right px-4 py-3 font-medium" style={{color:'#4d5f55'}}>투표 / 목표</th>
+                  <th className="text-left px-4 py-3 font-medium" style={{color:'#4d5f55'}}>가격</th>
+                  <th className="text-left px-4 py-3 font-medium" style={{color:'#4d5f55'}}>상태</th>
                   <th className="text-center px-4 py-3 font-medium" style={{color:'#4d5f55'}}>관리</th>
                 </tr>
               </thead>
               <tbody>
-                {products.map((product) => (
-                  <tr key={product.id} className="border-t hover:bg-gray-50/50" style={{borderColor:'#f0ebe0'}}>
-                    <td className="px-4 py-3" style={{color:'#8a9e96'}}>{product.sort_order ?? 0}</td>
-                    <td className="px-4 py-3">
-                      {product.image_url ? (
-                        <div className="relative w-12 h-9 rounded overflow-hidden border" style={{borderColor:'#eadcc2'}}>
-                          <Image src={product.image_url} alt={product.name} fill className="object-cover" sizes="48px" />
+                {visible.map((product) => {
+                  const discount = calcDiscount(product.store_price, product.group_price)
+                  return (
+                    <tr key={product.id} className="border-t hover:bg-gray-50/50" style={{borderColor:'#f0ebe0'}}>
+                      <td className="px-4 py-3">
+                        <span className="text-xs font-medium px-2 py-0.5 rounded-full whitespace-nowrap"
+                          style={product.type === 'active_groupbuy'
+                            ? {background:'#183328', color:'white'}
+                            : {background:'#fff8ec', color:'#183328', border:'1px solid #eadcc2'}}>
+                          {product.type === 'active_groupbuy' ? '진행중' : '인플루언서'}
+                        </span>
+                      </td>
+                      <td className="px-4 py-3">
+                        {product.image_url ? (
+                          <div className="relative w-12 h-9 rounded overflow-hidden border" style={{borderColor:'#eadcc2'}}>
+                            <Image src={product.image_url} alt={product.name} fill className="object-cover" sizes="48px" />
+                          </div>
+                        ) : (
+                          <div className="w-12 h-9 rounded flex items-center justify-center text-xs" style={{background:'#f0ebe0', color:'#8a9e96'}}>없음</div>
+                        )}
+                      </td>
+                      <td className="px-4 py-3">
+                        <p className="font-medium" style={{color:'#183328'}}>{product.name}</p>
+                        {product.key_benefit && (
+                          <p className="text-xs mt-0.5 line-clamp-1" style={{color:'#8a9e96'}}>{product.key_benefit}</p>
+                        )}
+                        {product.slug && (
+                          <a href={`/products/${product.slug}`} target="_blank" rel="noopener noreferrer"
+                            className="text-xs underline" style={{color:'#8a9e96'}}>/products/{product.slug}</a>
+                        )}
+                      </td>
+                      <td className="px-4 py-3 whitespace-nowrap" style={{color:'#183328'}}>
+                        {product.group_price ? (
+                          <div>
+                            <p className="font-medium">{formatPrice(product.group_price)}</p>
+                            {discount !== null && (
+                              <p className="text-xs" style={{color:'#f2b866'}}>{discount}% 할인</p>
+                            )}
+                          </div>
+                        ) : <span style={{color:'#8a9e96'}}>-</span>}
+                      </td>
+                      <td className="px-4 py-3">
+                        <select
+                          value={product.status}
+                          onChange={(e) => handleStatusChange(product.id, e.target.value as ProductStatus)}
+                          className="border rounded-lg px-2 py-1.5 text-xs"
+                          style={{borderColor:'#eadcc2', color:'#183328'}}
+                        >
+                          {ALL_STATUSES.map((s) => (
+                            <option key={s} value={s}>{STATUS_LABELS[s]}</option>
+                          ))}
+                        </select>
+                      </td>
+                      <td className="px-4 py-3 text-center">
+                        <div className="flex items-center justify-center gap-2">
+                          <button
+                            onClick={() => { setEditingProduct(product); window.scrollTo({ top: 0, behavior: 'smooth' }) }}
+                            className="text-xs border px-3 py-1.5 rounded-lg transition-colors hover:opacity-80"
+                            style={{borderColor:'#24493a', color:'#24493a'}}
+                          >
+                            수정
+                          </button>
+                          <button
+                            onClick={() => handleDelete(product.id, product.name)}
+                            className="text-xs border px-3 py-1.5 rounded-lg transition-colors hover:border-red-300 hover:text-red-600"
+                            style={{borderColor:'#fca5a5', color:'#ef4444'}}
+                          >
+                            삭제
+                          </button>
                         </div>
-                      ) : (
-                        <div className="w-12 h-9 rounded flex items-center justify-center text-xs" style={{background:'#f0ebe0', color:'#8a9e96'}}>없음</div>
-                      )}
-                    </td>
-                    <td className="px-4 py-3">
-                      <p className="font-medium" style={{color:'#183328'}}>{product.name}</p>
-                      {(product.summary || product.description) && (
-                        <p className="text-xs mt-0.5 line-clamp-1" style={{color:'#8a9e96'}}>{product.summary || product.description}</p>
-                      )}
-                    </td>
-                    <td className="px-4 py-3">
-                      <select
-                        value={product.status}
-                        onChange={(e) => handleStatusChange(product.id, e.target.value as ProductStatus)}
-                        className="border rounded-lg px-2 py-1.5 text-xs"
-                        style={{borderColor:'#eadcc2', color:'#183328'}}
-                      >
-                        {ALL_STATUSES.map((s) => (
-                          <option key={s} value={s}>{STATUS_LABELS[s]}</option>
-                        ))}
-                      </select>
-                    </td>
-                    <td className="px-4 py-3 text-right font-medium" style={{color:'#183328'}}>
-                      {(product.vote_count ?? 0).toLocaleString()} / {product.goal_votes ?? 200}
-                    </td>
-                    <td className="px-4 py-3 text-center">
-                      <div className="flex items-center justify-center gap-2">
-                        <button
-                          onClick={() => { setEditingProduct(product); window.scrollTo({ top: 0, behavior: 'smooth' }) }}
-                          className="text-xs border px-3 py-1.5 rounded-lg transition-colors hover:opacity-80"
-                          style={{borderColor:'#24493a', color:'#24493a'}}
-                        >
-                          수정
-                        </button>
-                        <button
-                          onClick={() => handleDelete(product.id, product.name)}
-                          className="text-xs border px-3 py-1.5 rounded-lg transition-colors hover:border-red-300 hover:text-red-600"
-                          style={{borderColor:'#fca5a5', color:'#ef4444'}}
-                        >
-                          삭제
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
-                ))}
+                      </td>
+                    </tr>
+                  )
+                })}
               </tbody>
             </table>
           </div>

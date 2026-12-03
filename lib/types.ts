@@ -6,6 +6,8 @@ export type ProductStatus =
   | 'closed'
   | 'dropped'
 
+export type ProductType = 'active_groupbuy' | 'influencer_available'
+
 export const STATUS_LABELS: Record<ProductStatus, string> = {
   surveying:   '공구 오픈 희망',
   negotiating: '소싱 협의 중',
@@ -22,6 +24,8 @@ export const ALL_STATUSES: ProductStatus[] = [
 export interface Product {
   id: string
   name: string
+  type: ProductType
+  slug: string | null
   summary: string | null
   description: string | null
   category: string | null
@@ -35,6 +39,21 @@ export interface Product {
   open_at: string | null
   sort_order: number
   created_at: string
+  store_price: number | null
+  group_price: number | null
+  payment_url: string | null
+  start_date: string | null
+  end_date: string | null
+  key_benefit: string | null
+  promo_text: string | null
+  promo_images: string[] | null
+  benefits: string[] | null
+  shipping_fee: string | null
+  shipping_schedule: string | null
+  exchange_policy: string | null
+  cs_contact: string | null
+  product_info: string | null
+  seller_info: string | null
 }
 
 export interface ProductRequest {
@@ -47,6 +66,5 @@ export interface ProductRequest {
   created_at: string
 }
 
-// Admin compatibility — kept for admin dashboard status selector
 export type SourceStatus = ProductStatus
 export const SOURCE_STATUSES: ProductStatus[] = ALL_STATUSES

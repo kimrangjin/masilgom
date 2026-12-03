@@ -1,89 +1,107 @@
+import Image from 'next/image'
 import { createClient } from '@/lib/supabase/server'
 import { Product } from '@/lib/types'
-import Image from 'next/image'
-import ProductSection from '@/components/ProductSection'
-import RequestForm from '@/components/RequestForm'
-import FAQ from '@/components/FAQ'
+import NotificationSection from '@/components/NotificationSection'
+import HomeProductTabs from '@/components/HomeProductTabs'
 
 export const revalidate = 0
 
 export default async function Home() {
-  const supabase = createClient()
-  const kakaoUrl = process.env.NEXT_PUBLIC_KAKAO_URL || '#'
+  const kakaoUrl = process.env.NEXT_PUBLIC_KAKAO_URL || 'https://pf.kakao.com/_MxixgPX'
+  const instaUrl = process.env.NEXT_PUBLIC_INSTAGRAM_URL || 'https://www.instagram.com/masilgom_market/'
 
-  const { data, error } = await supabase
+  const supabase = createClient()
+
+  const now = new Date().toISOString()
+
+  // 시작일 도달한 공구 자동 활성화
+  await supabase
+    .from('products')
+    .update({ status: 'live' })
+    .eq('type', 'active_groupbuy')
+    .eq('status', 'upcoming')
+    .lte('start_date', now)
+    .not('start_date', 'is', null)
+
+  // 마감일 지난 공구 자동 종료
+  await supabase
+    .from('products')
+    .update({ status: 'closed' })
+    .eq('type', 'active_groupbuy')
+    .not('status', 'in', '("closed","dropped")')
+    .lt('end_date', now)
+    .not('end_date', 'is', null)
+
+  const { data: activeData } = await supabase
     .from('products')
     .select('*')
+    .eq('type', 'active_groupbuy')
     .not('status', 'in', '("closed","dropped")')
-    .order('vote_count', { ascending: false })
+    .order('sort_order', { ascending: true })
 
-  const products: Product[] = (data as Product[]) || []
+  const { data: influencerData } = await supabase
+    .from('products')
+    .select('*')
+    .eq('type', 'influencer_available')
+    .not('status', 'in', '("closed","dropped")')
+    .order('sort_order', { ascending: true })
+
+  const { data: closedGroupBuyData } = await supabase
+    .from('products')
+    .select('*')
+    .eq('type', 'active_groupbuy')
+    .eq('status', 'closed')
+    .order('sort_order', { ascending: true })
+
+  const activeGroupBuys: Product[] = ((activeData as Product[]) || []).slice(0, 4)
+  const influencerProducts: Product[] = [
+    ...((influencerData as Product[]) || []),
+    ...((closedGroupBuyData as Product[]) || []),
+  ].slice(0, 4)
 
   return (
     <div>
-      {/* ━━━━━━ 히어로 ━━━━━━ */}
-      <section style={{background:'#183328'}} className="overflow-hidden">
+      {/* ━━━ 히어로 ━━━ */}
+      <section style={{ background: '#183328' }} className="overflow-hidden">
         <div className="container-main">
           <div className="flex flex-col md:flex-row items-stretch">
-            {/* 왼쪽: 텍스트 + 버튼 */}
-            <div className="flex-1 py-10 md:py-12 md:pr-10 flex flex-col justify-center">
-              <p className="text-xs font-bold tracking-widest uppercase mb-3" style={{color:'#e8a33d'}}>
-                MASILGOM · SNS 공동구매 중개 에이전트
+            <div className="flex-1 py-8 md:py-12 md:pr-10 flex flex-col justify-center">
+              <p className="text-xs font-bold tracking-widest uppercase mb-3" style={{ color: '#e8a33d' }}>
+                MASILGOM · 인플루언서 공동구매 파트너
               </p>
               <h1 className="text-4xl md:text-5xl leading-tight mb-4 text-white">
-                투표로 만나는 공동구매,<br />
-                마실곰 <span style={{color:'#f2b866'}}>꿀템</span>으로 찾아와요!
+                인플루언서와 함께 여는<br />
+                공동구매, <span style={{ color: '#f2b866' }}>마실곰</span>
               </h1>
-              <p className="text-sm md:text-base leading-relaxed mb-7" style={{color:'#8aad9d'}}>
-                브랜드와 협업해 공구를 열어드려요.
+              <p className="text-sm md:text-base leading-relaxed mb-7" style={{ color: '#8aad9d' }}>
+                취급 상품과 공구가를 확인하고 DM으로 상세내역을 받아보세요.
               </p>
               <div className="flex flex-col sm:flex-row gap-3 flex-wrap">
                 <a
-                  href="#vote"
-                  className="flex items-center justify-center h-[48px] px-6 rounded-btn font-bold text-sm transition-opacity hover:opacity-90"
-                  style={{background:'#f2b866', color:'#183328'}}
+                  href="/products"
+                  className="flex items-center justify-center h-[48px] px-7 rounded-btn font-bold text-sm transition-opacity hover:opacity-90"
+                  style={{ background: '#f2b866', color: '#183328' }}
                 >
-                  지금 투표하기
+                  공구 가능 상품 보기
                 </a>
                 <a
-                  href={kakaoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-2 h-[48px] px-6 rounded-btn font-bold text-sm transition-opacity hover:opacity-90"
-                  style={{background:'#fee500', color:'#191600'}}
+                  href="/live"
+                  className="flex items-center justify-center h-[48px] px-7 rounded-btn font-bold text-sm transition-opacity hover:opacity-90"
+                  style={{ background: '#ffffff', color: '#183328' }}
                 >
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="#191600">
-                    <path d="M12 3C6.477 3 2 6.701 2 11.249c0 2.916 1.878 5.482 4.717 6.993L5.6 21.5a.5.5 0 00.73.544l4.14-2.75A11.9 11.9 0 0012 19.5c5.523 0 10-3.701 10-8.251S17.523 3 12 3z"/>
-                  </svg>
-                  카카오톡으로 오픈 알림 받기
-                </a>
-                <a
-                  href={process.env.NEXT_PUBLIC_INSTAGRAM_URL || '#'}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-2 h-[48px] px-6 rounded-btn font-bold text-sm transition-opacity hover:opacity-80"
-                  style={{background:'linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%)', color:'white'}}
-                >
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
-                    <circle cx="12" cy="12" r="4"/>
-                    <circle cx="17.5" cy="6.5" r="1.2" fill="white" stroke="none"/>
-                  </svg>
-                  마실곰 Instagram
+                  진행중인 공구 보기
                 </a>
               </div>
             </div>
-
-            {/* 오른쪽: 마실곰 캐릭터 (원형) */}
             <div className="hidden md:flex flex-shrink-0 items-center justify-center self-center py-6">
-              <div className="rounded-full overflow-hidden flex items-center justify-center" style={{width:'420px', height:'420px', background:'white'}}>
+              <div className="rounded-full overflow-hidden flex items-center justify-center" style={{ width: '380px', height: '380px', background: 'white' }}>
                 <Image
                   src="/hero-bear.webp"
                   alt="마실곰 캐릭터"
-                  width={355}
-                  height={355}
+                  width={320}
+                  height={320}
                   className="object-contain"
-                  style={{width:'355px', height:'355px'}}
+                  style={{ width: '320px', height: '320px' }}
                   priority
                 />
               </div>
@@ -92,63 +110,15 @@ export default async function Home() {
         </div>
       </section>
 
+      {/* ━━━ 상품 탭 ━━━ */}
+      <HomeProductTabs
+        activeGroupBuys={activeGroupBuys}
+        influencerProducts={influencerProducts}
+        kakaoUrl={kakaoUrl}
+      />
 
-      {/* ━━━━━━ 소싱 희망 상품 투표 (ProductSection) ━━━━━━ */}
-      {error ? (
-        <div className="container-main py-20 text-center" style={{color:'#8a9e96'}}>
-          <p>상품을 불러오는 중 오류가 발생했습니다. Supabase 연결을 확인해 주세요.</p>
-        </div>
-      ) : (
-        <ProductSection products={products} kakaoUrl={kakaoUrl} />
-      )}
-
-      {/* ━━━━━━ 상품 요청 폼 ━━━━━━ */}
-      <section id="request" style={{background:'#24493a'}} className="py-16">
-        <div className="container-main">
-          <div className="flex flex-col lg:flex-row gap-10 lg:gap-20">
-            <div className="flex-1">
-              <p className="text-xs font-bold tracking-widest uppercase mb-3" style={{color:'#f2b866'}}>REQUEST</p>
-              <h2 className="text-3xl text-white mb-3">찾는 꿀템이 없다면?<br />직접 제안해 주세요!</h2>
-              <p className="text-sm leading-relaxed" style={{color:'#8aad9d'}}>
-                상품명이나 링크만 남겨주시면 투표 리스트에 추가돼요.
-              </p>
-            </div>
-            <div className="flex-1">
-              <RequestForm />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ━━━━━━ 카카오톡 배너 ━━━━━━ */}
-      <section className="py-10" style={{background:'#fee500'}}>
-        <div className="container-main flex flex-col sm:flex-row items-center justify-between gap-5">
-          <div>
-            <p className="font-bold text-lg mb-1" style={{color:'#191600'}}>투표한 공구, 오픈 순간을 놓치지 마세요</p>
-            <p className="text-sm" style={{color:'#5a4a00'}}>카카오톡 채널을 추가하면 오픈 일정 · 공구가 · 마감 임박 소식을 보내드려요.</p>
-          </div>
-          <a
-            href={kakaoUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex-shrink-0 flex items-center gap-2 h-12 px-6 rounded-btn font-bold text-sm transition-colors hover:opacity-90"
-            style={{background:'#183328', color:'white'}}
-          >
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="white">
-              <path d="M12 3C6.477 3 2 6.701 2 11.249c0 2.916 1.878 5.482 4.717 6.993L5.6 21.5a.5.5 0 00.73.544l4.14-2.75A11.9 11.9 0 0012 19.5c5.523 0 10-3.701 10-8.251S17.523 3 12 3z"/>
-            </svg>
-            카톡 친구 맺고 공구 알림 받기
-          </a>
-        </div>
-      </section>
-
-      {/* ━━━━━━ FAQ ━━━━━━ */}
-      <section id="faq" className="py-16 bg-white">
-        <div className="container-main max-w-2xl mx-auto">
-          <h2 className="text-3xl text-center mb-10" style={{color:'#183328'}}>자주 묻는 질문</h2>
-          <FAQ />
-        </div>
-      </section>
+      {/* ━━━ 소식 받기 ━━━ */}
+      <NotificationSection kakaoUrl={kakaoUrl} instaUrl={instaUrl} />
     </div>
   )
 }

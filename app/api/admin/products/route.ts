@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import { isAdminAuthenticated } from '@/lib/admin-auth'
+import { generateSlug } from '@/lib/utils'
 
 export async function GET() {
   if (!isAdminAuthenticated()) {
@@ -10,20 +11,14 @@ export async function GET() {
   const supabase = createClient()
   const { data, error } = await supabase
     .from('products')
-    .select('*, votes(count)')
-    .order('display_order', { ascending: true })
+    .select('*')
+    .order('sort_order', { ascending: true })
 
   if (error) {
     return NextResponse.json({ error: error.message }, { status: 500 })
   }
 
-  type ProductRow = { votes: { count: number }[]; [key: string]: unknown }
-  const products = (data as ProductRow[]).map((item) => ({
-    ...item,
-    vote_count: item.votes?.[0]?.count ?? 0,
-  }))
-
-  return NextResponse.json(products)
+  return NextResponse.json(data)
 }
 
 export async function POST(request: NextRequest) {
@@ -33,16 +28,41 @@ export async function POST(request: NextRequest) {
 
   try {
     const body = await request.json()
-    const { name, description, image_url, status, display_order } = body
+    const { name } = body
 
     if (!name) {
       return NextResponse.json({ error: '상품명은 필수입니다.' }, { status: 400 })
     }
 
+    const slug = body.slug?.trim() || generateSlug(name)
+
     const supabase = createClient()
     const { data, error } = await supabase
       .from('products')
-      .insert({ name, description, image_url, status: status || '수요 조사 중', display_order: display_order ?? 0 })
+      .insert({
+        type: body.type || 'influencer_available',
+        name,
+        slug,
+        summary: body.summary ?? null,
+        category: body.category ?? null,
+        key_benefit: body.key_benefit ?? null,
+        image_url: body.image_url ?? null,
+        status: body.status || 'live',
+        sort_order: body.sort_order ?? 0,
+        store_price: body.store_price ?? null,
+        group_price: body.group_price ?? null,
+        payment_url: body.payment_url ?? null,
+        end_date: body.end_date ?? null,
+        promo_text: body.promo_text ?? null,
+        promo_images: body.promo_images ?? null,
+        benefits: body.benefits ?? null,
+        shipping_fee: body.shipping_fee ?? null,
+        shipping_schedule: body.shipping_schedule ?? null,
+        exchange_policy: body.exchange_policy ?? null,
+        cs_contact: body.cs_contact ?? null,
+        product_info: body.product_info ?? null,
+        seller_info: body.seller_info ?? null,
+      })
       .select()
       .single()
 
