@@ -51,7 +51,7 @@ export default function InfluencerProductCard({ product, dmUrl }: Props) {
 
         {/* 기능 설명 */}
         {product.key_benefit && (
-          <p className="text-sm leading-relaxed rounded-lg px-3 py-2" style={{color:'#4d5f55', background:'#f9f9f9'}}>
+          <p className="text-sm leading-relaxed rounded-lg px-3 py-2.5 font-medium" style={{background:'#1a1a1a', color:'#f0f0f0'}}>
             {product.key_benefit}
           </p>
         )}
