@@ -21,7 +21,7 @@ export default function Header() {
 
   return (
     <header className="bg-white border-b sticky top-0 z-50" style={{borderColor:'#eadcc2'}}>
-      <div className="container-main flex items-center justify-between h-16">
+      <div className="container-main flex items-center justify-between h-20">
         {/* 로고 */}
         <Link href="/" className="flex items-center gap-2.5 flex-shrink-0" onClick={() => setMenuOpen(false)}>
           <div className="relative w-9 h-9 rounded-xl overflow-hidden">
