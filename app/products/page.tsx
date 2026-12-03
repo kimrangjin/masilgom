@@ -41,12 +41,12 @@ export default async function ProductsPage() {
         <div className="container-main">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
-              <p className="text-xs font-bold tracking-widest uppercase mb-3" style={{color:'#7ec8e3'}}>FOR INFLUENCERS</p>
+              <p className="text-xs font-bold tracking-widest uppercase mb-2" style={{color:'#f2b866'}}>FOR INFLUENCERS</p>
               <div className="flex items-center gap-3 mb-2">
                 <h1 className="text-4xl text-white">공구 가능 상품</h1>
-                <span className="text-xs font-bold px-2.5 py-1 rounded-full" style={{background:'rgba(255,255,255,0.2)', color:'white', border:'1px solid rgba(255,255,255,0.4)'}}>인플루언서 전용</span>
+                <span className="text-xs font-bold px-2.5 py-1 rounded-full" style={{background:'#f2b866', color:'#183328'}}>인플루언서 전용</span>
               </div>
-              <p className="text-sm" style={{color:'#b8d9ec'}}>취급 상품과 공구가를 확인하고 DM으로 상세내역을 요청하세요.</p>
+              <p className="text-sm" style={{color:'#8aad9d'}}>취급 상품과 공구가를 확인하고 DM으로 상세내역을 요청하세요.</p>
             </div>
           </div>
         </div>
