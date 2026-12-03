@@ -37,16 +37,16 @@ export default async function ProductsPage() {
   return (
     <div>
       {/* 페이지 헤더 */}
-      <section className="py-12 bg-white" style={{borderBottom:'1px solid #eadcc2'}}>
+      <section className="py-14" style={{background:'linear-gradient(135deg, #1a3a5c 0%, #1e5799 50%, #2980b9 100%)'}}>
         <div className="container-main">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
-              <div className="flex items-center gap-2 mb-2">
-                <p className="text-xs font-bold tracking-widest uppercase" style={{color:'#e8a33d'}}>FOR INFLUENCERS</p>
-                <span className="text-xs font-bold px-2.5 py-0.5 rounded-full" style={{background:'#183328', color:'white'}}>인플루언서 전용</span>
+              <div className="flex items-center gap-2 mb-3">
+                <p className="text-xs font-bold tracking-widest uppercase" style={{color:'#7ec8e3'}}>FOR INFLUENCERS</p>
+                <span className="text-xs font-bold px-2.5 py-0.5 rounded-full" style={{background:'rgba(255,255,255,0.2)', color:'white', border:'1px solid rgba(255,255,255,0.4)'}}>인플루언서 전용</span>
               </div>
-              <h1 className="text-4xl mb-2" style={{color:'#183328'}}>공구 가능 상품</h1>
-              <p className="text-sm" style={{color:'#4d5f55'}}>취급 상품과 공구가를 확인하고 DM으로 상세내역을 요청하세요.</p>
+              <h1 className="text-4xl text-white mb-2">공구 가능 상품</h1>
+              <p className="text-sm" style={{color:'#b8d9ec'}}>취급 상품과 공구가를 확인하고 DM으로 상세내역을 요청하세요.</p>
             </div>
           </div>
         </div>
