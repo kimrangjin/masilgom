@@ -6,7 +6,7 @@ export default function Footer() {
   const instaUrl = process.env.NEXT_PUBLIC_INSTAGRAM_URL || 'https://www.instagram.com/masilgom_market/'
 
   return (
-    <footer style={{background:'#183328'}} className="text-white">
+    <footer style={{background:'#1F3C88'}} className="text-white">
       <div className="container-main py-10">
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-8">
           {/* 로고 + SNS 링크 */}
