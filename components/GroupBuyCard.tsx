@@ -64,7 +64,7 @@ export default function GroupBuyCard({ product }: Props) {
           )}
           <div className="flex items-center gap-2 flex-wrap mb-3">
             {product.group_price && (
-              <p className="text-2xl font-bold" style={{color:'#183328'}}>
+              <p className="text-xl md:text-2xl font-bold" style={{color:'#183328'}}>
                 공구가 {formatPrice(product.group_price)}
               </p>
             )}

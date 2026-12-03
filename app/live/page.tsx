@@ -45,11 +45,11 @@ export default async function LivePage() {
   return (
     <div>
       {/* 페이지 헤더 */}
-      <section className="py-14" style={{background:'#183328'}}>
+      <section className="py-10 md:py-14" style={{background:'#183328'}}>
         <div className="container-main">
           <p className="text-xs font-bold tracking-widest uppercase mb-2" style={{color:'#f2b866'}}>LIVE GROUP BUY</p>
           <div className="flex items-center gap-3 mb-2">
-            <h1 className="text-4xl text-white">진행중인 공구</h1>
+            <h1 className="text-3xl md:text-4xl text-white">진행중인 공구</h1>
             <span className="text-xs font-bold px-2.5 py-1 rounded-full" style={{background:'#f2b866', color:'#183328'}}>고객 전용</span>
           </div>
           <p className="text-sm text-white opacity-80">마실곰이 직접 운영하는 공동구매입니다. 네이버스토어에서 바로 구매하세요.</p>
@@ -57,7 +57,7 @@ export default async function LivePage() {
       </section>
 
       {/* 상품 목록 */}
-      <section className="py-14 bg-white">
+      <section className="py-10 md:py-14 bg-white">
         <div className="container-main">
           {products.length === 0 ? (
             <div className="text-center py-24 rounded-2xl border" style={{borderColor:'#eadcc2', color:'#8a9e96'}}>

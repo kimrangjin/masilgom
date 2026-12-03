@@ -23,11 +23,11 @@ export default function HomeProductTabs({ activeGroupBuys, influencerProducts, k
     <section className="py-8 bg-white">
       <div className="container-main">
         {/* 탭 헤더 */}
-        <div className="flex items-end justify-between mb-8">
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-8">
           <div className="flex gap-1 p-1 rounded-xl" style={{background:'#f3ede2'}}>
             <button
               onClick={() => setTab('live')}
-              className="px-5 py-2 rounded-lg text-sm font-bold transition-all"
+              className="px-4 py-2 rounded-lg text-sm font-bold transition-all whitespace-nowrap"
               style={isLive
                 ? {background:'#183328', color:'white'}
                 : {background:'transparent', color:'#8a9e96'}}
@@ -36,7 +36,7 @@ export default function HomeProductTabs({ activeGroupBuys, influencerProducts, k
             </button>
             <button
               onClick={() => setTab('products')}
-              className="px-5 py-2 rounded-lg text-sm font-bold transition-all"
+              className="px-4 py-2 rounded-lg text-sm font-bold transition-all whitespace-nowrap"
               style={!isLive
                 ? {background:'#183328', color:'white'}
                 : {background:'transparent', color:'#8a9e96'}}
@@ -46,7 +46,7 @@ export default function HomeProductTabs({ activeGroupBuys, influencerProducts, k
           </div>
           <Link
             href={isLive ? '/live' : '/products'}
-            className="text-sm font-bold flex items-center gap-1 transition-opacity hover:opacity-70"
+            className="text-sm font-bold flex items-center gap-1 transition-opacity hover:opacity-70 ml-auto"
             style={{color:'#183328'}}
           >
             전체 보기
