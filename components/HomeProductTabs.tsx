@@ -73,7 +73,7 @@ export default function HomeProductTabs({ activeGroupBuys, influencerProducts, k
               </a>
             </div>
           ) : (
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
               {activeGroupBuys.map(p => <GroupBuyCard key={p.id} product={p} />)}
             </div>
           )
@@ -87,7 +87,7 @@ export default function HomeProductTabs({ activeGroupBuys, influencerProducts, k
               <p className="text-sm">인스타그램 DM으로 문의해 주세요.</p>
             </div>
           ) : (
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
               {influencerProducts.map(p => <InfluencerProductCard key={p.id} product={p} dmUrl={DM_URL} />)}
             </div>
           )
