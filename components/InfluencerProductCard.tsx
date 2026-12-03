@@ -47,11 +47,11 @@ export default function InfluencerProductCard({ product, dmUrl }: Props) {
       {/* 콘텐츠 */}
       <div className="p-5 flex flex-col flex-1 gap-3">
         {/* 상품명 */}
-        <p className="font-bold text-base leading-snug" style={{color:'#183328'}}>{product.name}</p>
+        <p className="font-bold text-base leading-snug line-clamp-2" style={{color:'#183328', wordBreak:'keep-all'}}>{product.name}</p>
 
         {/* 기능 설명 */}
         {product.key_benefit && (
-          <p className="text-sm leading-relaxed rounded-lg px-3 py-2.5 font-medium" style={{background:'#111111', color:'#ffffff'}}>
+          <p className="text-sm leading-relaxed rounded-lg px-3 py-2.5 font-medium line-clamp-3" style={{background:'#111111', color:'#ffffff', wordBreak:'keep-all'}}>
             {product.key_benefit}
           </p>
         )}
