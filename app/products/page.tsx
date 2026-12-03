@@ -48,20 +48,6 @@ export default async function ProductsPage() {
               <h1 className="text-4xl mb-2" style={{color:'#183328'}}>공구 가능 상품</h1>
               <p className="text-sm" style={{color:'#4d5f55'}}>취급 상품과 공구가를 확인하고 DM으로 상세내역을 요청하세요.</p>
             </div>
-            <a
-              href={DM_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex-shrink-0 flex items-center gap-2 font-bold text-sm px-5 h-11 rounded-btn transition-opacity hover:opacity-80"
-              style={{background:'linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%)', color:'white'}}
-            >
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
-                <circle cx="12" cy="12" r="4"/>
-                <circle cx="17.5" cy="6.5" r="1.2" fill="white" stroke="none"/>
-              </svg>
-              DM으로 문의하기
-            </a>
           </div>
         </div>
       </section>

@@ -1,6 +1,3 @@
-'use client'
-
-import { useState } from 'react'
 import Image from 'next/image'
 import { Product } from '@/lib/types'
 import { calcDiscount, formatPrice } from '@/lib/utils'
@@ -11,7 +8,6 @@ interface Props {
 }
 
 export default function InfluencerProductCard({ product, dmUrl }: Props) {
-  const [open, setOpen] = useState(false)
   const discount = calcDiscount(product.store_price, product.group_price)
 
   return (
@@ -53,29 +49,11 @@ export default function InfluencerProductCard({ product, dmUrl }: Props) {
         {/* 상품명 */}
         <p className="font-bold text-base leading-snug" style={{color:'#183328'}}>{product.name}</p>
 
-        {/* 기능 토글 */}
+        {/* 기능 설명 */}
         {product.key_benefit && (
-          <div>
-            <button
-              onClick={() => setOpen(!open)}
-              className="flex items-center gap-1 text-sm font-medium transition-colors"
-              style={{color:'#183328'}}
-            >
-              <span>기능 설명</span>
-              <svg
-                width="14" height="14" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"
-                style={{transform: open ? 'rotate(90deg)' : 'rotate(0deg)', transition:'transform 0.2s'}}
-              >
-                <polyline points="9 18 15 12 9 6"/>
-              </svg>
-            </button>
-            {open && (
-              <p className="mt-2 text-sm leading-relaxed rounded-lg p-3" style={{color:'#4d5f55', background:'#f9f9f9'}}>
-                {product.key_benefit}
-              </p>
-            )}
-          </div>
+          <p className="text-sm leading-relaxed rounded-lg px-3 py-2" style={{color:'#4d5f55', background:'#f9f9f9'}}>
+            {product.key_benefit}
+          </p>
         )}
 
         {/* 가격 & 할인율 */}
