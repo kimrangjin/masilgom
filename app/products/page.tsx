@@ -46,7 +46,7 @@ export default async function ProductsPage() {
                 <h1 className="text-4xl text-white">공구 가능 상품</h1>
                 <span className="text-xs font-bold px-2.5 py-1 rounded-full" style={{background:'#f2b866', color:'#183328'}}>인플루언서 전용</span>
               </div>
-              <p className="text-sm" style={{color:'#8aad9d'}}>취급 상품과 공구가를 확인하고 DM으로 상세내역을 요청하세요.</p>
+              <p className="text-sm text-white opacity-80">취급 상품과 공구가를 확인하고 DM으로 상세내역을 요청하세요.</p>
             </div>
           </div>
         </div>
