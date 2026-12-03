@@ -35,6 +35,10 @@ export default function InfluencerProductCard({ product, dmUrl }: Props) {
             {product.category}
           </span>
         )}
+        <span className="absolute top-3 right-3 text-xs font-bold px-2.5 py-1 rounded-full text-white"
+          style={{background:'#1F3C88'}}>
+          인플루언서 전용
+        </span>
         {product.status === 'closed' && (
           <div className="absolute inset-0 flex items-center justify-center" style={{background:'rgba(0,0,0,0.45)'}}>
             <span className="text-sm font-bold px-4 py-1.5 rounded-full" style={{background:'rgba(255,255,255,0.15)', color:'white', border:'1.5px solid rgba(255,255,255,0.5)'}}>
