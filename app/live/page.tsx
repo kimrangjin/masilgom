@@ -48,7 +48,10 @@ export default async function LivePage() {
       <section className="py-12" style={{background:'#183328'}}>
         <div className="container-main">
           <p className="text-xs font-bold tracking-widest uppercase mb-2" style={{color:'#f2b866'}}>LIVE GROUP BUY</p>
-          <h1 className="text-4xl text-white mb-2">진행중인 공구</h1>
+          <div className="flex items-center gap-3 mb-2">
+            <h1 className="text-4xl text-white">진행중인 공구</h1>
+            <span className="text-xs font-bold px-2.5 py-1 rounded-full" style={{background:'#f2b866', color:'#183328'}}>고객 전용</span>
+          </div>
           <p className="text-sm" style={{color:'#8aad9d'}}>마실곰이 직접 운영하는 공동구매입니다. 네이버스토어에서 바로 구매하세요.</p>
         </div>
       </section>
