@@ -22,12 +22,11 @@ export default function AboutPage() {
               </div>
             </div>
             {/* 제목 + 본문 */}
-            <div className="flex-1 text-center md:text-left">
+            <div className="flex-1 text-left w-full">
               <p className="text-xs font-bold tracking-widest uppercase mb-3" style={{color:'#e8a33d'}}>ABOUT MASILGOM</p>
               <h1 className="text-3xl md:text-4xl mb-5" style={{color:'#183328'}}>마실곰 소개</h1>
-              <p className="text-base leading-loose" style={{color:'#4d5f55', wordBreak:'keep-all'}}>
-                성공적인 공동구매는 검증된 상품과 투명한 소통에서 시작됩니다.<br />
-                공동구매 전문 벤더 마실곰은 엄선된 상품과 합리적인 공급가를 한곳에 모아, 공구 판매에만 집중할 수 있는 최적의 환경을 제공하겠습니다.
+              <p className="text-base leading-8" style={{color:'#4d5f55', wordBreak:'keep-all'}}>
+                성공적인 공동구매는 검증된 상품과 투명한 소통에서 시작됩니다. 공동구매 전문 벤더 마실곰은 엄선된 상품과 합리적인 공급가를 한곳에 모아, 공구 판매에만 집중할 수 있는 최적의 환경을 제공하겠습니다.
               </p>
             </div>
           </div>
