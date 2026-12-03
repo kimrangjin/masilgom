@@ -49,7 +49,7 @@ export default function GroupBuyCard({ product }: Props) {
       <div className="p-5 flex flex-col flex-1">
         <p className="font-bold text-base leading-snug mb-1 line-clamp-2" style={{color:'#183328', wordBreak:'keep-all'}}>{product.name}</p>
         {product.promo_text && (
-          <p className="text-sm font-semibold mb-1 line-clamp-2" style={{color:'#183328', wordBreak:'keep-all'}}>{product.promo_text}</p>
+          <p className="text-sm font-semibold mb-1" style={{color:'#183328', wordBreak:'keep-all'}}>{product.promo_text}</p>
         )}
         {product.key_benefit && (
           <p className="text-sm mb-3 rounded-lg px-3 py-2.5 leading-relaxed font-medium line-clamp-3" style={{background:'#111111', color:'#ffffff', wordBreak:'keep-all'}}>{product.key_benefit}</p>
