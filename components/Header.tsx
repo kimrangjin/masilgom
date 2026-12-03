@@ -23,7 +23,7 @@ export default function Header() {
     <header className="bg-white border-b sticky top-0 z-50" style={{borderColor:'#eadcc2'}}>
       <div className="container-main flex items-center justify-between h-20">
         {/* 로고 */}
-        <Link href="/" className="flex items-center gap-2.5 flex-shrink-0" onClick={() => setMenuOpen(false)}>
+        <Link href="/" className="flex items-center gap-2.5 flex-shrink-0 py-3 pr-4" onClick={() => setMenuOpen(false)}>
           <div className="relative w-9 h-9 rounded-xl overflow-hidden">
             <Image src="/masilgom-logo.jpg" alt="마실곰" fill sizes="40px" className="object-cover" />
           </div>
