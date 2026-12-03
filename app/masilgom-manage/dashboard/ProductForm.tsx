@@ -256,7 +256,7 @@ export default function ProductForm({ onSuccess, editProduct, onCancelEdit }: Pr
             </div>
             <div>
               <label className="block text-sm font-medium mb-1.5" style={{color:'#183328'}}>공구 시작일
-                <span className="ml-2 text-xs font-normal" style={{color:'#8a9e96'}}>도달 시 자동으로 "진행중"으로 전환</span>
+                <span className="ml-2 text-xs font-normal" style={{color:'#8a9e96'}}>도달 시 자동으로 &quot;진행중&quot;으로 전환</span>
               </label>
               <input type="datetime-local" value={startDate} onChange={(e) => setStartDate(e.target.value)} className={cls} style={st} />
             </div>
