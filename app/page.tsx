@@ -78,18 +78,18 @@ export default async function Home() {
               </p>
               <div className="flex flex-col sm:flex-row gap-3 flex-wrap">
                 <a
-                  href="/products"
+                  href="/live"
                   className="flex items-center justify-center h-[48px] px-7 rounded-btn font-bold text-sm transition-opacity hover:opacity-90"
                   style={{ background: '#f2b866', color: '#183328' }}
                 >
-                  공구 가능 상품 보기
+                  진행중인 공구 보기
                 </a>
                 <a
-                  href="/live"
+                  href="/products"
                   className="flex items-center justify-center h-[48px] px-7 rounded-btn font-bold text-sm transition-opacity hover:opacity-90"
                   style={{ background: '#ffffff', color: '#183328' }}
                 >
-                  진행중인 공구 보기
+                  공구 가능 상품 보기
                 </a>
               </div>
             </div>
