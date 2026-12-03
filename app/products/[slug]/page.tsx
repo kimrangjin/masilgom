@@ -127,7 +127,7 @@ export default async function ProductPage({ params }: { params: { slug: string }
                   )}
                   <h1 className="text-3xl font-bold leading-snug mb-2" style={{ color: '#183328' }}>{product.name}</h1>
                   {product.key_benefit && (
-                    <p className="text-base leading-relaxed" style={{ color: '#4d5f55' }}>{product.key_benefit}</p>
+                    <p className="text-base leading-relaxed whitespace-pre-line" style={{ color: '#4d5f55' }}>{product.key_benefit}</p>
                   )}
                 </div>
 
