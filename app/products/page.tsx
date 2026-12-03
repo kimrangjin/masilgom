@@ -37,7 +37,7 @@ export default async function ProductsPage() {
   return (
     <div>
       {/* 페이지 헤더 */}
-      <section className="py-14" style={{background:'linear-gradient(135deg, #1a3a5c 0%, #1e5799 50%, #2980b9 100%)'}}>
+      <section className="py-14" style={{background:'#1F3C88'}}>
         <div className="container-main">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
