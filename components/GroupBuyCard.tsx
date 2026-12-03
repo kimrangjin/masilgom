@@ -52,7 +52,7 @@ export default function GroupBuyCard({ product }: Props) {
           <p className="text-sm font-semibold mb-1" style={{color:'#f2b866'}}>{product.promo_text}</p>
         )}
         {product.key_benefit && (
-          <p className="text-sm mb-3 line-clamp-2" style={{color:'#4d5f55'}}>{product.key_benefit}</p>
+          <p className="text-sm mb-3 rounded-lg px-3 py-2 leading-relaxed" style={{background:'#1a1a1a', color:'#ffffff'}}>{product.key_benefit}</p>
         )}
 
         {/* 가격 */}
