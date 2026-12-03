@@ -22,24 +22,24 @@ export default function Footer() {
               </div>
               <span className="font-serif font-black text-sm tracking-tight">마실곰</span>
             </div>
-            <div className="flex items-center gap-5 text-sm" style={{color:'#8aad9d'}}>
-              <a href={instaUrl} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">인스타그램</a>
-              <a href={kakaoUrl} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">카카오톡 채널</a>
-              <Link href="/propose" className="hover:text-white transition-colors">협업 제안</Link>
+            <div className="flex items-center gap-5 text-sm text-white opacity-80">
+              <a href={instaUrl} target="_blank" rel="noopener noreferrer" className="hover:opacity-100 transition-opacity">인스타그램</a>
+              <a href={kakaoUrl} target="_blank" rel="noopener noreferrer" className="hover:opacity-100 transition-opacity">카카오톡 채널</a>
+              <Link href="/propose" className="hover:opacity-100 transition-opacity">협업 제안</Link>
             </div>
           </div>
 
           {/* 사업자 정보 */}
-          <div className="text-xs leading-relaxed" style={{color:'#6a8a7a'}}>
+          <div className="text-xs leading-relaxed text-white opacity-80">
             <p>상호명: 마실곰</p>
             <p className="mt-2">
-              <Link href="/privacy" className="hover:text-white transition-colors underline underline-offset-2">개인정보처리방침</Link>
+              <Link href="/privacy" className="hover:opacity-100 transition-opacity underline underline-offset-2">개인정보처리방침</Link>
             </p>
           </div>
         </div>
 
-        <div className="mt-6 pt-5 border-t" style={{borderColor:'#24493a'}}>
-          <p className="text-xs" style={{color:'#6a8a7a'}}>© 2026 마실곰. All rights reserved.</p>
+        <div className="mt-6 pt-5 border-t border-white border-opacity-20">
+          <p className="text-xs text-white opacity-60">© 2026 마실곰. All rights reserved.</p>
         </div>
       </div>
     </footer>
