@@ -1,12 +1,17 @@
+'use client'
+
 import Image from 'next/image'
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 
 export default function Footer() {
+  const pathname = usePathname()
   const kakaoUrl = process.env.NEXT_PUBLIC_KAKAO_URL || 'https://pf.kakao.com/_MxixgPX'
   const instaUrl = process.env.NEXT_PUBLIC_INSTAGRAM_URL || 'https://www.instagram.com/masilgom_market/'
+  const bg = pathname === '/products' ? '#1F3C88' : '#183328'
 
   return (
-    <footer style={{background:'#1F3C88'}} className="text-white">
+    <footer style={{background: bg}} className="text-white">
       <div className="container-main py-10">
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-8">
           {/* 로고 + SNS 링크 */}
