@@ -70,8 +70,8 @@ export default async function Home() {
                 MASILGOM · 인플루언서 공동구매 파트너
               </p>
               <h1 className="text-4xl md:text-5xl leading-tight mb-4 text-white">
-                인플루언서와 함께 여는<br />
-                공동구매, <span style={{ color: '#f2b866' }}>마실곰</span>
+                마실곰과 함께 여는<br />
+                공동구매
               </h1>
               <p className="text-sm md:text-base leading-relaxed mb-7" style={{ color: '#8aad9d' }}>
                 취급 상품과 공구가를 확인하고 DM으로 상세내역을 받아보세요.
