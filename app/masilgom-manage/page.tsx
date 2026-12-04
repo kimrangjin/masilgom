@@ -10,6 +10,7 @@ export default function AdminLoginPage() {
   const [isLoading, setIsLoading] = useState(false)
 
   useEffect(() => {
+    router.prefetch('/masilgom-manage/dashboard')
     fetch('/api/admin/login', { method: 'GET' }).catch(() => {})
   }, [])
 
