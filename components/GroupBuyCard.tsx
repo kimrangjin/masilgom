@@ -6,9 +6,17 @@ interface Props {
   product: Product
 }
 
+function formatOpenDate(startDate: string | null): string {
+  if (!startDate) return '오픈 예정'
+  const d = new Date(startDate)
+  return `${d.getMonth() + 1}월 ${d.getDate()}일 오픈 예정`
+}
+
 export default function GroupBuyCard({ product }: Props) {
   const discount = calcDiscount(product.store_price, product.group_price)
   const dday = calcDday(product.end_date)
+  const isUpcoming = product.status === 'upcoming'
+  const isLive = product.status === 'live'
 
   return (
     <div className="bg-white rounded-card shadow-card hover:shadow-card-hover transition-shadow overflow-hidden flex flex-col">
@@ -29,8 +37,15 @@ export default function GroupBuyCard({ product }: Props) {
             </svg>
           </div>
         )}
-        {/* D-day 배지 */}
-        {dday && dday !== '종료' && (
+        {/* 공구 임박 예정 배지 (upcoming) */}
+        {isUpcoming && (
+          <span className="absolute top-3 right-3 text-xs font-bold px-2.5 py-1 rounded-full"
+            style={{background:'#f2b866', color:'#183328'}}>
+            🔔 공구 곧 임박
+          </span>
+        )}
+        {/* D-day 배지 (live) */}
+        {!isUpcoming && dday && dday !== '종료' && (
           <span className="absolute top-3 right-3 text-xs font-bold px-2.5 py-1 rounded-full text-white"
             style={{background: dday === 'D-day' ? '#ef4444' : '#183328'}}>
             {dday}
@@ -75,8 +90,8 @@ export default function GroupBuyCard({ product }: Props) {
             )}
           </div>
 
-          {/* 버튼 */}
-          {product.payment_url && (
+          {/* 버튼: live면 구매 링크, upcoming이면 오픈 예정 */}
+          {isLive && product.payment_url ? (
             <a
               href={product.payment_url}
               target="_blank"
@@ -86,7 +101,24 @@ export default function GroupBuyCard({ product }: Props) {
             >
               공구가로 구매하기
             </a>
-          )}
+          ) : isUpcoming ? (
+            <div
+              className="block text-center text-sm font-bold py-2.5 rounded-btn"
+              style={{background:'#f3ede2', color:'#8a9e96', cursor:'default'}}
+            >
+              {formatOpenDate(product.start_date)}
+            </div>
+          ) : product.payment_url ? (
+            <a
+              href={product.payment_url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block text-center text-sm font-bold py-2.5 rounded-btn text-white transition-opacity hover:opacity-90"
+              style={{background:'#183328'}}
+            >
+              공구가로 구매하기
+            </a>
+          ) : null}
         </div>
       </div>
     </div>
