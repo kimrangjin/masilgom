@@ -6,7 +6,7 @@ import InfluencerProductCard from '@/components/InfluencerProductCard'
 export const revalidate = 0
 
 export const metadata: Metadata = {
-  title: '공구 가능 상품 | 마실곰',
+  title: '공구 파트너 모집 | 마실곰',
   description: '취급 상품과 공구가를 확인하고 DM으로 상세내역을 요청하세요.',
 }
 
@@ -43,7 +43,7 @@ export default async function ProductsPage() {
             <div>
               <p className="text-xs font-bold tracking-widest uppercase mb-2" style={{color:'#f2b866'}}>FOR INFLUENCERS</p>
               <div className="flex items-center gap-3 mb-2">
-                <h1 className="text-3xl md:text-4xl text-white">공구 가능 상품</h1>
+                <h1 className="text-3xl md:text-4xl text-white">공구 파트너 모집</h1>
                 <span className="text-xs font-bold px-2.5 py-1 rounded-full" style={{background:'#f2b866', color:'#183328'}}>인플루언서 전용</span>
               </div>
               <p className="text-sm text-white opacity-80">취급 상품과 공구가를 확인하고 DM으로 상세내역을 요청하세요.</p>

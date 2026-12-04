@@ -6,8 +6,8 @@ import { useState } from 'react'
 import { usePathname } from 'next/navigation'
 
 const NAV_LINKS = [
-  { href: '/live',     label: '진행중 공구' },
-  { href: '/products', label: '공구 가능 상품' },
+  { href: '/live',     label: '공구중인 상품' },
+  { href: '/products', label: '공구 파트너 모집' },
   { href: '/about',    label: '마실곰 소개' },
   { href: '/propose',  label: '브랜드·제조사 제안' },
 ]

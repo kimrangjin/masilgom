@@ -187,7 +187,7 @@ export default function ProductForm({ onSuccess, editProduct, onCancelEdit }: Pr
             style={{border: type === 'influencer_available' ? '2px solid #183328' : '2px solid #eadcc2'}}>
             <input type="radio" name="type" value="influencer_available" checked={type === 'influencer_available'} onChange={() => setType('influencer_available')} className="sr-only" />
             <div>
-              <p className="text-sm font-bold" style={{color:'#183328'}}>공구 가능 상품</p>
+              <p className="text-sm font-bold" style={{color:'#183328'}}>공구 파트너 모집</p>
               <p className="text-xs" style={{color:'#8a9e96'}}>인플루언서용 — DM 문의 유도</p>
             </div>
           </label>
@@ -195,7 +195,7 @@ export default function ProductForm({ onSuccess, editProduct, onCancelEdit }: Pr
             style={{border: type === 'active_groupbuy' ? '2px solid #183328' : '2px solid #eadcc2'}}>
             <input type="radio" name="type" value="active_groupbuy" checked={type === 'active_groupbuy'} onChange={() => setType('active_groupbuy')} className="sr-only" />
             <div>
-              <p className="text-sm font-bold" style={{color:'#183328'}}>진행중 공구</p>
+              <p className="text-sm font-bold" style={{color:'#183328'}}>공구중인 상품</p>
               <p className="text-xs" style={{color:'#8a9e96'}}>마실곰 직접 운영 — 결제 링크 연결</p>
             </div>
           </label>

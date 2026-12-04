@@ -6,7 +6,7 @@ import GroupBuyCard from '@/components/GroupBuyCard'
 export const revalidate = 0
 
 export const metadata: Metadata = {
-  title: '진행중인 공구 | 마실곰',
+  title: '공구중인 상품 | 마실곰',
   description: '마실곰이 직접 운영하는 공동구매 목록입니다.',
 }
 
@@ -49,7 +49,7 @@ export default async function LivePage() {
         <div className="container-main">
           <p className="text-xs font-bold tracking-widest uppercase mb-2" style={{color:'#f2b866'}}>LIVE GROUP BUY</p>
           <div className="flex items-center gap-3 mb-2">
-            <h1 className="text-3xl md:text-4xl text-white">진행중인 공구</h1>
+            <h1 className="text-3xl md:text-4xl text-white">공구중인 상품</h1>
             <span className="text-xs font-bold px-2.5 py-1 rounded-full" style={{background:'#f2b866', color:'#183328'}}>고객 전용</span>
           </div>
           <p className="text-sm text-white opacity-80">마실곰이 직접 운영하는 공동구매입니다. 네이버스토어에서 바로 구매하세요.</p>

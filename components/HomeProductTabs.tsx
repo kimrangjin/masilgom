@@ -32,7 +32,7 @@ export default function HomeProductTabs({ activeGroupBuys, influencerProducts, k
                 ? {background:'#183328', color:'white'}
                 : {background:'transparent', color:'#8a9e96'}}
             >
-              진행중인 공구
+              공구중인 상품
             </button>
             <button
               onClick={() => setTab('products')}
@@ -41,7 +41,7 @@ export default function HomeProductTabs({ activeGroupBuys, influencerProducts, k
                 ? {background:'#183328', color:'white'}
                 : {background:'transparent', color:'#8a9e96'}}
             >
-              공구 가능 상품
+              공구 파트너 모집
             </button>
           </div>
           <Link
@@ -56,7 +56,7 @@ export default function HomeProductTabs({ activeGroupBuys, influencerProducts, k
           </Link>
         </div>
 
-        {/* 진행중인 공구 탭 */}
+        {/* 공구중인 상품 탭 */}
         {isLive && (
           activeGroupBuys.length === 0 ? (
             <div className="text-center py-14 rounded-2xl" style={{background:'#f9f7f0', color:'#8a9e96'}}>
@@ -79,7 +79,7 @@ export default function HomeProductTabs({ activeGroupBuys, influencerProducts, k
           )
         )}
 
-        {/* 공구 가능 상품 탭 */}
+        {/* 공구 파트너 모집 탭 */}
         {!isLive && (
           influencerProducts.length === 0 ? (
             <div className="text-center py-14 rounded-2xl bg-cream" style={{color:'#8a9e96'}}>

@@ -57,9 +57,14 @@ export default function AdminDashboardPage() {
         <div>
           <h1 className="text-2xl font-bold" style={{color:'#183328'}}>관리자 대시보드</h1>
           <p className="text-sm mt-1" style={{color:'#4d5f55'}}>상품을 추가하고 상태를 관리하세요.</p>
-          <Link href="/masilgom-manage/proposals" className="inline-block mt-2 text-xs font-bold px-3 py-1 rounded-full" style={{background:'#fff8ec', color:'#183328', border:'1px solid #eadcc2'}}>
-            📋 브랜드 제안서 보기
-          </Link>
+          <div className="flex gap-2 mt-2 flex-wrap">
+            <Link href="/masilgom-manage/proposals" className="inline-block text-xs font-bold px-3 py-1 rounded-full" style={{background:'#fff8ec', color:'#183328', border:'1px solid #eadcc2'}}>
+              📋 브랜드 제안서 보기
+            </Link>
+            <Link href="/masilgom-manage/sourcing" className="inline-block text-xs font-bold px-3 py-1 rounded-full" style={{background:'#e6f4ed', color:'#183328', border:'1px solid #b2d8c4'}}>
+              🧮 소싱 마진 계산기
+            </Link>
+          </div>
         </div>
         <button
           onClick={handleLogout}
@@ -90,7 +95,7 @@ export default function AdminDashboardPage() {
                 style={filterType === t
                   ? {background:'#183328', color:'white'}
                   : {background:'#f9f7f0', color:'#4d5f55'}}>
-                {t === 'all' ? '전체' : t === 'active_groupbuy' ? '진행중 공구' : '공구 가능 상품'}
+                {t === 'all' ? '전체' : t === 'active_groupbuy' ? '공구중인 상품' : '공구 파트너 모집'}
               </button>
             ))}
           </div>

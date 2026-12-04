@@ -17,7 +17,7 @@ export default function InfluencerProducts({ products, dmUrl }: Props) {
           </div>
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
             <div>
-              <h2 className="text-3xl mb-1" style={{color:'#183328'}}>공구 가능 상품</h2>
+              <h2 className="text-3xl mb-1" style={{color:'#183328'}}>공구 파트너 모집</h2>
               <p className="text-sm" style={{color:'#4d5f55'}}>취급 상품과 공구가를 확인하고 DM으로 상세내역을 요청하세요.</p>
             </div>
             <a

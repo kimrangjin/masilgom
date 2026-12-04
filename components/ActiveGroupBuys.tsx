@@ -13,7 +13,7 @@ export default function ActiveGroupBuys({ products }: Props) {
           <p className="text-xs font-bold tracking-widest uppercase mb-2" style={{color:'#e8a33d'}}>LIVE GROUP BUY</p>
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
             <div>
-              <h2 className="text-3xl mb-1" style={{color:'#183328'}}>진행중인 공구</h2>
+              <h2 className="text-3xl mb-1" style={{color:'#183328'}}>공구중인 상품</h2>
               <p className="text-sm" style={{color:'#4d5f55'}}>마실곰이 직접 운영하는 공동구매입니다.</p>
             </div>
           </div>
