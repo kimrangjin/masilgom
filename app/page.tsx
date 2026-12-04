@@ -14,44 +14,49 @@ export default async function Home() {
 
   const now = new Date().toISOString()
 
-  // 시작일 도달한 공구 자동 활성화
-  await supabase
-    .from('products')
-    .update({ status: 'live' })
-    .eq('type', 'active_groupbuy')
-    .eq('status', 'upcoming')
-    .lte('start_date', now)
-    .not('start_date', 'is', null)
+  // 상태 업데이트 2개 병렬 실행
+  await Promise.all([
+    supabase
+      .from('products')
+      .update({ status: 'live' })
+      .eq('type', 'active_groupbuy')
+      .eq('status', 'upcoming')
+      .lte('start_date', now)
+      .not('start_date', 'is', null),
+    supabase
+      .from('products')
+      .update({ status: 'closed' })
+      .eq('type', 'active_groupbuy')
+      .not('status', 'in', '("closed","dropped")')
+      .lt('end_date', now)
+      .not('end_date', 'is', null),
+  ])
 
-  // 마감일 지난 공구 자동 종료
-  await supabase
-    .from('products')
-    .update({ status: 'closed' })
-    .eq('type', 'active_groupbuy')
-    .not('status', 'in', '("closed","dropped")')
-    .lt('end_date', now)
-    .not('end_date', 'is', null)
-
-  const { data: activeData } = await supabase
-    .from('products')
-    .select('*')
-    .eq('type', 'active_groupbuy')
-    .not('status', 'in', '("closed","dropped")')
-    .order('sort_order', { ascending: true })
-
-  const { data: influencerData } = await supabase
-    .from('products')
-    .select('*')
-    .eq('type', 'influencer_available')
-    .not('status', 'in', '("closed","dropped")')
-    .order('sort_order', { ascending: true })
-
-  const { data: closedGroupBuyData } = await supabase
-    .from('products')
-    .select('*')
-    .eq('type', 'active_groupbuy')
-    .eq('status', 'closed')
-    .order('sort_order', { ascending: true })
+  // 상품 조회 3개 병렬 실행
+  const [
+    { data: activeData },
+    { data: influencerData },
+    { data: closedGroupBuyData },
+  ] = await Promise.all([
+    supabase
+      .from('products')
+      .select('*')
+      .eq('type', 'active_groupbuy')
+      .not('status', 'in', '("closed","dropped")')
+      .order('sort_order', { ascending: true }),
+    supabase
+      .from('products')
+      .select('*')
+      .eq('type', 'influencer_available')
+      .not('status', 'in', '("closed","dropped")')
+      .order('sort_order', { ascending: true }),
+    supabase
+      .from('products')
+      .select('*')
+      .eq('type', 'active_groupbuy')
+      .eq('status', 'closed')
+      .order('sort_order', { ascending: true }),
+  ])
 
   const activeGroupBuys: Product[] = ((activeData as Product[]) || []).slice(0, 4)
   const influencerProducts: Product[] = [
