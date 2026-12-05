@@ -11,17 +11,25 @@ interface AnalyticsData { daily: DailyRow[]; pages: PageRow[]; total: number }
 export default function AnalyticsPage() {
   const router = useRouter()
   const [data, setData] = useState<AnalyticsData | null>(null)
+  const [errorMsg, setErrorMsg] = useState<string | null>(null)
   const [days, setDays] = useState(14)
   const [isLoading, setIsLoading] = useState(true)
 
   useEffect(() => {
     setIsLoading(true)
+    setErrorMsg(null)
     fetch(`/api/admin/analytics?days=${days}`)
-      .then((r) => {
+      .then(async (r) => {
         if (r.status === 401) { router.push('/masilgom-manage'); return null }
-        return r.json()
+        const json = await r.json()
+        if (!r.ok || json.error) {
+          setErrorMsg(json.error ?? `HTTP ${r.status}`)
+          return null
+        }
+        return json
       })
       .then((d) => { if (d) setData(d) })
+      .catch((e) => setErrorMsg(e.message))
       .finally(() => setIsLoading(false))
   }, [days, router])
 
@@ -64,6 +72,12 @@ export default function AnalyticsPage() {
 
       {isLoading ? (
         <div className="text-center py-16" style={{ color: '#8a9e96' }}>불러오는 중...</div>
+      ) : errorMsg ? (
+        <div className="rounded-2xl border p-6" style={{ borderColor: '#fca5a5', background: '#fff5f5' }}>
+          <p className="font-bold text-sm mb-1" style={{ color: '#ef4444' }}>데이터를 불러오지 못했어요</p>
+          <p className="text-xs font-mono" style={{ color: '#b91c1c' }}>{errorMsg}</p>
+          <p className="text-xs mt-3" style={{ color: '#6b7280' }}>Supabase에 page_views 테이블이 생성됐는지 확인해 주세요.</p>
+        </div>
       ) : !data ? null : (
         <>
           {/* 요약 카드 */}
