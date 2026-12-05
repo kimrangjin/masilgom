@@ -263,6 +263,10 @@ export default function ProductForm({ onSuccess, editProduct, onCancelEdit }: Pr
               <label className="block text-sm font-medium mb-1.5" style={{color:'#183328'}}>결제 링크 (네이버스토어)</label>
               <input type="url" value={paymentUrl} onChange={(e) => setPaymentUrl(e.target.value)} placeholder="https://smartstore.naver.com/..." className={cls} style={st} />
             </div>
+            <div className="md:col-span-2">
+              <label className="block text-sm font-medium mb-1.5" style={{color:'#183328'}}>네이버 스토어 URL <span className="text-xs font-normal" style={{color:'#8a9e96'}}>(상세내역 보기 버튼)</span></label>
+              <input type="url" value={saleUrl} onChange={(e) => setSaleUrl(e.target.value)} placeholder="https://smartstore.naver.com/..." className={cls} style={st} />
+            </div>
             <div>
               <label className="block text-sm font-medium mb-1.5" style={{color:'#183328'}}>공구 시작일
                 <span className="ml-2 text-xs font-normal" style={{color:'#8a9e96'}}>도달 시 자동으로 &quot;진행중&quot;으로 전환</span>

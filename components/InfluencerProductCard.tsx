@@ -89,10 +89,11 @@ export default function InfluencerProductCard({ product, dmUrl }: Props) {
               href={product.sale_url}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-center text-sm font-bold py-2.5 rounded-btn border transition-colors hover:bg-cream"
-              style={{borderColor:'#eadcc2', color:'#183328'}}
+              className="flex items-center justify-center gap-1.5 text-sm font-bold py-2.5 rounded-btn text-white transition-opacity hover:opacity-90"
+              style={{background:'linear-gradient(135deg, #03C75A 0%, #2DB400 100%)'}}
             >
-              네이버 스토어 상세내역 보기
+              <span className="inline-flex items-center justify-center w-4 h-4 rounded-sm text-xs font-black" style={{background:'white', color:'#03C75A', fontSize:'10px', lineHeight:'1'}}>N</span>
+              네이버 스토어 상세내역
             </a>
           )}
           {/* 공구 협업하기 */}
