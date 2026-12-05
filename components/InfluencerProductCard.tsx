@@ -92,7 +92,7 @@ export default function InfluencerProductCard({ product, dmUrl }: Props) {
               className="text-center text-sm font-bold py-2.5 rounded-btn border transition-colors hover:bg-cream"
               style={{borderColor:'#eadcc2', color:'#183328'}}
             >
-              스토어 바로가기
+              네이버 스토어 상세내역 보기
             </a>
           )}
           {/* 공구 협업하기 */}

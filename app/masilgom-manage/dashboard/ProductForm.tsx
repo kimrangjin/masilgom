@@ -28,6 +28,7 @@ export default function ProductForm({ onSuccess, editProduct, onCancelEdit }: Pr
   const [storePrice, setStorePrice] = useState('')
   const [groupPrice, setGroupPrice] = useState('')
   const [paymentUrl, setPaymentUrl] = useState('')
+  const [saleUrl, setSaleUrl] = useState('')
   const [startDate, setStartDate] = useState('')
   const [endDate, setEndDate] = useState('')
   // 상세 (active_groupbuy 상세 페이지)
@@ -60,6 +61,7 @@ export default function ProductForm({ onSuccess, editProduct, onCancelEdit }: Pr
       setStorePrice(editProduct.store_price?.toString() || '')
       setGroupPrice(editProduct.group_price?.toString() || '')
       setPaymentUrl(editProduct.payment_url || '')
+      setSaleUrl(editProduct.sale_url || '')
       setStartDate(editProduct.start_date ? editProduct.start_date.slice(0, 16) : '')
       setEndDate(editProduct.end_date ? editProduct.end_date.slice(0, 16) : '')
       setPromoText(editProduct.promo_text || '')
@@ -75,7 +77,7 @@ export default function ProductForm({ onSuccess, editProduct, onCancelEdit }: Pr
       setType('influencer_available')
       setName(''); setSlug(''); setSummary(''); setCategory(''); setKeyBenefit('')
       setStatus('live'); setSortOrder(0); setImagePreview(null); setImageFile(null)
-      setStorePrice(''); setGroupPrice(''); setPaymentUrl(''); setStartDate(''); setEndDate('')
+      setStorePrice(''); setGroupPrice(''); setPaymentUrl(''); setSaleUrl(''); setStartDate(''); setEndDate('')
       setPromoText(''); setPromoImages(''); setBenefits('')
       setShippingFee(''); setShippingSchedule(''); setExchangePolicy('')
       setCsContact(''); setProductInfo(''); setSellerInfo('')
@@ -131,6 +133,7 @@ export default function ProductForm({ onSuccess, editProduct, onCancelEdit }: Pr
         store_price: storePrice ? Number(storePrice) : null,
         group_price: groupPrice ? Number(groupPrice) : null,
         payment_url: paymentUrl || null,
+        sale_url: saleUrl || null,
         start_date: startDate ? new Date(startDate).toISOString() : null,
         end_date: endDate ? new Date(endDate).toISOString() : null,
         promo_text: promoText || null,
@@ -248,6 +251,12 @@ export default function ProductForm({ onSuccess, editProduct, onCancelEdit }: Pr
           <label className="block text-sm font-medium mb-1.5" style={{color:'#183328'}}>공구가 (원)</label>
           <input type="number" value={groupPrice} onChange={(e) => setGroupPrice(e.target.value)} placeholder="예: 18000" className={cls} style={st} min={0} />
         </div>
+        {!isActive && (
+          <div className="md:col-span-2">
+            <label className="block text-sm font-medium mb-1.5" style={{color:'#183328'}}>네이버 스토어 URL</label>
+            <input type="url" value={saleUrl} onChange={(e) => setSaleUrl(e.target.value)} placeholder="https://smartstore.naver.com/..." className={cls} style={st} />
+          </div>
+        )}
         {isActive && (
           <>
             <div className="md:col-span-2">
