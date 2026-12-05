@@ -64,6 +64,9 @@ export default function AdminDashboardPage() {
             <Link href="/masilgom-manage/sourcing" className="inline-block text-xs font-bold px-3 py-1 rounded-full" style={{background:'#e6f4ed', color:'#183328', border:'1px solid #b2d8c4'}}>
               🧮 소싱 마진 계산기
             </Link>
+            <Link href="/masilgom-manage/analytics" className="inline-block text-xs font-bold px-3 py-1 rounded-full" style={{background:'#edf2ff', color:'#183328', border:'1px solid #b2c5f5'}}>
+              📊 방문 통계
+            </Link>
           </div>
         </div>
         <button
