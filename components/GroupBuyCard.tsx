@@ -77,18 +77,34 @@ export default function GroupBuyCard({ product }: Props) {
               스토어가 {formatPrice(product.store_price)}
             </p>
           )}
-          <div className="flex items-center gap-2 flex-wrap mb-3">
-            {product.group_price && (
-              <p className="text-xl md:text-2xl font-bold" style={{color:'#183328'}}>
-                공구가 {formatPrice(product.group_price)}
-              </p>
-            )}
-            {discount !== null && (
-              <span className="text-sm font-bold px-2.5 py-0.5 rounded-full" style={{background:'#fee3e3', color:'#c0392b'}}>
-                {discount}% 할인
-              </span>
-            )}
-          </div>
+          {product.options && product.options.length > 0 ? (
+            <div className="flex flex-col gap-1 mb-3">
+              {product.options.map((opt, i) => (
+                <div key={i} className="flex items-center justify-between rounded-lg px-3 py-2" style={{background:'#f9f7f0'}}>
+                  <span className="text-sm font-medium" style={{color:'#4d5f55'}}>{opt.name || `옵션 ${i + 1}`}</span>
+                  <span className="text-base font-bold" style={{color:'#183328'}}>{formatPrice(opt.price)}</span>
+                </div>
+              ))}
+              {discount !== null && (
+                <span className="self-start text-xs font-bold px-2.5 py-0.5 rounded-full mt-0.5" style={{background:'#fee3e3', color:'#c0392b'}}>
+                  {discount}% 할인
+                </span>
+              )}
+            </div>
+          ) : (
+            <div className="flex items-center gap-2 flex-wrap mb-3">
+              {product.group_price && (
+                <p className="text-xl md:text-2xl font-bold" style={{color:'#183328'}}>
+                  공구가 {formatPrice(product.group_price)}
+                </p>
+              )}
+              {discount !== null && (
+                <span className="text-sm font-bold px-2.5 py-0.5 rounded-full" style={{background:'#fee3e3', color:'#c0392b'}}>
+                  {discount}% 할인
+                </span>
+              )}
+            </div>
+          )}
 
           {/* 네이버 스토어 상세내역 */}
           {product.sale_url && (
