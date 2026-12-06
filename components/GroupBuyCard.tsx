@@ -62,6 +62,11 @@ export default function GroupBuyCard({ product }: Props) {
 
       {/* 콘텐츠 */}
       <div className="p-5 flex flex-col flex-1">
+        {product.sales_record && (
+          <span className="inline-block text-xs font-bold px-2.5 py-1 rounded-full mb-1" style={{background:'#fff8ec', color:'#183328', border:'1px solid #eadcc2'}}>
+            #{product.sales_record}
+          </span>
+        )}
         <p className="font-bold text-base leading-snug mb-1 line-clamp-2" style={{color:'#183328', wordBreak:'keep-all'}}>{product.name}</p>
         {product.promo_text && (
           <p className="text-sm font-semibold mb-1" style={{color:'#183328', wordBreak:'keep-all'}}>{product.promo_text}</p>

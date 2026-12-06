@@ -21,7 +21,7 @@ export default function ProductForm({ onSuccess, editProduct, onCancelEdit }: Pr
   const [category, setCategory] = useState('')
   const [keyBenefit, setKeyBenefit] = useState('')
   const [status, setStatus] = useState<ProductStatus>('live')
-  const [sortOrder, setSortOrder] = useState(0)
+  const [sortOrder, setSortOrder] = useState(99)
   const [imageFile, setImageFile] = useState<File | null>(null)
   const [imagePreview, setImagePreview] = useState<string | null>(null)
   // 가격 (active_groupbuy)
@@ -42,6 +42,7 @@ export default function ProductForm({ onSuccess, editProduct, onCancelEdit }: Pr
   const [productInfo, setProductInfo] = useState('')
   const [sellerInfo, setSellerInfo] = useState('')
   const [options, setOptions] = useState<{ name: string; store_price: string; price: string }[]>([])
+  const [salesRecord, setSalesRecord] = useState('')
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState('')
 
@@ -75,6 +76,7 @@ export default function ProductForm({ onSuccess, editProduct, onCancelEdit }: Pr
       setCsContact(editProduct.cs_contact || '')
       setProductInfo(editProduct.product_info || '')
       setSellerInfo(editProduct.seller_info || '')
+      setSalesRecord(editProduct.sales_record || '')
     } else {
       setType('influencer_available')
       setName(''); setSlug(''); setSummary(''); setCategory(''); setKeyBenefit('')
@@ -83,7 +85,7 @@ export default function ProductForm({ onSuccess, editProduct, onCancelEdit }: Pr
       setStorePrice(''); setGroupPrice(''); setPaymentUrl(''); setSaleUrl(''); setStartDate(''); setEndDate('')
       setPromoText(''); setPromoImages(''); setBenefits('')
       setShippingFee(''); setShippingSchedule(''); setExchangePolicy('')
-      setCsContact(''); setProductInfo(''); setSellerInfo('')
+      setCsContact(''); setProductInfo(''); setSellerInfo(''); setSalesRecord('')
     }
     setError('')
   }, [editProduct])
@@ -141,6 +143,7 @@ export default function ProductForm({ onSuccess, editProduct, onCancelEdit }: Pr
         store_price: storePrice ? Number(storePrice) : null,
         group_price: hasOptions ? validOptions[0].price : (groupPrice ? Number(groupPrice) : null),
         options: hasOptions ? validOptions : null,
+        sales_record: salesRecord || null,
         payment_url: paymentUrl || null,
         sale_url: saleUrl || null,
         start_date: startDate ? new Date(startDate).toISOString() : null,
@@ -236,8 +239,29 @@ export default function ProductForm({ onSuccess, editProduct, onCancelEdit }: Pr
           <input type="text" value={category} onChange={(e) => setCategory(e.target.value)} placeholder="예: 오일, 김, 참깨" className={cls} style={st} maxLength={6} />
         </div>
         <div>
-          <label className="block text-sm font-medium mb-1.5" style={{color:'#183328'}}>노출 순서</label>
-          <input type="number" value={sortOrder} onChange={(e) => setSortOrder(Number(e.target.value))} className={cls} style={st} min={0} />
+          <label className="block text-sm font-medium mb-1.5" style={{color:'#183328'}}>
+            노출 순서
+            <span className="ml-2 text-xs font-normal" style={{color:'#8a9e96'}}>1 = 가장 왼쪽</span>
+          </label>
+          <input type="number" value={sortOrder} onChange={(e) => setSortOrder(Number(e.target.value))} className={cls} style={st} min={1} />
+        </div>
+        <div className="md:col-span-2">
+          <label className="block text-sm font-medium mb-1.5" style={{color:'#183328'}}>
+            판매 이력 뱃지
+            <span className="ml-2 text-xs font-normal" style={{color:'#8a9e96'}}>카드에 뱃지로 표시 (예: 500대 이상)</span>
+          </label>
+          <div className="flex items-center gap-2">
+            <span className="text-sm font-bold" style={{color:'#8a9e96'}}>#</span>
+            <input type="text" value={salesRecord} onChange={(e) => setSalesRecord(e.target.value)}
+              placeholder="500대 이상 판매이력" className={`flex-1 border rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-green-600`} style={st} />
+          </div>
+          {salesRecord && (
+            <div className="mt-1.5">
+              <span className="text-xs font-bold px-2.5 py-1 rounded-full" style={{background:'#fff8ec', color:'#183328', border:'1px solid #eadcc2'}}>
+                #{salesRecord}
+              </span>
+            </div>
+          )}
         </div>
         <div>
           <label className="block text-sm font-medium mb-1.5" style={{color:'#183328'}}>상태</label>

@@ -50,6 +50,12 @@ export default function InfluencerProductCard({ product, dmUrl }: Props) {
 
       {/* 콘텐츠 */}
       <div className="p-5 flex flex-col flex-1 gap-3">
+        {/* 판매 이력 뱃지 */}
+        {product.sales_record && (
+          <span className="self-start text-xs font-bold px-2.5 py-1 rounded-full" style={{background:'#fff8ec', color:'#183328', border:'1px solid #eadcc2'}}>
+            #{product.sales_record}
+          </span>
+        )}
         {/* 상품명 */}
         <p className="font-bold text-base leading-snug line-clamp-2" style={{color:'#183328', wordBreak:'keep-all'}}>{product.name}</p>
 

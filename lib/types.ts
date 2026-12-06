@@ -61,6 +61,7 @@ export interface Product {
   product_info: string | null
   seller_info: string | null
   options: ProductOption[] | null
+  sales_record: string | null
 }
 
 export interface ProductRequest {
