@@ -1,11 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { createAdminClient } from '@/lib/supabase/admin'
+import { createClient } from '@/lib/supabase/server'
 
 export async function POST(req: NextRequest) {
   try {
     const { path } = await req.json()
     if (!path) return NextResponse.json({ ok: false })
-    const supabase = createAdminClient()
+    const supabase = createClient()
     await supabase.from('page_views').insert({ path })
   } catch {}
   return NextResponse.json({ ok: true })

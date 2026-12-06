@@ -1,18 +1,16 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { cookies } from 'next/headers'
-import { createAdminClient } from '@/lib/supabase/admin'
+import { createClient } from '@/lib/supabase/server'
+import { isAdminAuthenticated } from '@/lib/admin-auth'
 
 export const dynamic = 'force-dynamic'
 
 export async function GET(req: NextRequest) {
   try {
-    const cookieStore = cookies()
-    const session = cookieStore.get('admin_session')
-    if (!session || session.value !== 'authenticated') {
+    if (!isAdminAuthenticated()) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
-    const supabase = createAdminClient()
+    const supabase = createClient()
     const days = Number(req.nextUrl.searchParams.get('days') ?? '14')
 
     const since = new Date()
