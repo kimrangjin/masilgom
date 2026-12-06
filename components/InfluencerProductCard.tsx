@@ -35,17 +35,17 @@ export default function InfluencerProductCard({ product, dmUrl }: Props) {
             {product.category}
           </span>
         )}
-        <div className="absolute top-3 right-3 flex flex-col items-end gap-1.5">
-          <span className="text-xs font-bold px-2.5 py-1 rounded-full text-white"
-            style={{background:'#1F3C88'}}>
-            인플루언서 전용
-          </span>
+        <div className="absolute top-3 right-3 flex flex-row items-center gap-1.5">
           {product.sales_record && (
             <span className="text-xs font-bold px-2.5 py-1 rounded-full text-white"
               style={{background:'#e91e8c'}}>
               #{product.sales_record}
             </span>
           )}
+          <span className="text-xs font-bold px-2.5 py-1 rounded-full text-white"
+            style={{background:'#1F3C88'}}>
+            인플루언서 전용
+          </span>
         </div>
         {product.status === 'closed' && (
           <div className="absolute inset-0 flex items-center justify-center" style={{background:'rgba(0,0,0,0.45)'}}>
