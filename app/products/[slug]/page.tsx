@@ -148,25 +148,43 @@ export default async function ProductPage({ params }: { params: { slug: string }
                 )}
 
                 {/* 가격 */}
-                {(product.store_price || product.group_price) && (
+                {(product.store_price || product.group_price || (product.options && product.options.length > 0)) && (
                   <div className="border-t border-b py-5" style={{ borderColor: '#f0ebe0' }}>
                     {product.store_price && (
                       <p className="text-base line-through mb-1" style={{ color: '#b0b8b4' }}>
                         스토어가 {formatPrice(product.store_price)}
                       </p>
                     )}
-                    <div className="flex items-center gap-3 flex-wrap">
-                      {product.group_price && (
-                        <span className="text-3xl font-bold" style={{ color: '#183328' }}>
-                          {formatPrice(product.group_price)}
-                        </span>
-                      )}
-                      {discount !== null && (
-                        <span className="text-sm font-bold px-3 py-1 rounded-full" style={{ background: '#fee3e3', color: '#c0392b' }}>
-                          {discount}% 할인
-                        </span>
-                      )}
-                    </div>
+                    {product.options && product.options.length > 0 ? (
+                      <div className="flex flex-col gap-2 mt-1">
+                        {product.options.map((opt, i) => (
+                          <div key={i} className="flex items-center justify-between rounded-lg px-3 py-2.5" style={{ background: '#f9f7f0' }}>
+                            <span className="text-sm font-medium" style={{ color: '#4d5f55' }}>{opt.name || `옵션 ${i + 1}`}</span>
+                            <div className="flex items-center gap-2">
+                              <span className="text-lg font-bold" style={{ color: '#183328' }}>{formatPrice(opt.price)}</span>
+                              {product.store_price && discount !== null && i === 0 && (
+                                <span className="text-xs font-bold px-2 py-0.5 rounded-full" style={{ background: '#fee3e3', color: '#c0392b' }}>
+                                  {discount}%
+                                </span>
+                              )}
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    ) : (
+                      <div className="flex items-center gap-3 flex-wrap">
+                        {product.group_price && (
+                          <span className="text-3xl font-bold" style={{ color: '#183328' }}>
+                            {formatPrice(product.group_price)}
+                          </span>
+                        )}
+                        {discount !== null && (
+                          <span className="text-sm font-bold px-3 py-1 rounded-full" style={{ background: '#fee3e3', color: '#c0392b' }}>
+                            {discount}% 할인
+                          </span>
+                        )}
+                      </div>
+                    )}
                   </div>
                 )}
 

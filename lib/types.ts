@@ -21,6 +21,11 @@ export const ALL_STATUSES: ProductStatus[] = [
   'surveying', 'negotiating', 'upcoming', 'live', 'closed', 'dropped',
 ]
 
+export interface ProductOption {
+  name: string
+  price: number
+}
+
 export interface Product {
   id: string
   name: string
@@ -54,6 +59,7 @@ export interface Product {
   cs_contact: string | null
   product_info: string | null
   seller_info: string | null
+  options: ProductOption[] | null
 }
 
 export interface ProductRequest {

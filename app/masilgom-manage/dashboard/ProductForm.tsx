@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { createClient } from '@/lib/supabase/client'
-import { Product, STATUS_LABELS, ALL_STATUSES, ProductStatus, ProductType } from '@/lib/types'
+import { Product, ProductOption, STATUS_LABELS, ALL_STATUSES, ProductStatus, ProductType } from '@/lib/types'
 import { calcDiscount, generateSlug } from '@/lib/utils'
 
 interface ProductFormProps {
@@ -41,6 +41,7 @@ export default function ProductForm({ onSuccess, editProduct, onCancelEdit }: Pr
   const [csContact, setCsContact] = useState('')
   const [productInfo, setProductInfo] = useState('')
   const [sellerInfo, setSellerInfo] = useState('')
+  const [options, setOptions] = useState<{ name: string; price: string }[]>([])
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState('')
 
@@ -58,6 +59,7 @@ export default function ProductForm({ onSuccess, editProduct, onCancelEdit }: Pr
       setSortOrder(editProduct.sort_order ?? 0)
       setImagePreview(editProduct.image_url || null)
       setImageFile(null)
+      setOptions(editProduct.options ? editProduct.options.map(o => ({ name: o.name, price: o.price.toString() })) : [])
       setStorePrice(editProduct.store_price?.toString() || '')
       setGroupPrice(editProduct.group_price?.toString() || '')
       setPaymentUrl(editProduct.payment_url || '')
@@ -77,6 +79,7 @@ export default function ProductForm({ onSuccess, editProduct, onCancelEdit }: Pr
       setType('influencer_available')
       setName(''); setSlug(''); setSummary(''); setCategory(''); setKeyBenefit('')
       setStatus('live'); setSortOrder(0); setImagePreview(null); setImageFile(null)
+      setOptions([])
       setStorePrice(''); setGroupPrice(''); setPaymentUrl(''); setSaleUrl(''); setStartDate(''); setEndDate('')
       setPromoText(''); setPromoImages(''); setBenefits('')
       setShippingFee(''); setShippingSchedule(''); setExchangePolicy('')
@@ -120,6 +123,11 @@ export default function ProductForm({ onSuccess, editProduct, onCancelEdit }: Pr
       const rawSlug = slug.trim() || (!isEdit ? generateSlug(name) : editProduct?.slug || generateSlug(name))
       const finalSlug = cleanSlug(rawSlug)
 
+      const validOptions: ProductOption[] = options
+        .filter(o => o.price)
+        .map(o => ({ name: o.name, price: Number(o.price) }))
+      const hasOptions = validOptions.length > 0
+
       const payload = {
         type,
         name,
@@ -131,7 +139,8 @@ export default function ProductForm({ onSuccess, editProduct, onCancelEdit }: Pr
         status,
         sort_order: sortOrder,
         store_price: storePrice ? Number(storePrice) : null,
-        group_price: groupPrice ? Number(groupPrice) : null,
+        group_price: hasOptions ? validOptions[0].price : (groupPrice ? Number(groupPrice) : null),
+        options: hasOptions ? validOptions : null,
         payment_url: paymentUrl || null,
         sale_url: saleUrl || null,
         start_date: startDate ? new Date(startDate).toISOString() : null,
@@ -248,8 +257,66 @@ export default function ProductForm({ onSuccess, editProduct, onCancelEdit }: Pr
           <input type="number" value={storePrice} onChange={(e) => setStorePrice(e.target.value)} placeholder="예: 25000" className={cls} style={st} min={0} />
         </div>
         <div>
-          <label className="block text-sm font-medium mb-1.5" style={{color:'#183328'}}>공구가 (원)</label>
-          <input type="number" value={groupPrice} onChange={(e) => setGroupPrice(e.target.value)} placeholder="예: 18000" className={cls} style={st} min={0} />
+          <label className="block text-sm font-medium mb-1.5" style={{color:'#183328'}}>
+            공구가 (원)
+            <span className="ml-2 text-xs font-normal" style={{color:'#8a9e96'}}>단일가 — 옵션이 없을 때 사용</span>
+          </label>
+          <input type="number" value={options.length > 0 ? '' : groupPrice}
+            onChange={(e) => setGroupPrice(e.target.value)}
+            placeholder={options.length > 0 ? '옵션 가격 사용 중' : '예: 18000'}
+            disabled={options.length > 0}
+            className={cls} style={{...st, opacity: options.length > 0 ? 0.4 : 1}} min={0} />
+        </div>
+
+        {/* 옵션 섹션 */}
+        <div className="md:col-span-2">
+          <div className="border rounded-xl p-4" style={{borderColor:'#eadcc2', background:'#fafaf8'}}>
+            <div className="flex items-center justify-between mb-3">
+              <div>
+                <p className="text-sm font-bold" style={{color:'#183328'}}>가격 옵션</p>
+                <p className="text-xs" style={{color:'#8a9e96'}}>단량·구성이 다른 경우 옵션별 공구가를 추가하세요 (예: 싱글/더블, 300ml/500ml)</p>
+              </div>
+              <button type="button"
+                onClick={() => setOptions(prev => [...prev, { name: '', price: '' }])}
+                className="text-xs font-bold px-3 py-1.5 rounded-lg transition-colors"
+                style={{background:'#183328', color:'white'}}>
+                + 옵션 추가
+              </button>
+            </div>
+            {options.length === 0 ? (
+              <p className="text-xs text-center py-3" style={{color:'#b0b8b4'}}>옵션 없음 — 위 단일가 사용</p>
+            ) : (
+              <div className="flex flex-col gap-2">
+                {options.map((opt, i) => (
+                  <div key={i} className="flex gap-2 items-center">
+                    <input
+                      type="text"
+                      value={opt.name}
+                      onChange={(e) => setOptions(prev => prev.map((o, idx) => idx === i ? {...o, name: e.target.value} : o))}
+                      placeholder="옵션명 (예: 싱글, 300ml)"
+                      className={`flex-1 border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-green-600`}
+                      style={st}
+                    />
+                    <input
+                      type="number"
+                      value={opt.price}
+                      onChange={(e) => setOptions(prev => prev.map((o, idx) => idx === i ? {...o, price: e.target.value} : o))}
+                      placeholder="공구가"
+                      className={`w-32 border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-green-600`}
+                      style={st}
+                      min={0}
+                    />
+                    <button type="button"
+                      onClick={() => setOptions(prev => prev.filter((_, idx) => idx !== i))}
+                      className="text-xs px-2 py-2 rounded-lg transition-colors hover:opacity-70"
+                      style={{color:'#ef4444'}}>
+                      ✕
+                    </button>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
         </div>
         {!isActive && (
           <div className="md:col-span-2">
