@@ -69,17 +69,25 @@ export default function InfluencerProductCard({ product, dmUrl }: Props) {
           )}
           {product.options && product.options.length > 0 ? (
             <div className="flex flex-col gap-1">
-              {product.options.map((opt, i) => (
-                <div key={i} className="flex items-center justify-between rounded-lg px-2.5 py-1.5" style={{background:'#f9f7f0'}}>
-                  <span className="text-xs font-medium" style={{color:'#4d5f55'}}>{opt.name || `옵션 ${i + 1}`}</span>
-                  <span className="text-sm font-bold" style={{color:'#183328'}}>{formatPrice(opt.price)}</span>
-                </div>
-              ))}
-              {discount !== null && (
-                <span className="self-start text-xs font-bold px-2 py-0.5 rounded-full mt-0.5" style={{background:'#fee3e3', color:'#c0392b'}}>
-                  {discount}% 할인
-                </span>
-              )}
+              {product.options.map((opt, i) => {
+                const optDiscount = opt.store_price ? Math.round((1 - opt.price / opt.store_price) * 100) : null
+                return (
+                  <div key={i} className="rounded-lg px-2.5 py-1.5" style={{background:'#f9f7f0'}}>
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs font-medium" style={{color:'#4d5f55'}}>{opt.name || `옵션 ${i + 1}`}</span>
+                      <div className="flex items-center gap-1.5">
+                        {optDiscount !== null && optDiscount > 0 && (
+                          <span className="text-xs font-bold px-1.5 py-0.5 rounded-full" style={{background:'#fee3e3', color:'#c0392b'}}>{optDiscount}%</span>
+                        )}
+                        <span className="text-sm font-bold" style={{color:'#183328'}}>{formatPrice(opt.price)}</span>
+                      </div>
+                    </div>
+                    {opt.store_price && (
+                      <p className="text-xs line-through mt-0.5" style={{color:'#b0b8b4'}}>정상가 {formatPrice(opt.store_price)}</p>
+                    )}
+                  </div>
+                )
+              })}
             </div>
           ) : (
             <div className="flex items-center gap-2 flex-wrap">

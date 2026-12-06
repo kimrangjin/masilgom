@@ -41,7 +41,7 @@ export default function ProductForm({ onSuccess, editProduct, onCancelEdit }: Pr
   const [csContact, setCsContact] = useState('')
   const [productInfo, setProductInfo] = useState('')
   const [sellerInfo, setSellerInfo] = useState('')
-  const [options, setOptions] = useState<{ name: string; price: string }[]>([])
+  const [options, setOptions] = useState<{ name: string; store_price: string; price: string }[]>([])
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState('')
 
@@ -59,7 +59,7 @@ export default function ProductForm({ onSuccess, editProduct, onCancelEdit }: Pr
       setSortOrder(editProduct.sort_order ?? 0)
       setImagePreview(editProduct.image_url || null)
       setImageFile(null)
-      setOptions(editProduct.options ? editProduct.options.map(o => ({ name: o.name, price: o.price.toString() })) : [])
+      setOptions(editProduct.options ? editProduct.options.map(o => ({ name: o.name, store_price: o.store_price?.toString() ?? '', price: o.price.toString() })) : [])
       setStorePrice(editProduct.store_price?.toString() || '')
       setGroupPrice(editProduct.group_price?.toString() || '')
       setPaymentUrl(editProduct.payment_url || '')
@@ -125,7 +125,7 @@ export default function ProductForm({ onSuccess, editProduct, onCancelEdit }: Pr
 
       const validOptions: ProductOption[] = options
         .filter(o => o.price)
-        .map(o => ({ name: o.name, price: Number(o.price) }))
+        .map(o => ({ name: o.name, store_price: o.store_price ? Number(o.store_price) : undefined, price: Number(o.price) }))
       const hasOptions = validOptions.length > 0
 
       const payload = {
@@ -277,7 +277,7 @@ export default function ProductForm({ onSuccess, editProduct, onCancelEdit }: Pr
                 <p className="text-xs" style={{color:'#8a9e96'}}>단량·구성이 다른 경우 옵션별 공구가를 추가하세요 (예: 싱글/더블, 300ml/500ml)</p>
               </div>
               <button type="button"
-                onClick={() => setOptions(prev => [...prev, { name: '', price: '' }])}
+                onClick={() => setOptions(prev => [...prev, { name: '', store_price: '', price: '' }])}
                 className="text-xs font-bold px-3 py-1.5 rounded-lg transition-colors"
                 style={{background:'#183328', color:'white'}}>
                 + 옵션 추가
@@ -287,33 +287,57 @@ export default function ProductForm({ onSuccess, editProduct, onCancelEdit }: Pr
               <p className="text-xs text-center py-3" style={{color:'#b0b8b4'}}>옵션 없음 — 위 단일가 사용</p>
             ) : (
               <div className="flex flex-col gap-2">
-                {options.map((opt, i) => (
-                  <div key={i} className="flex gap-2 items-center">
-                    <input
-                      type="text"
-                      value={opt.name}
-                      onChange={(e) => setOptions(prev => prev.map((o, idx) => idx === i ? {...o, name: e.target.value} : o))}
-                      placeholder="옵션명 (예: 싱글, 300ml)"
-                      className={`flex-1 border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-green-600`}
-                      style={st}
-                    />
-                    <input
-                      type="number"
-                      value={opt.price}
-                      onChange={(e) => setOptions(prev => prev.map((o, idx) => idx === i ? {...o, price: e.target.value} : o))}
-                      placeholder="공구가"
-                      className={`w-32 border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-green-600`}
-                      style={st}
-                      min={0}
-                    />
-                    <button type="button"
-                      onClick={() => setOptions(prev => prev.filter((_, idx) => idx !== i))}
-                      className="text-xs px-2 py-2 rounded-lg transition-colors hover:opacity-70"
-                      style={{color:'#ef4444'}}>
-                      ✕
-                    </button>
-                  </div>
-                ))}
+                <div className="grid text-xs font-medium px-1" style={{gridTemplateColumns:'1fr 100px 100px 24px', gap:'8px', color:'#8a9e96'}}>
+                  <span>옵션명</span><span>정상가</span><span>공구가</span><span/>
+                </div>
+                {options.map((opt, i) => {
+                  const optDiscount = opt.store_price && opt.price
+                    ? Math.round((1 - Number(opt.price) / Number(opt.store_price)) * 100)
+                    : null
+                  return (
+                    <div key={i} className="flex flex-col gap-1">
+                      <div className="grid items-center" style={{gridTemplateColumns:'1fr 100px 100px 24px', gap:'8px'}}>
+                        <input
+                          type="text"
+                          value={opt.name}
+                          onChange={(e) => setOptions(prev => prev.map((o, idx) => idx === i ? {...o, name: e.target.value} : o))}
+                          placeholder="예: 싱글, 300ml"
+                          className="border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-green-600"
+                          style={st}
+                        />
+                        <input
+                          type="number"
+                          value={opt.store_price}
+                          onChange={(e) => setOptions(prev => prev.map((o, idx) => idx === i ? {...o, store_price: e.target.value} : o))}
+                          placeholder="정상가"
+                          className="border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-green-600"
+                          style={st}
+                          min={0}
+                        />
+                        <input
+                          type="number"
+                          value={opt.price}
+                          onChange={(e) => setOptions(prev => prev.map((o, idx) => idx === i ? {...o, price: e.target.value} : o))}
+                          placeholder="공구가"
+                          className="border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-green-600"
+                          style={st}
+                          min={0}
+                        />
+                        <button type="button"
+                          onClick={() => setOptions(prev => prev.filter((_, idx) => idx !== i))}
+                          className="text-xs flex items-center justify-center hover:opacity-70"
+                          style={{color:'#ef4444'}}>
+                          ✕
+                        </button>
+                      </div>
+                      {optDiscount !== null && optDiscount > 0 && (
+                        <span className="self-start text-xs font-bold px-2 py-0.5 rounded-full ml-1" style={{background:'#fee3e3', color:'#c0392b'}}>
+                          {opt.name || `옵션${i+1}`} {optDiscount}% 할인
+                        </span>
+                      )}
+                    </div>
+                  )
+                })}
               </div>
             )}
           </div>

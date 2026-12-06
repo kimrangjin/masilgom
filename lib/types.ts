@@ -23,6 +23,7 @@ export const ALL_STATUSES: ProductStatus[] = [
 
 export interface ProductOption {
   name: string
+  store_price?: number
   price: number
 }
 
