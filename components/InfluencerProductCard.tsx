@@ -35,10 +35,18 @@ export default function InfluencerProductCard({ product, dmUrl }: Props) {
             {product.category}
           </span>
         )}
-        <span className="absolute top-3 right-3 text-xs font-bold px-2.5 py-1 rounded-full text-white"
-          style={{background:'#1F3C88'}}>
-          인플루언서 전용
-        </span>
+        <div className="absolute top-3 right-3 flex flex-col items-end gap-1.5">
+          <span className="text-xs font-bold px-2.5 py-1 rounded-full text-white"
+            style={{background:'#1F3C88'}}>
+            인플루언서 전용
+          </span>
+          {product.sales_record && (
+            <span className="text-xs font-bold px-2.5 py-1 rounded-full text-white"
+              style={{background:'#e91e8c'}}>
+              #{product.sales_record}
+            </span>
+          )}
+        </div>
         {product.status === 'closed' && (
           <div className="absolute inset-0 flex items-center justify-center" style={{background:'rgba(0,0,0,0.45)'}}>
             <span className="text-sm font-bold px-4 py-1.5 rounded-full" style={{background:'rgba(255,255,255,0.15)', color:'white', border:'1.5px solid rgba(255,255,255,0.5)'}}>
@@ -50,12 +58,6 @@ export default function InfluencerProductCard({ product, dmUrl }: Props) {
 
       {/* 콘텐츠 */}
       <div className="p-5 flex flex-col flex-1 gap-3">
-        {/* 판매 이력 뱃지 */}
-        {product.sales_record && (
-          <span className="self-start text-xs font-bold px-2.5 py-1 rounded-full" style={{background:'#fff8ec', color:'#183328', border:'1px solid #eadcc2'}}>
-            #{product.sales_record}
-          </span>
-        )}
         {/* 상품명 */}
         <p className="font-bold text-base leading-snug line-clamp-2" style={{color:'#183328', wordBreak:'keep-all'}}>{product.name}</p>
 
