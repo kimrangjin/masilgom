@@ -2,6 +2,7 @@ import { Metadata } from 'next'
 import { createClient } from '@/lib/supabase/server'
 import { Product } from '@/lib/types'
 import GroupBuyCard from '@/components/GroupBuyCard'
+import Pagination from '@/components/Pagination'
 
 export const revalidate = 0
 
@@ -10,12 +11,21 @@ export const metadata: Metadata = {
   description: '마실곰이 직접 운영하는 공동구매 목록입니다.',
 }
 
-export default async function LivePage() {
-  const supabase = createClient()
+const PER_PAGE = 6
 
+export default async function LivePage({
+  searchParams,
+}: {
+  searchParams: { page?: string }
+}) {
+  const page = Math.max(1, Number(searchParams.page ?? 1))
+  const from = (page - 1) * PER_PAGE
+  const to = from + PER_PAGE - 1
+
+  const supabase = createClient()
   const now = new Date().toISOString()
 
-  // 시작일 도달한 공구 자동 활성화 (upcoming → live)
+  // 시작일 도달한 공구 자동 활성화
   await supabase
     .from('products')
     .update({ status: 'live' })
@@ -33,14 +43,16 @@ export default async function LivePage() {
     .lt('end_date', now)
     .not('end_date', 'is', null)
 
-  const { data } = await supabase
+  const { data, count } = await supabase
     .from('products')
-    .select('*')
+    .select('*', { count: 'exact' })
     .eq('type', 'active_groupbuy')
     .not('status', 'in', '("closed","dropped")')
     .order('sort_order', { ascending: true })
+    .range(from, to)
 
   const products: Product[] = (data as Product[]) || []
+  const totalPages = Math.ceil((count ?? 0) / PER_PAGE)
 
   return (
     <div>
@@ -74,11 +86,14 @@ export default async function LivePage() {
               </a>
             </div>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-              {products.map((product) => (
-                <GroupBuyCard key={product.id} product={product} />
-              ))}
-            </div>
+            <>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                {products.map((product) => (
+                  <GroupBuyCard key={product.id} product={product} />
+                ))}
+              </div>
+              <Pagination currentPage={page} totalPages={totalPages} basePath="/live" />
+            </>
           )}
         </div>
       </section>

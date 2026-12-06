@@ -2,6 +2,7 @@ import { Metadata } from 'next'
 import { createClient } from '@/lib/supabase/server'
 import { Product } from '@/lib/types'
 import InfluencerProductCard from '@/components/InfluencerProductCard'
+import Pagination from '@/components/Pagination'
 
 export const revalidate = 0
 
@@ -11,16 +12,26 @@ export const metadata: Metadata = {
 }
 
 const DM_URL = 'https://ig.me/m/masilgom_market'
+const PER_PAGE = 6
 
-export default async function ProductsPage() {
+export default async function ProductsPage({
+  searchParams,
+}: {
+  searchParams: { page?: string }
+}) {
+  const page = Math.max(1, Number(searchParams.page ?? 1))
+  const from = (page - 1) * PER_PAGE
+  const to = from + PER_PAGE - 1
+
   const supabase = createClient()
 
-  const { data: influencerData } = await supabase
+  const { data: influencerData, count: influencerCount } = await supabase
     .from('products')
-    .select('*')
+    .select('*', { count: 'exact' })
     .eq('type', 'influencer_available')
     .not('status', 'in', '("closed","dropped")')
     .order('sort_order', { ascending: true })
+    .range(from, to)
 
   const { data: closedGroupBuyData } = await supabase
     .from('products')
@@ -33,6 +44,8 @@ export default async function ProductsPage() {
     ...((influencerData as Product[]) || []),
     ...((closedGroupBuyData as Product[]) || []),
   ]
+
+  const totalPages = Math.ceil((influencerCount ?? 0) / PER_PAGE)
 
   return (
     <div>
@@ -61,11 +74,14 @@ export default async function ProductsPage() {
               <p className="text-sm">인스타그램 DM으로 문의해 주세요.</p>
             </div>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-              {products.map((product) => (
-                <InfluencerProductCard key={product.id} product={product} dmUrl={DM_URL} />
-              ))}
-            </div>
+            <>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                {products.map((product) => (
+                  <InfluencerProductCard key={product.id} product={product} dmUrl={DM_URL} />
+                ))}
+              </div>
+              <Pagination currentPage={page} totalPages={totalPages} basePath="/products" />
+            </>
           )}
         </div>
       </section>
