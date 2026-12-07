@@ -1,3 +1,11 @@
+export type SampleSupport = 'free' | 'paid' | 'rental'
+
+export const SAMPLE_SUPPORT_LABELS: Record<SampleSupport, string> = {
+  free: '샘플 무상',
+  paid: '샘플 유상',
+  rental: '샘플 대여',
+}
+
 export type ProductStatus =
   | 'surveying'
   | 'negotiating'
@@ -62,6 +70,9 @@ export interface Product {
   seller_info: string | null
   options: ProductOption[] | null
   sales_record: string | null
+  sample_support: SampleSupport | null
+  brand_handles_shipping: boolean
+  brand_handles_cs: boolean
 }
 
 export interface ProductRequest {

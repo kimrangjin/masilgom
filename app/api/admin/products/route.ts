@@ -65,6 +65,9 @@ export async function POST(request: NextRequest) {
         sale_url: body.sale_url ?? null,
         options: body.options ?? null,
         sales_record: body.sales_record ?? null,
+        sample_support: body.sample_support ?? null,
+        brand_handles_shipping: body.brand_handles_shipping ?? false,
+        brand_handles_cs: body.brand_handles_cs ?? false,
       })
       .select()
       .single()

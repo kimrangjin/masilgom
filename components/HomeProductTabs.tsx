@@ -15,7 +15,7 @@ interface Props {
 }
 
 export default function HomeProductTabs({ activeGroupBuys, influencerProducts, kakaoUrl }: Props) {
-  const [tab, setTab] = useState<'live' | 'products'>('live')
+  const [tab, setTab] = useState<'live' | 'products'>('products')
 
   const isLive = tab === 'live'
 
@@ -26,15 +26,6 @@ export default function HomeProductTabs({ activeGroupBuys, influencerProducts, k
         <div className="flex flex-wrap items-center justify-between gap-3 mb-8">
           <div className="flex gap-1 p-1 rounded-xl" style={{background:'#f3ede2'}}>
             <button
-              onClick={() => setTab('live')}
-              className="px-4 py-2 rounded-lg text-sm font-bold transition-all whitespace-nowrap"
-              style={isLive
-                ? {background:'#183328', color:'white'}
-                : {background:'transparent', color:'#8a9e96'}}
-            >
-              공구중인 상품
-            </button>
-            <button
               onClick={() => setTab('products')}
               className="px-4 py-2 rounded-lg text-sm font-bold transition-all whitespace-nowrap"
               style={!isLive
@@ -42,6 +33,15 @@ export default function HomeProductTabs({ activeGroupBuys, influencerProducts, k
                 : {background:'transparent', color:'#8a9e96'}}
             >
               공구 파트너 모집
+            </button>
+            <button
+              onClick={() => setTab('live')}
+              className="px-4 py-2 rounded-lg text-sm font-bold transition-all whitespace-nowrap"
+              style={isLive
+                ? {background:'#183328', color:'white'}
+                : {background:'transparent', color:'#8a9e96'}}
+            >
+              공구중인 상품
             </button>
           </div>
           <Link

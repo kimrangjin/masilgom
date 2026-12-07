@@ -1,5 +1,5 @@
 import Image from 'next/image'
-import { Product } from '@/lib/types'
+import { Product, SAMPLE_SUPPORT_LABELS } from '@/lib/types'
 import { calcDiscount, formatPrice } from '@/lib/utils'
 
 interface Props {
@@ -60,6 +60,34 @@ export default function InfluencerProductCard({ product, dmUrl }: Props) {
       <div className="p-5 flex flex-col flex-1 gap-3">
         {/* 상품명 */}
         <p className="font-bold text-base leading-snug line-clamp-2" style={{color:'#183328', wordBreak:'keep-all'}}>{product.name}</p>
+
+        {/* 서비스 태그 */}
+        {(product.sample_support || product.brand_handles_shipping || product.brand_handles_cs) && (
+          <div className="flex flex-wrap gap-1.5">
+            {product.sample_support && (
+              <span className="text-xs font-bold px-2.5 py-1 rounded-full"
+                style={{
+                  background: product.sample_support === 'free' ? '#e8f5e9' : product.sample_support === 'paid' ? '#fff8ec' : '#e8f0ff',
+                  color: product.sample_support === 'free' ? '#1b5e20' : product.sample_support === 'paid' ? '#7c4a00' : '#1a237e',
+                  border: `1px solid ${product.sample_support === 'free' ? '#a5d6a7' : product.sample_support === 'paid' ? '#f2b866' : '#90caf9'}`
+                }}>
+                🎁 {SAMPLE_SUPPORT_LABELS[product.sample_support]}
+              </span>
+            )}
+            {product.brand_handles_shipping && (
+              <span className="text-xs font-bold px-2.5 py-1 rounded-full"
+                style={{background:'#e0f2f1', color:'#004d40', border:'1px solid #80cbc4'}}>
+                🚚 배송 본사 전담
+              </span>
+            )}
+            {product.brand_handles_cs && (
+              <span className="text-xs font-bold px-2.5 py-1 rounded-full"
+                style={{background:'#f3e5f5', color:'#4a148c', border:'1px solid #ce93d8'}}>
+                💬 CS 본사 전담
+              </span>
+            )}
+          </div>
+        )}
 
         {/* 기능 설명 */}
         {product.key_benefit && (
