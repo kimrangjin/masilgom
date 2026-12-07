@@ -1,5 +1,5 @@
 import Image from 'next/image'
-import { Product, SAMPLE_SUPPORT_LABELS } from '@/lib/types'
+import { Product, SAMPLE_SUPPORT_LABELS, BRAND_SHIPPING_LABELS } from '@/lib/types'
 import { calcDiscount, formatPrice, calcDday } from '@/lib/utils'
 
 interface Props {
@@ -84,8 +84,12 @@ export default function GroupBuyCard({ product }: Props) {
             )}
             {product.brand_handles_shipping && (
               <span className="text-xs font-bold px-2.5 py-1 rounded-full"
-                style={{background:'#e0f2f1', color:'#004d40', border:'1px solid #80cbc4'}}>
-                🚚 배송 본사 전담
+                style={{
+                  background: product.brand_handles_shipping === 'free' ? '#e0f2f1' : '#fff3e0',
+                  color: product.brand_handles_shipping === 'free' ? '#004d40' : '#7c4a00',
+                  border: `1px solid ${product.brand_handles_shipping === 'free' ? '#80cbc4' : '#ffcc80'}`
+                }}>
+                🚚 {BRAND_SHIPPING_LABELS[product.brand_handles_shipping]}
               </span>
             )}
             {product.brand_handles_cs && (

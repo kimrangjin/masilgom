@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { createClient } from '@/lib/supabase/client'
-import { Product, ProductOption, STATUS_LABELS, ALL_STATUSES, ProductStatus, ProductType, SampleSupport } from '@/lib/types'
+import { Product, ProductOption, STATUS_LABELS, ALL_STATUSES, ProductStatus, ProductType, SampleSupport, BrandShipping } from '@/lib/types'
 import { calcDiscount, generateSlug } from '@/lib/utils'
 
 interface ProductFormProps {
@@ -44,7 +44,7 @@ export default function ProductForm({ onSuccess, editProduct, onCancelEdit }: Pr
   const [options, setOptions] = useState<{ name: string; store_price: string; price: string }[]>([])
   const [salesRecord, setSalesRecord] = useState('')
   const [sampleSupport, setSampleSupport] = useState<SampleSupport | ''>('')
-  const [brandHandlesShipping, setBrandHandlesShipping] = useState(false)
+  const [brandHandlesShipping, setBrandHandlesShipping] = useState<BrandShipping | ''>('')
   const [brandHandlesCs, setBrandHandlesCs] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState('')
@@ -81,7 +81,7 @@ export default function ProductForm({ onSuccess, editProduct, onCancelEdit }: Pr
       setSellerInfo(editProduct.seller_info || '')
       setSalesRecord(editProduct.sales_record || '')
       setSampleSupport(editProduct.sample_support || '')
-      setBrandHandlesShipping(editProduct.brand_handles_shipping || false)
+      setBrandHandlesShipping(editProduct.brand_handles_shipping || '')
       setBrandHandlesCs(editProduct.brand_handles_cs || false)
     } else {
       setType('influencer_available')
@@ -92,7 +92,7 @@ export default function ProductForm({ onSuccess, editProduct, onCancelEdit }: Pr
       setPromoText(''); setPromoImages(''); setBenefits('')
       setShippingFee(''); setShippingSchedule(''); setExchangePolicy('')
       setCsContact(''); setProductInfo(''); setSellerInfo(''); setSalesRecord('')
-      setSampleSupport(''); setBrandHandlesShipping(false); setBrandHandlesCs(false)
+      setSampleSupport(''); setBrandHandlesShipping(''); setBrandHandlesCs(false)
     }
     setError('')
   }, [editProduct])
@@ -152,7 +152,7 @@ export default function ProductForm({ onSuccess, editProduct, onCancelEdit }: Pr
         options: hasOptions ? validOptions : null,
         sales_record: salesRecord || null,
         sample_support: sampleSupport || null,
-        brand_handles_shipping: brandHandlesShipping,
+        brand_handles_shipping: brandHandlesShipping || null,
         brand_handles_cs: brandHandlesCs,
         payment_url: paymentUrl || null,
         sale_url: saleUrl || null,
@@ -292,21 +292,18 @@ export default function ProductForm({ onSuccess, editProduct, onCancelEdit }: Pr
                   <option value="rental">샘플 대여</option>
                 </select>
               </div>
-              {/* 배송 본사 전담 */}
-              <div className="flex flex-col justify-end">
-                <label className="flex items-center gap-2.5 cursor-pointer p-3 rounded-xl transition-colors"
-                  style={{border:`2px solid ${brandHandlesShipping ? '#183328' : '#eadcc2'}`, background: brandHandlesShipping ? '#f0faf4' : 'white'}}>
-                  <input
-                    type="checkbox"
-                    checked={brandHandlesShipping}
-                    onChange={(e) => setBrandHandlesShipping(e.target.checked)}
-                    className="w-4 h-4 accent-green-800"
-                  />
-                  <div>
-                    <p className="text-sm font-bold" style={{color:'#183328'}}>🚚 배송 본사 전담</p>
-                    <p className="text-xs" style={{color:'#8a9e96'}}>공급사가 배송 처리</p>
-                  </div>
-                </label>
+              {/* 배송 */}
+              <div>
+                <label className="block text-xs font-medium mb-1.5" style={{color:'#4d5f55'}}>🚚 배송</label>
+                <select
+                  value={brandHandlesShipping}
+                  onChange={(e) => setBrandHandlesShipping(e.target.value as BrandShipping | '')}
+                  className={cls} style={st}
+                >
+                  <option value="">없음</option>
+                  <option value="free">무료 배송</option>
+                  <option value="paid">유료 배송</option>
+                </select>
               </div>
               {/* CS 본사 전담 */}
               <div className="flex flex-col justify-end">
@@ -326,13 +323,14 @@ export default function ProductForm({ onSuccess, editProduct, onCancelEdit }: Pr
               </div>
             </div>
             {/* 미리보기 */}
-            {(sampleSupport || brandHandlesShipping || brandHandlesCs) && (
+            {(sampleSupport || !!brandHandlesShipping || brandHandlesCs) && (
               <div className="mt-3 pt-3 flex flex-wrap gap-1.5" style={{borderTop:'1px solid #eadcc2'}}>
                 <p className="w-full text-xs mb-1" style={{color:'#8a9e96'}}>카드 미리보기:</p>
                 {sampleSupport === 'free' && <span className="text-xs font-bold px-2.5 py-1 rounded-full" style={{background:'#e8f5e9', color:'#1b5e20', border:'1px solid #a5d6a7'}}>🎁 샘플 무상</span>}
                 {sampleSupport === 'paid' && <span className="text-xs font-bold px-2.5 py-1 rounded-full" style={{background:'#fff8ec', color:'#7c4a00', border:'1px solid #f2b866'}}>🎁 샘플 유상</span>}
                 {sampleSupport === 'rental' && <span className="text-xs font-bold px-2.5 py-1 rounded-full" style={{background:'#e8f0ff', color:'#1a237e', border:'1px solid #90caf9'}}>🎁 샘플 대여</span>}
-                {brandHandlesShipping && <span className="text-xs font-bold px-2.5 py-1 rounded-full" style={{background:'#e0f2f1', color:'#004d40', border:'1px solid #80cbc4'}}>🚚 배송 본사 전담</span>}
+                {brandHandlesShipping === 'free' && <span className="text-xs font-bold px-2.5 py-1 rounded-full" style={{background:'#e0f2f1', color:'#004d40', border:'1px solid #80cbc4'}}>🚚 배송 무료</span>}
+                {brandHandlesShipping === 'paid' && <span className="text-xs font-bold px-2.5 py-1 rounded-full" style={{background:'#fff3e0', color:'#7c4a00', border:'1px solid #ffcc80'}}>🚚 배송 유료</span>}
                 {brandHandlesCs && <span className="text-xs font-bold px-2.5 py-1 rounded-full" style={{background:'#f3e5f5', color:'#4a148c', border:'1px solid #ce93d8'}}>💬 CS 본사 전담</span>}
               </div>
             )}

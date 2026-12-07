@@ -6,6 +6,13 @@ export const SAMPLE_SUPPORT_LABELS: Record<SampleSupport, string> = {
   rental: '샘플 대여',
 }
 
+export type BrandShipping = 'free' | 'paid'
+
+export const BRAND_SHIPPING_LABELS: Record<BrandShipping, string> = {
+  free: '배송 무료',
+  paid: '배송 유료',
+}
+
 export type ProductStatus =
   | 'surveying'
   | 'negotiating'
@@ -71,7 +78,7 @@ export interface Product {
   options: ProductOption[] | null
   sales_record: string | null
   sample_support: SampleSupport | null
-  brand_handles_shipping: boolean
+  brand_handles_shipping: BrandShipping | null
   brand_handles_cs: boolean
 }
 
