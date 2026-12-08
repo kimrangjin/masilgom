@@ -58,11 +58,11 @@ export default async function Home() {
       .order('sort_order', { ascending: true }),
   ])
 
-  const activeGroupBuys: Product[] = ((activeData as Product[]) || []).slice(0, 4)
+  const activeGroupBuys: Product[] = (activeData as Product[]) || []
   const influencerProducts: Product[] = [
     ...((influencerData as Product[]) || []),
     ...((closedGroupBuyData as Product[]) || []),
-  ].slice(0, 4)
+  ]
 
   return (
     <div>
