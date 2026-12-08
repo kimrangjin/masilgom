@@ -78,7 +78,7 @@ export default async function ProductPage({ params }: { params: { slug: string }
       <article className="pb-28 md:pb-0 bg-white min-h-screen">
         {/* 뒤로가기 */}
         <div className="container-main max-w-4xl mx-auto pt-6 pb-2">
-          <Link href={isInfluencer ? '/products' : '/live'} className="inline-flex items-center gap-1.5 text-sm transition-colors hover:opacity-70" style={{ color: '#4d5f55' }}>
+          <Link href="/products" className="inline-flex items-center gap-1.5 text-sm transition-colors hover:opacity-70" style={{ color: '#4d5f55' }}>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <polyline points="15 18 9 12 15 6" />
             </svg>
