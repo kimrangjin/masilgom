@@ -1,4 +1,4 @@
-﻿import Image from 'next/image'
+import Image from 'next/image'
 import { createClient } from '@/lib/supabase/server'
 import { Product } from '@/lib/types'
 import NotificationSection from '@/components/NotificationSection'
@@ -15,48 +15,19 @@ export default async function Home() {
 
   const now = new Date().toISOString()
 
-  // ?곹깭 ?낅뜲?댄듃 2媛?蹂묐젹 ?ㅽ뻾
   await Promise.all([
-    supabase
-      .from('products')
-      .update({ status: 'live' })
-      .eq('type', 'active_groupbuy')
-      .eq('status', 'upcoming')
-      .lte('start_date', now)
-      .not('start_date', 'is', null),
-    supabase
-      .from('products')
-      .update({ status: 'closed' })
-      .eq('type', 'active_groupbuy')
-      .not('status', 'in', '("closed","dropped")')
-      .lt('end_date', now)
-      .not('end_date', 'is', null),
+    supabase.from('products').update({ status: 'live' }).eq('type', 'active_groupbuy').eq('status', 'upcoming').lte('start_date', now).not('start_date', 'is', null),
+    supabase.from('products').update({ status: 'closed' }).eq('type', 'active_groupbuy').not('status', 'in', '("closed","dropped")').lt('end_date', now).not('end_date', 'is', null),
   ])
 
-  // ?곹뭹 議고쉶 3媛?蹂묐젹 ?ㅽ뻾
   const [
     { data: activeData },
     { data: influencerData },
     { data: closedGroupBuyData },
   ] = await Promise.all([
-    supabase
-      .from('products')
-      .select('*')
-      .eq('type', 'active_groupbuy')
-      .not('status', 'in', '("closed","dropped")')
-      .order('sort_order', { ascending: true }),
-    supabase
-      .from('products')
-      .select('*')
-      .eq('type', 'influencer_available')
-      .not('status', 'in', '("closed","dropped")')
-      .order('sort_order', { ascending: true }),
-    supabase
-      .from('products')
-      .select('*')
-      .eq('type', 'active_groupbuy')
-      .eq('status', 'closed')
-      .order('sort_order', { ascending: true }),
+    supabase.from('products').select('*').eq('type', 'active_groupbuy').not('status', 'in', '("closed","dropped")').order('sort_order', { ascending: true }),
+    supabase.from('products').select('*').eq('type', 'influencer_available').not('status', 'in', '("closed","dropped")').order('sort_order', { ascending: true }),
+    supabase.from('products').select('*').eq('type', 'active_groupbuy').eq('status', 'closed').order('sort_order', { ascending: true }),
   ])
 
   const activeGroupBuys: Product[] = (activeData as Product[]) || []
@@ -67,20 +38,19 @@ export default async function Home() {
 
   return (
     <div>
-      {/* ?곣봺???덉뼱濡??곣봺??*/}
       <section style={{ background: '#183328' }} className="overflow-hidden">
         <div className="container-main">
           <div className="flex flex-col md:flex-row items-stretch">
             <div className="flex-1 py-8 md:py-12 md:pr-10 flex flex-col justify-center">
               <p className="text-xs font-bold tracking-widest uppercase mb-3" style={{ color: '#e8a33d' }}>
-                MASILGOM 쨌 ?명뵆猷⑥뼵??怨듬룞援щℓ ?뚰듃??
+                MASILGOM &middot; 인플루언서 공동구매 파트너
               </p>
               <h1 className="text-4xl md:text-5xl leading-tight mb-4 text-white">
-                留덉떎怨곌낵 ?④퍡 ?щ뒗<br />
-                怨듬룞援щℓ
+                마실곰과 함께 여는<br />
+                공동구매
               </h1>
               <p className="text-sm md:text-base leading-relaxed mb-7" style={{ color: '#8aad9d' }}>
-                痍④툒 ?곹뭹怨?怨듦뎄媛瑜??뺤씤?섍퀬 DM?쇰줈 ?곸꽭?댁뿭??諛쏆븘蹂댁꽭??
+                취급 상품과 공구가를 확인하고 DM으로 상세내역을 받아보세요.
               </p>
               <div className="flex flex-col sm:flex-row gap-3 flex-wrap">
                 <a
@@ -88,7 +58,7 @@ export default async function Home() {
                   className="flex items-center justify-center h-[48px] px-7 rounded-btn font-bold text-sm transition-opacity hover:opacity-90"
                   style={{ background: '#f2b866', color: '#183328' }}
                 >
-                  怨듦뎄 ?뚰듃??紐⑥쭛
+                  공구 파트너 모집
                 </a>
               </div>
             </div>
@@ -96,7 +66,7 @@ export default async function Home() {
               <div className="rounded-full overflow-hidden flex items-center justify-center" style={{ width: '380px', height: '380px', background: 'white' }}>
                 <Image
                   src="/hero-bear.webp"
-                  alt="留덉떎怨?罹먮┃??
+                  alt="마실곰 캐릭터"
                   width={320}
                   height={320}
                   className="object-contain"
@@ -109,19 +79,15 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* ?곣봺???곹뭹 ???곣봺??*/}
       <HomeProductTabs
         activeGroupBuys={activeGroupBuys}
         influencerProducts={influencerProducts}
         kakaoUrl={kakaoUrl}
       />
 
-      {/* ?곣봺??援щℓ?몄쬆 ?ㅼ쟻 (釉뚮옖???뚯떛 ?덊띁?곗뒪) ?곣봺??*/}
       <HomeEventSection />
 
-      {/* ?곣봺???뚯떇 諛쏄린 ?곣봺??*/}
       <NotificationSection kakaoUrl={kakaoUrl} instaUrl={instaUrl} />
     </div>
   )
 }
-
