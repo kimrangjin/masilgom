@@ -58,7 +58,7 @@ export default async function EventDetailPage({ params }: Params) {
             style={{ background: '#fff', border: '1.5px solid #eadcc2', boxShadow: '0 4px 24px rgba(24,51,40,0.07)' }}>
             <div className="flex-1 relative">
               {ev.product_image_url ? (
-                <Image src={ev.product_image_url} alt={ev.product_name} fill className="object-contain p-14" sizes="800px" />
+                <Image src={ev.product_image_url} alt={ev.product_name} fill className="object-contain" style={{ padding: '13%' }} sizes="800px" />
               ) : (
                 <div className="absolute inset-0 flex items-center justify-center">
                   <span className="text-6xl">&#128717;</span>
