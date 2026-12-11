@@ -63,7 +63,7 @@ export default async function Home() {
                 <Link
                   href="/event"
                   className="flex items-center justify-center h-[48px] px-7 rounded-btn font-bold text-sm transition-opacity hover:opacity-90"
-                  style={{ background: 'rgba(255,255,255,0.12)', color: '#fff', border: '1px solid rgba(255,255,255,0.3)' }}
+                  style={{ background: '#F6D5C8', color: '#8B3A2A' }}
                 >
                   공구 참여 혜택 ❤️
                 </Link>
