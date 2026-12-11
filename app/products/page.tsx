@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 }
 
 const DM_URL = 'https://ig.me/m/masilgom_market'
-const PER_PAGE = 6
+const PER_PAGE = 9
 
 export default async function ProductsPage({
   searchParams,
