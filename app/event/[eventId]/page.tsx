@@ -56,18 +56,18 @@ export default async function EventDetailPage({ params }: Params) {
 
           {/* 상품 이미지 카드 — flex-1로 남은 공간 채움 */}
           <div className="flex-1 rounded-3xl flex flex-col overflow-hidden" style={{ background: '#fff', border: '1.5px solid #eadcc2', boxShadow: '0 4px 24px rgba(24,51,40,0.07)' }}>
-            <div className="flex-1 relative">
+            <div className="relative w-full" style={{ height: 220 }}>
               {ev.product_image_url ? (
-                <Image src={ev.product_image_url} alt={ev.product_name} fill className="object-contain p-8" sizes="700px" />
+                <Image src={ev.product_image_url} alt={ev.product_name} fill className="object-contain p-10" sizes="700px" />
               ) : (
                 <div className="absolute inset-0 flex items-center justify-center">
-                  <span className="text-8xl">🛍️</span>
+                  <span className="text-7xl">🛍️</span>
                 </div>
               )}
             </div>
             <div className="px-7 py-5 border-t" style={{ borderColor: '#f0ebe0' }}>
-              <p className="text-xs font-bold mb-0.5" style={{ color: '#8a9e96' }}>공구 상품</p>
-              <h1 className="text-2xl font-bold" style={{ color: '#183328' }}>{ev.product_name}</h1>
+              <p className="text-xs font-bold mb-1" style={{ color: '#8a9e96' }}>공구 상품</p>
+              <h1 className="text-3xl font-bold" style={{ color: '#183328' }}>{ev.product_name}</h1>
             </div>
           </div>
 
