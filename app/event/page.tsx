@@ -73,8 +73,8 @@ export default async function EventListPage() {
                       <p className="text-2xl font-bold truncate" style={{ color: '#183328' }}>{ev.product_name} 공구</p>
                       <div className="flex items-center gap-2 mt-2 flex-wrap">
                         {ev.prize_image_url && (
-                          <div className="relative flex-shrink-0 rounded overflow-hidden" style={{ width: 32, height: 32, background: '#f9f7f0' }}>
-                            <Image src={ev.prize_image_url} alt="경품" fill className="object-contain" sizes="32px" />
+                          <div className="relative flex-shrink-0 rounded-lg overflow-hidden" style={{ width: 56, height: 56, background: '#f9f7f0' }}>
+                            <Image src={ev.prize_image_url} alt="경품" fill className="object-contain p-1" sizes="56px" />
                           </div>
                         )}
                         <p className="text-lg font-bold" style={{ color: '#4d5f55' }}>{ev.prize_description} × {ev.winner_count}명</p>
