@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const ev = await getEvent(params.eventId)
   return {
     title: ev ? `${ev.product_name} 구매인증 이벤트 | 마실곰` : '이벤트 | 마실곰',
-    description: ev ? `${ev.prize_description} × ${ev.winner_count}명 추첨! 마실곰 ${ev.product_name} 공구 구매인증 이벤트에 참여하세요.` : '',
+    description: ev ? `${ev.prize_description} × ${ev.winner_count}명 추첨!` : '',
   }
 }
 
@@ -36,59 +36,70 @@ export default async function EventDetailPage({ params }: Params) {
   if (!ev) notFound()
 
   return (
-    <div className="bg-white min-h-screen">
+    <div className="min-h-screen" style={{ background: '#f9f7f2' }}>
       {/* 상단 네비 */}
-      <div style={{ background: '#183328' }} className="py-4">
+      <div style={{ background: '#183328' }} className="py-3">
         <div className="container-main flex items-center gap-3">
-          <Link href="/event" className="text-xs font-bold hover:underline" style={{ color: '#8aad9d' }}>← 이벤트 목록</Link>
-          <span className="text-xs" style={{ color: '#4d6b5a' }}>|</span>
+          <Link href="/event" className="text-xs font-bold hover:underline flex items-center gap-1" style={{ color: '#8aad9d' }}>
+            ← 이벤트 목록
+          </Link>
+          <span style={{ color: '#4d6b5a' }}>|</span>
           <span className="text-xs font-bold" style={{ color: '#f2b866' }}>MASILGOM EVENT</span>
+          <span className="ml-auto text-xs font-bold px-2.5 py-1 rounded-full" style={{ background: '#E0F4FF', color: '#0369A1' }}>진행 중</span>
         </div>
       </div>
 
-      <div className="container-main max-w-lg py-10">
+      <div className="container-main py-10">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start max-w-5xl mx-auto">
 
-        {/* 상품 이미지 */}
-        {ev.product_image_url && (
-          <div className="rounded-2xl overflow-hidden mb-5" style={{ border: '1.5px solid #eadcc2', background: '#f9f7f2' }}>
-            <div className="relative w-full" style={{ height: 260 }}>
-              <Image src={ev.product_image_url} alt={ev.product_name} fill className="object-contain p-6" sizes="600px" />
+          {/* ── 왼쪽: 이미지 + 경품 정보 ── */}
+          <div className="flex flex-col gap-5">
+
+            {/* 상품 이미지 */}
+            <div className="rounded-3xl overflow-hidden" style={{ background: '#fff', border: '1.5px solid #eadcc2', boxShadow: '0 4px 24px rgba(24,51,40,0.08)' }}>
+              {ev.product_image_url ? (
+                <div className="relative w-full" style={{ height: 320 }}>
+                  <Image src={ev.product_image_url} alt={ev.product_name} fill className="object-contain p-8" sizes="600px" />
+                </div>
+              ) : (
+                <div className="flex items-center justify-center" style={{ height: 260 }}>
+                  <span className="text-7xl">🛍️</span>
+                </div>
+              )}
+              <div className="px-6 pb-5 pt-2">
+                <p className="text-xs font-bold mb-0.5" style={{ color: '#8a9e96' }}>공구 상품</p>
+                <h1 className="text-xl font-bold" style={{ color: '#183328' }}>{ev.product_name}</h1>
+              </div>
             </div>
-          </div>
-        )}
 
-        {/* 이벤트 제목 */}
-        <div className="mb-5">
-          <span className="inline-block text-xs font-bold px-3 py-1 rounded-full mb-2" style={{ background: '#E0F4FF', color: '#0369A1' }}>진행 중</span>
-          <h1 className="text-2xl font-bold" style={{ color: '#183328' }}>{ev.product_name} 공구 구매인증 이벤트</h1>
-        </div>
-
-        {/* 경품 카드 */}
-        <div className="rounded-2xl p-5 mb-6 flex items-center gap-4" style={{ background: '#183328' }}>
-          {ev.prize_image_url && (
-            <div className="relative flex-shrink-0 rounded-xl overflow-hidden" style={{ width: 72, height: 72, background: '#fff' }}>
-              <Image src={ev.prize_image_url} alt={ev.prize_description} fill className="object-contain p-1.5" sizes="72px" />
+            {/* 경품 카드 */}
+            <div className="rounded-3xl p-6 flex items-center gap-5" style={{ background: '#183328', boxShadow: '0 4px 24px rgba(24,51,40,0.18)' }}>
+              {ev.prize_image_url ? (
+                <div className="relative flex-shrink-0 rounded-2xl overflow-hidden" style={{ width: 90, height: 90, background: '#fff' }}>
+                  <Image src={ev.prize_image_url} alt={ev.prize_description} fill className="object-contain p-2" sizes="90px" />
+                </div>
+              ) : (
+                <div className="flex-shrink-0 rounded-2xl flex items-center justify-center text-4xl" style={{ width: 90, height: 90, background: 'rgba(255,255,255,0.1)' }}>🎁</div>
+              )}
+              <div>
+                <p className="text-xs font-bold mb-1.5" style={{ color: '#8aad9d' }}>구매인증 시 지급 예정</p>
+                <p className="text-2xl font-bold text-white mb-1">{ev.prize_description}</p>
+                <p className="text-sm font-bold" style={{ color: '#f2b866' }}>총 {ev.winner_count}명 추첨</p>
+              </div>
             </div>
-          )}
-          <div>
-            <p className="text-xs font-bold mb-1" style={{ color: '#8aad9d' }}>이벤트 참여 시 지급 예정</p>
-            <p className="text-xl font-bold text-white">{ev.prize_description}</p>
-            <p className="text-sm mt-0.5" style={{ color: '#f2b866' }}>총 {ev.winner_count}명 추첨</p>
+
+            {/* 참여 현황 */}
+            <EventStatsSection eventId={ev.id} />
           </div>
+
+          {/* ── 오른쪽: 참여 폼 ── */}
+          <div className="rounded-3xl p-7 md:p-8" style={{ background: '#fff', border: '1.5px solid #eadcc2', boxShadow: '0 4px 24px rgba(24,51,40,0.08)' }}>
+            <h2 className="text-xl font-bold mb-1" style={{ color: '#183328' }}>지금 바로 참여하세요!</h2>
+            <p className="text-sm mb-6" style={{ color: '#4d5f55' }}>구매 후 아래 양식을 작성해 주세요.</p>
+            <EventEntryForm eventId={ev.id} productName={ev.product_name} />
+          </div>
+
         </div>
-
-        {/* 참여 현황 + 당첨자 */}
-        <EventStatsSection eventId={ev.id} />
-
-        {/* 구분선 */}
-        <div className="my-8 border-t" style={{ borderColor: '#eadcc2' }} />
-
-        {/* 참여 폼 */}
-        <div className="mb-4">
-          <h2 className="text-lg font-bold mb-1" style={{ color: '#183328' }}>지금 바로 참여하세요!</h2>
-          <p className="text-sm" style={{ color: '#4d5f55' }}>구매 후 아래 양식을 작성해 주세요.</p>
-        </div>
-        <EventEntryForm eventId={ev.id} productName={ev.product_name} />
       </div>
     </div>
   )
