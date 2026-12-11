@@ -47,6 +47,13 @@ export default function Header() {
               )}
             </Link>
           ))}
+          <Link
+            href="/event"
+            className="text-sm font-bold whitespace-nowrap px-3 py-1 rounded-full transition-opacity hover:opacity-80"
+            style={{background:'#fff0d6', color:'#c47f00'}}
+          >
+            공구 참여 혜택 ❤️
+          </Link>
         </nav>
 
         {/* 우측 */}
@@ -98,6 +105,14 @@ export default function Header() {
                 {link.label}
               </Link>
             ))}
+            <Link
+              href="/event"
+              className="text-sm font-bold py-3 border-b"
+              style={{borderColor:'#f0ebe0', color:'#c47f00'}}
+              onClick={() => setMenuOpen(false)}
+            >
+              공구 참여 혜택 ❤️
+            </Link>
             <a
               href={kakaoUrl}
               target="_blank"

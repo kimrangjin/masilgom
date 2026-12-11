@@ -1,9 +1,9 @@
 import Image from 'next/image'
+import Link from 'next/link'
 import { createClient } from '@/lib/supabase/server'
 import { Product } from '@/lib/types'
 import NotificationSection from '@/components/NotificationSection'
 import HomeProductTabs from '@/components/HomeProductTabs'
-import HomeEventSection from '@/components/HomeEventSection'
 
 export const revalidate = 0
 
@@ -12,7 +12,6 @@ export default async function Home() {
   const instaUrl = process.env.NEXT_PUBLIC_INSTAGRAM_URL || 'https://www.instagram.com/masilgom_market/'
 
   const supabase = createClient()
-
   const now = new Date().toISOString()
 
   await Promise.all([
@@ -38,12 +37,13 @@ export default async function Home() {
 
   return (
     <div>
+      {/* 히어로 */}
       <section style={{ background: '#183328' }} className="overflow-hidden">
         <div className="container-main">
           <div className="flex flex-col md:flex-row items-stretch">
             <div className="flex-1 py-8 md:py-12 md:pr-10 flex flex-col justify-center">
               <p className="text-xs font-bold tracking-widest uppercase mb-3" style={{ color: '#e8a33d' }}>
-                MASILGOM &middot; 인플루언서 공동구매 파트너
+                MASILGOM · 인플루언서 공동구매 파트너
               </p>
               <h1 className="text-4xl md:text-5xl leading-tight mb-4 text-white">
                 마실곰과 함께 여는<br />
@@ -60,6 +60,13 @@ export default async function Home() {
                 >
                   공구 파트너 모집
                 </a>
+                <Link
+                  href="/event"
+                  className="flex items-center justify-center h-[48px] px-7 rounded-btn font-bold text-sm transition-opacity hover:opacity-90"
+                  style={{ background: 'rgba(255,255,255,0.12)', color: '#fff', border: '1px solid rgba(255,255,255,0.3)' }}
+                >
+                  공구 참여 혜택 ❤️
+                </Link>
               </div>
             </div>
             <div className="hidden md:flex flex-shrink-0 items-center justify-center self-center py-6">
@@ -79,14 +86,19 @@ export default async function Home() {
         </div>
       </section>
 
+      {/* 이벤트 띠배너 */}
+      <Link href="/event" className="block w-full py-3 text-center text-sm font-bold transition-opacity hover:opacity-90" style={{ background: '#fff0d6', color: '#c47f00' }}>
+        공구 참여 혜택 ❤️ — 구매 후 인증하고 경품 받아가세요! &rarr;
+      </Link>
+
+      {/* 상품 탭 */}
       <HomeProductTabs
         activeGroupBuys={activeGroupBuys}
         influencerProducts={influencerProducts}
         kakaoUrl={kakaoUrl}
       />
 
-      <HomeEventSection />
-
+      {/* 소식 받기 */}
       <NotificationSection kakaoUrl={kakaoUrl} instaUrl={instaUrl} />
     </div>
   )
