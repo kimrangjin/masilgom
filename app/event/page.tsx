@@ -65,15 +65,18 @@ export default async function EventListPage() {
                     <p className="text-lg md:text-2xl font-bold" style={{ color: '#183328' }}>마실곰 꿀템 공구 구매 인증 이벤트</p>
                     <span className="text-xs font-bold px-2.5 py-0.5 rounded-full" style={{ background: '#fff3cd', color: '#7d5a00', border: '1px solid #f2b866' }}>👀 미리보기</span>
                   </div>
-                  <p className="text-sm md:text-base font-bold" style={{ color: '#4d5f55' }}>
-                    네이버페이 3천원 &times; 10명
-                  </p>
+                  <div className="flex items-center gap-1.5">
+                    <div className="relative flex-shrink-0 rounded overflow-hidden" style={{ width: 22, height: 22 }}>
+                      <Image src="/images/naverpay-coupon.webp" alt="네이버페이" fill className="object-contain" sizes="22px" />
+                    </div>
+                    <p className="text-sm md:text-base font-bold" style={{ color: '#4d5f55' }}>네이버페이 3천원 &times; 10명</p>
+                  </div>
                   <p className="text-xs md:text-sm mt-1" style={{ color: '#8a9e96' }}>
                     구매 이벤트 참여방법
                   </p>
                 </div>
                 <div className="flex flex-col md:flex-row items-end md:items-center gap-2 flex-shrink-0">
-                  <span className="hidden md:inline text-sm font-bold px-3 py-1.5 rounded-full" style={{ background: '#E0F4FF', color: '#0369A1' }}>진행 중</span>
+                  <span className="hidden md:inline text-sm font-bold px-3 py-1.5 rounded-full" style={{ background: '#e8f5e9', color: '#2e7d32' }}>진행 완료</span>
                   <Link href="/event/masilgom-battery"
                     className="text-sm md:text-base font-bold px-5 md:px-8 py-3 md:py-4 rounded-xl"
                     style={{ background: '#183328', color: '#f2b866' }}>참여하기 →</Link>
