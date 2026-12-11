@@ -40,7 +40,7 @@ export default async function EventListPage() {
       <section style={{ background: '#183328' }} className="py-10">
         <div className="container-main text-center">
           <p className="text-sm font-bold tracking-widest uppercase mb-2" style={{ color: '#f2b866' }}>MASILGOM EVENT</p>
-          <h1 className="text-4xl md:text-6xl font-bold text-white mb-2">공구 참여 혜택</h1>
+          <h1 className="text-3xl md:text-4xl font-bold text-white mb-2">공구 참여 혜택</h1>
           <p className="text-base md:text-lg" style={{ color: '#8aad9d' }}>마실곰 공구 상품을 구매하고 인증하면 경품을 드려요!</p>
         </div>
       </section>
