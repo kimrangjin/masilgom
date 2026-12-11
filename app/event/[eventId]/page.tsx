@@ -67,7 +67,7 @@ export default async function EventDetailPage({ params }: Params) {
             </div>
             <div className="px-6 py-4 border-t" style={{ borderColor: '#f0ebe0' }}>
               <p className="text-xs font-bold mb-1" style={{ color: '#8a9e96' }}>공구 상품</p>
-              <h1 className="text-3xl font-bold" style={{ color: '#183328' }}>{ev.product_name}</h1>
+              <h1 className="text-4xl font-bold" style={{ color: '#183328' }}>{ev.product_name}</h1>
             </div>
           </div>
           <div className="flex-shrink-0 rounded-3xl p-5 flex items-center gap-4"
