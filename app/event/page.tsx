@@ -49,8 +49,8 @@ export default async function EventListPage() {
         <div className="container-main max-w-4xl">
           {dbError && <div className="mb-4 p-3 rounded-xl text-xs text-red-700 bg-red-50">{dbError}</div>}
           <div className="rounded-2xl overflow-hidden" style={{ border: '1px solid #eadcc2' }}>
-            <div className="px-8 py-5 border-b" style={{ borderColor: '#eadcc2', background: '#f9f7f0' }}>
-              <h2 className="text-lg font-bold" style={{ color: '#183328' }}>이벤트 목록 ({events.length}개)</h2>
+            <div className="px-10 py-6 border-b" style={{ borderColor: '#eadcc2', background: '#f9f7f0' }}>
+              <h2 className="text-2xl font-bold" style={{ color: '#183328' }}>이벤트 목록 ({events.length}개)</h2>
             </div>
             {events.length === 0 ? (
               <div className="text-center py-20" style={{ color: '#8a9e96' }}>
@@ -61,29 +61,29 @@ export default async function EventListPage() {
             ) : (
               <div className="divide-y" style={{ borderColor: '#f0ebe0' }}>
                 {events.map(ev => (
-                  <div key={ev.event_id} className="flex items-center gap-6 px-8 py-6">
+                  <div key={ev.event_id} className="flex items-center gap-8 px-10 py-8">
                     {ev.product_image_url ? (
-                      <div className="relative flex-shrink-0 rounded-2xl overflow-hidden" style={{ width: 90, height: 90, background: '#f9f7f2' }}>
-                        <Image src={ev.product_image_url} alt={ev.product_name} fill className="object-contain p-2" sizes="90px" />
+                      <div className="relative flex-shrink-0 rounded-2xl overflow-hidden" style={{ width: 130, height: 130, background: '#f9f7f2' }}>
+                        <Image src={ev.product_image_url} alt={ev.product_name} fill className="object-contain p-3" sizes="130px" />
                       </div>
                     ) : (
-                      <div className="flex-shrink-0 rounded-2xl flex items-center justify-center text-4xl" style={{ width: 90, height: 90, background: '#f9f7f2' }}>🛍️</div>
+                      <div className="flex-shrink-0 rounded-2xl flex items-center justify-center text-5xl" style={{ width: 130, height: 130, background: '#f9f7f2' }}>🛍️</div>
                     )}
                     <div className="flex-1 min-w-0">
-                      <p className="text-lg font-bold truncate" style={{ color: '#183328' }}>{ev.product_name} 공구</p>
-                      <div className="flex items-center gap-2 mt-1.5 flex-wrap">
+                      <p className="text-2xl font-bold truncate" style={{ color: '#183328' }}>{ev.product_name} 공구</p>
+                      <div className="flex items-center gap-2 mt-2 flex-wrap">
                         {ev.prize_image_url && (
-                          <div className="relative flex-shrink-0 rounded overflow-hidden" style={{ width: 26, height: 26, background: '#f9f7f0' }}>
-                            <Image src={ev.prize_image_url} alt="경품" fill className="object-contain" sizes="26px" />
+                          <div className="relative flex-shrink-0 rounded overflow-hidden" style={{ width: 32, height: 32, background: '#f9f7f0' }}>
+                            <Image src={ev.prize_image_url} alt="경품" fill className="object-contain" sizes="32px" />
                           </div>
                         )}
-                        <p className="text-base font-bold" style={{ color: '#4d5f55' }}>{ev.prize_description} × {ev.winner_count}명</p>
+                        <p className="text-lg font-bold" style={{ color: '#4d5f55' }}>{ev.prize_description} × {ev.winner_count}명</p>
                       </div>
-                      <p className="text-sm mt-1" style={{ color: '#8a9e96' }}>👥 {ev.total_entries}명 참여 중</p>
+                      <p className="text-base mt-1.5" style={{ color: '#8a9e96' }}>👥 {ev.total_entries}명 참여 중</p>
                     </div>
                     <div className="flex items-center gap-3 flex-shrink-0">
-                      <span className="text-sm font-bold px-3 py-1.5 rounded-full" style={{ background: '#E0F4FF', color: '#0369A1' }}>진행 중</span>
-                      <Link href={`/event/${ev.event_id}`} className="text-sm font-bold px-6 py-3 rounded-xl" style={{ background: '#183328', color: '#f2b866' }}>참여하기 →</Link>
+                      <span className="text-base font-bold px-4 py-2 rounded-full" style={{ background: '#E0F4FF', color: '#0369A1' }}>진행 중</span>
+                      <Link href={`/event/${ev.event_id}`} className="text-base font-bold px-8 py-4 rounded-xl" style={{ background: '#183328', color: '#f2b866' }}>참여하기 →</Link>
                     </div>
                   </div>
                 ))}
