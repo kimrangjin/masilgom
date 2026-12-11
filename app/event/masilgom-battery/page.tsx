@@ -428,35 +428,27 @@ export default function MasilgomBatteryEventPage() {
                 <p className="text-xs font-bold text-white">📋 응모 전 확인하세요</p>
               </div>
               <div className="px-4 py-4 flex flex-col gap-4" style={{ background: '#f9f7f2' }}>
-                <div className="flex gap-3 items-start">
+                <div className="flex gap-3">
                   <span className="flex-shrink-0 text-xs font-bold px-2 py-0.5 rounded-full h-fit mt-0.5"
                     style={{ background: '#183328', color: '#f2b866' }}>①</span>
-                  <div className="flex-1 min-w-0">
+                  <div>
                     <p className="text-sm font-bold mb-0.5" style={{ color: '#183328' }}>주문 번호 확인방법</p>
                     <p className="text-xs leading-relaxed" style={{ color: '#4d5f55' }}>
                       네이버 앱 → <strong>Pay 버튼</strong> → <strong>결제내역</strong> → 주문 상품 누르기<br />
                       → <strong>주문번호 복사</strong> → 결제 주문번호 입력하기
                     </p>
                   </div>
-                  <div className="flex-shrink-0 relative rounded-lg overflow-hidden border"
-                    style={{ width: 120, height: 80, minWidth: 120, borderColor: '#e0d9cc', background: '#fff' }}>
-                    <Image src="/images/step1-naver-order.png" alt="네이버 주문번호 확인" fill className="object-contain" sizes="120px" />
-                  </div>
                 </div>
-                <div className="flex gap-3 items-start">
+                <div className="flex gap-3">
                   <span className="flex-shrink-0 text-xs font-bold px-2 py-0.5 rounded-full h-fit mt-0.5"
                     style={{ background: '#183328', color: '#f2b866' }}>②</span>
-                  <div className="flex-1 min-w-0">
+                  <div>
                     <p className="text-sm font-bold mb-0.5" style={{ color: '#183328' }}>인증코드 확인 방법</p>
                     <p className="text-xs leading-relaxed" style={{ color: '#4d5f55' }}>
                       카카오톡 앱 → 하단 <strong>#채널탭</strong> → <strong>마실곰</strong> 검색 후 채널 추가<br />
                       → 웰컴 메시지로 발송된 <strong>인증코드</strong>를 입력해 주세요.<br />
                       <span style={{ color: '#8a9e96' }}>이미 친구이신 분: 채널 소식에서 이번 공구 코드를 확인해 주세요.</span>
                     </p>
-                  </div>
-                  <div className="flex-shrink-0 relative rounded-lg overflow-hidden border"
-                    style={{ width: 120, height: 80, minWidth: 120, borderColor: '#e0d9cc', background: '#fff' }}>
-                    <Image src="/images/step2-kakao-welcome.png" alt="카카오 웰컴 메시지 인증코드" fill className="object-contain" sizes="120px" />
                   </div>
                 </div>
               </div>
