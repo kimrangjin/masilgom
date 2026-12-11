@@ -173,18 +173,20 @@ export default function AdminEventsPage() {
               </div>
             </div>
             <div>
-              <label className="block text-sm font-bold mb-1.5" style={{ color: '#183328' }}>경품 이미지 (선택)</label>
-              <div className="flex gap-3 items-center">
-                <button type="button" onClick={() => fileRef.current?.click()} disabled={isUploading} className="px-4 py-2.5 rounded-xl text-sm font-bold border transition-colors disabled:opacity-40" style={{ borderColor: '#eadcc2', color: '#183328', background: '#f9f7f0' }}>
-                  {isUploading ? '업로드 중...' : '📷 이미지 선택'}
-                </button>
-                {imagePreview && (
-                  <div className="relative rounded-xl overflow-hidden" style={{ width: 64, height: 64, border: '1px solid #eadcc2' }}>
-                    <Image src={imagePreview} alt="preview" fill className="object-cover" sizes="64px" />
+              <label className="block text-sm font-bold mb-1.5" style={{ color: '#183328' }}>경품/상품 이미지 (선택)</label>
+              <button type="button" onClick={() => fileRef.current?.click()} disabled={isUploading} className="w-full rounded-xl border-2 border-dashed flex flex-col items-center justify-center transition-colors hover:opacity-80 disabled:opacity-40 overflow-hidden" style={{ borderColor: '#eadcc2', background: '#f9f7f0', minHeight: 100 }}>
+                {imagePreview ? (
+                  <div className="relative w-full" style={{ height: 100 }}>
+                    <Image src={imagePreview} alt="preview" fill className="object-contain p-3" sizes="400px" />
+                  </div>
+                ) : (
+                  <div className="py-5 text-center">
+                    <p className="text-2xl mb-1">📷</p>
+                    <p className="text-xs font-bold" style={{ color: '#8a9e96' }}>{isUploading ? '업로드 중...' : '클릭하여 이미지 업로드'}</p>
                   </div>
                 )}
-                {imagePreview && <button type="button" onClick={() => { setImagePreview(''); setForm(p => ({ ...p, prize_image_url: '' })) }} className="text-xs" style={{ color: '#8a9e96' }}>✕ 제거</button>}
-              </div>
+              </button>
+              {imagePreview && <button type="button" onClick={() => { setImagePreview(''); setForm(p => ({ ...p, prize_image_url: '' })) }} className="mt-1.5 text-xs" style={{ color: '#8a9e96' }}>✕ 이미지 제거</button>}
               <input ref={fileRef} type="file" accept="image/*" className="hidden" onChange={e => handleImageUpload(e, false)} />
             </div>
           </div>
@@ -218,18 +220,32 @@ export default function AdminEventsPage() {
                 </div>
               </div>
               <div>
-                <label className="block text-sm font-bold mb-1.5" style={{ color: '#183328' }}>경품 이미지</label>
-                <div className="flex gap-3 items-center">
-                  <button type="button" onClick={() => editFileRef.current?.click()} disabled={isUploading} className="px-4 py-2.5 rounded-xl text-sm font-bold border disabled:opacity-40" style={{ borderColor: '#eadcc2', color: '#183328', background: '#f9f7f0' }}>
-                    {isUploading ? '업로드 중...' : '📷 이미지 변경'}
-                  </button>
-                  {editImagePreview && (
-                    <div className="relative rounded-xl overflow-hidden" style={{ width: 64, height: 64, border: '1px solid #eadcc2' }}>
-                      <Image src={editImagePreview} alt="preview" fill className="object-cover" sizes="64px" />
+                <label className="block text-sm font-bold mb-1.5" style={{ color: '#183328' }}>경품/상품 이미지</label>
+                <button
+                  type="button"
+                  onClick={() => editFileRef.current?.click()}
+                  disabled={isUploading}
+                  className="w-full rounded-xl border-2 border-dashed flex flex-col items-center justify-center transition-colors hover:opacity-80 disabled:opacity-40 overflow-hidden"
+                  style={{ borderColor: '#eadcc2', background: '#f9f7f0', minHeight: 120 }}
+                >
+                  {editImagePreview ? (
+                    <div className="relative w-full" style={{ height: 120 }}>
+                      <Image src={editImagePreview} alt="preview" fill className="object-contain p-3" sizes="400px" />
+                      <div className="absolute inset-0 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity" style={{ background: 'rgba(0,0,0,0.35)' }}>
+                        <span className="text-white text-xs font-bold">📷 클릭하여 변경</span>
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="py-6 text-center">
+                      <p className="text-2xl mb-1">📷</p>
+                      <p className="text-xs font-bold" style={{ color: '#8a9e96' }}>{isUploading ? '업로드 중...' : '클릭하여 이미지 업로드'}</p>
+                      <p className="text-xs mt-0.5" style={{ color: '#b2bdb8' }}>네이버페이 로고, 상품 사진 등</p>
                     </div>
                   )}
-                  {editImagePreview && <button type="button" onClick={() => { setEditImagePreview(''); setEditForm(p => ({ ...p, prize_image_url: '' })) }} className="text-xs" style={{ color: '#8a9e96' }}>✕ 제거</button>}
-                </div>
+                </button>
+                {editImagePreview && (
+                  <button type="button" onClick={() => { setEditImagePreview(''); setEditForm(p => ({ ...p, prize_image_url: '' })) }} className="mt-1.5 text-xs" style={{ color: '#8a9e96' }}>✕ 이미지 제거</button>
+                )}
                 <input ref={editFileRef} type="file" accept="image/*" className="hidden" onChange={e => handleImageUpload(e, true)} />
               </div>
             </div>
