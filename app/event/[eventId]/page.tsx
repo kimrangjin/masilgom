@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { createClient } from '@/lib/supabase/server'
 import EventEntryForm from '@/components/EventEntryForm'
 import EventStatsSection from '@/components/EventStatsSection'
+import EventParticipantsSection from '@/components/EventParticipantsSection'
 
 export const dynamic = 'force-dynamic'
 
@@ -97,6 +98,7 @@ export default async function EventDetailPage({ params }: Params) {
           <h2 className="text-2xl font-bold mb-1" style={{ color: '#183328' }}>지금 바로 참여하세요!</h2>
           <p className="text-sm mb-7" style={{ color: '#4d5f55' }}>구매 후 아래 양식을 작성해 주세요.</p>
           <EventEntryForm eventId={ev.id} productName={ev.product_name} />
+          <EventParticipantsSection eventId={ev.id} />
         </div>
 
       </div>
