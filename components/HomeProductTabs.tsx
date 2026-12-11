@@ -16,13 +16,22 @@ export default function HomeProductTabs({ influencerProducts }: Props) {
       <div className="container-main">
         {/* 탭 헤더 */}
         <div className="flex flex-wrap items-center justify-between gap-3 mb-8">
-          <div className="flex gap-1 p-1 rounded-xl" style={{background:'#f3ede2'}}>
-            <button
-              className="px-4 py-2 rounded-lg text-sm font-bold transition-all whitespace-nowrap"
-              style={{background:'#183328', color:'white'}}
+          <div className="flex items-center gap-2 flex-wrap">
+            <div className="flex gap-1 p-1 rounded-xl" style={{background:'#f3ede2'}}>
+              <button
+                className="px-4 py-2 rounded-lg text-sm font-bold transition-all whitespace-nowrap"
+                style={{background:'#183328', color:'white'}}
+              >
+                공구 파트너 모집
+              </button>
+            </div>
+            <Link
+              href="/event"
+              className="px-4 py-2 rounded-lg text-sm font-bold whitespace-nowrap transition-opacity hover:opacity-80"
+              style={{background:'#F6D5C8', color:'#8B3A2A'}}
             >
-              공구 파트너 모집
-            </button>
+              공구 참여 혜택 ❤️
+            </Link>
           </div>
           <Link
             href="/products"
