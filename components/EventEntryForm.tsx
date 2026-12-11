@@ -147,7 +147,6 @@ export default function EventEntryForm() {
           <strong style={{ color: '#183328' }}>개인정보 수집·이용 안내</strong><br />
           · 수집 목적: 이벤트 추첨 및 경품 발송<br />
           · 수집 항목: 이름, 연락처, 주문번호<br />
-          · 보유 기간: 경품 발송 완료 후 즉시 파기<br />
           · 동의 거부 시 이벤트 참여가 불가합니다.
         </p>
         <label className="flex items-center gap-2 cursor-pointer select-none">
