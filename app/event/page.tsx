@@ -56,9 +56,9 @@ export default async function EventListPage() {
 
               {/* ── 상단 고정 예시 이벤트: 마실곰 배터리 ── */}
               <div className="flex items-center gap-4 md:gap-8 px-5 md:px-10 py-5 md:py-8" style={{ background: '#fffdf6' }}>
-                <div className="flex-shrink-0 rounded-xl md:rounded-2xl flex items-center justify-center text-4xl"
+                <div className="relative flex-shrink-0 rounded-xl md:rounded-2xl overflow-hidden"
                   style={{ width: 80, height: 80, minWidth: 80, background: '#fff8e1', border: '1.5px solid #f2b866' }}>
-                  🔋
+                  <Image src="/images/masilgom-battery.png" alt="마실곰 보조배터리" fill className="object-contain p-1.5" sizes="80px" />
                 </div>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2 mb-1 flex-wrap">

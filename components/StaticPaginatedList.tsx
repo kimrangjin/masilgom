@@ -4,7 +4,7 @@ import { useState } from 'react'
 
 interface Item { number: number; name: string; date: string }
 
-const PAGE_SIZE = 20
+const PAGE_SIZE = 10
 
 export default function StaticPaginatedList({ items }: { items: Item[] }) {
   const [page, setPage] = useState(1)

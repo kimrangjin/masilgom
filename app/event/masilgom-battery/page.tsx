@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import Image from 'next/image'
 import EventEntryForm from '@/components/EventEntryForm'
 import StaticPaginatedList from '@/components/StaticPaginatedList'
 
@@ -345,18 +346,33 @@ export default function MasilgomBatteryEventPage() {
           style={{ background: '#f9f7f2', borderColor: '#eadcc2' }}>
           <div className="flex-1 rounded-3xl flex flex-col overflow-hidden"
             style={{ background: '#fff', border: '1.5px solid #eadcc2', boxShadow: '0 4px 24px rgba(24,51,40,0.07)' }}>
-            <div className="flex-1 flex items-center justify-center" style={{ minHeight: 280 }}>
-              <span style={{ fontSize: 120 }}>🔋</span>
+            <div className="flex-1 relative" style={{ minHeight: 280 }}>
+              <Image
+                src="/images/masilgom-battery.png"
+                alt="마실곰 보조배터리"
+                fill
+                className="object-contain"
+                style={{ padding: '8%' }}
+                sizes="600px"
+              />
             </div>
             <div className="px-6 py-4 border-t" style={{ borderColor: '#f0ebe0' }}>
               <p className="text-xs font-bold mb-1" style={{ color: '#8a9e96' }}>공구 상품</p>
-              <h1 className="text-4xl font-bold" style={{ color: '#183328' }}>마실곰 배터리</h1>
+              <h1 className="text-4xl font-bold" style={{ color: '#183328' }}>마실곰 보조배터리</h1>
             </div>
           </div>
           <div className="flex-shrink-0 rounded-3xl p-5 flex items-center gap-4"
             style={{ background: '#183328', boxShadow: '0 4px 24px rgba(24,51,40,0.2)' }}>
-            <div className="flex-shrink-0 rounded-2xl flex items-center justify-center text-3xl"
-              style={{ width: 80, height: 80, background: 'rgba(255,255,255,0.1)' }}>🎁</div>
+            <div className="relative flex-shrink-0 rounded-2xl overflow-hidden"
+              style={{ width: 80, height: 80, background: '#fff' }}>
+              <Image
+                src="/images/naverpay-coupon.webp"
+                alt="네이버페이 포인트 쿠폰"
+                fill
+                className="object-cover"
+                sizes="80px"
+              />
+            </div>
             <div>
               <p className="text-xs font-bold mb-1" style={{ color: '#8aad9d' }}>구매인증 시 추첨 지급</p>
               <p className="text-2xl font-bold text-white mb-0.5">네이버페이 3,000원</p>
@@ -380,12 +396,17 @@ export default function MasilgomBatteryEventPage() {
           {/* 모바일 전용: 상품 + 경품 요약 헤더 */}
           <div className="lg:hidden" style={{ background: '#f9f7f2', borderBottom: '1px solid #eadcc2' }}>
             <div className="flex items-center gap-4 p-5">
-              <div className="flex-shrink-0 rounded-2xl flex items-center justify-center text-5xl"
-                style={{ width: 80, height: 80, background: '#fff', border: '1px solid #eadcc2' }}>🔋</div>
+              <div className="relative flex-shrink-0 rounded-2xl overflow-hidden"
+                style={{ width: 80, height: 80, background: '#fff', border: '1px solid #eadcc2' }}>
+                <Image src="/images/masilgom-battery.png" alt="마실곰 보조배터리" fill className="object-contain p-1" sizes="80px" />
+              </div>
               <div className="flex-1 min-w-0">
                 <p className="text-xs font-bold mb-0.5" style={{ color: '#8a9e96' }}>공구 상품</p>
-                <p className="text-lg font-bold" style={{ color: '#183328' }}>마실곰 배터리</p>
+                <p className="text-lg font-bold" style={{ color: '#183328' }}>마실곰 보조배터리</p>
                 <div className="flex items-center gap-2 mt-1.5">
+                  <div className="relative flex-shrink-0 rounded-lg overflow-hidden" style={{ width: 24, height: 24 }}>
+                    <Image src="/images/naverpay-coupon.webp" alt="네이버페이" fill className="object-cover" sizes="24px" />
+                  </div>
                   <span className="text-sm font-bold" style={{ color: '#183328' }}>네이버페이 3,000원</span>
                   <span className="text-xs" style={{ color: '#f2b866', background: '#183328', borderRadius: 20, padding: '2px 8px' }}>10명 추첨</span>
                 </div>
