@@ -432,10 +432,10 @@ export default function MasilgomBatteryEventPage() {
                   <span className="flex-shrink-0 text-xs font-bold px-2 py-0.5 rounded-full h-fit mt-0.5"
                     style={{ background: '#183328', color: '#f2b866' }}>①</span>
                   <div className="flex-1 min-w-0">
-                    <p className="text-sm font-bold mb-0.5" style={{ color: '#183328' }}>결제 주문번호 확인</p>
+                    <p className="text-sm font-bold mb-0.5" style={{ color: '#183328' }}>주문 번호 확인방법</p>
                     <p className="text-xs leading-relaxed" style={{ color: '#4d5f55' }}>
-                      네이버 앱 → 하단 <strong>쇼핑</strong> → <strong>주문내역</strong> → 해당 상품 클릭<br />
-                      → 상단에 표시된 <strong>주문번호</strong>를 복사해 주세요.
+                      네이버 앱 → <strong>Pay 버튼</strong> → <strong>결제내역</strong> → 주문 상품 누르기<br />
+                      → <strong>주문번호 복사</strong> → 결제 주문번호 입력하기
                     </p>
                   </div>
                   <div className="flex-shrink-0 relative rounded-lg overflow-hidden border"
@@ -447,7 +447,7 @@ export default function MasilgomBatteryEventPage() {
                   <span className="flex-shrink-0 text-xs font-bold px-2 py-0.5 rounded-full h-fit mt-0.5"
                     style={{ background: '#183328', color: '#f2b866' }}>②</span>
                   <div className="flex-1 min-w-0">
-                    <p className="text-sm font-bold mb-0.5" style={{ color: '#183328' }}>카카오 채널 인증코드 확인</p>
+                    <p className="text-sm font-bold mb-0.5" style={{ color: '#183328' }}>인증코드 확인 방법</p>
                     <p className="text-xs leading-relaxed" style={{ color: '#4d5f55' }}>
                       카카오톡 앱 → 하단 <strong>#채널탭</strong> → <strong>마실곰</strong> 검색 후 채널 추가<br />
                       → 웰컴 메시지로 발송된 <strong>인증코드</strong>를 입력해 주세요.<br />
