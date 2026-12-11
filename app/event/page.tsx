@@ -69,7 +69,7 @@ export default async function EventListPage() {
                     네이버페이 3천원 &times; 10명
                   </p>
                   <p className="text-xs md:text-sm mt-1" style={{ color: '#8a9e96' }}>
-                    ① 네이버 주문번호 &nbsp;②&nbsp; 카카오 웰컴 메시지 인증코드 확인 후 입력하기
+                    구매 이벤트 참여방법
                   </p>
                 </div>
                 <div className="flex flex-col md:flex-row items-end md:items-center gap-2 flex-shrink-0">
