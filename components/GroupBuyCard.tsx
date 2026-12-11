@@ -70,7 +70,7 @@ export default function GroupBuyCard({ product }: Props) {
         <p className="font-bold text-base leading-snug mb-1 line-clamp-2" style={{color:'#183328', wordBreak:'keep-all'}}>{product.name}</p>
 
         {/* 서비스 태그 */}
-        {(product.sample_support || product.brand_handles_shipping || product.brand_handles_cs) && (
+        {(product.sample_support || product.brand_handles_shipping || product.brand_handles_cs || product.free_shipping_threshold) && (
           <div className="flex flex-wrap gap-1.5 mb-2">
             {product.sample_support && (
               <span className="text-xs font-bold px-2.5 py-1 rounded-full"
@@ -96,6 +96,12 @@ export default function GroupBuyCard({ product }: Props) {
               <span className="text-xs font-bold px-2.5 py-1 rounded-full"
                 style={{background:'#f3e5f5', color:'#4a148c', border:'1px solid #ce93d8'}}>
                 💬 CS 본사 전담
+              </span>
+            )}
+            {product.free_shipping_threshold && (
+              <span className="text-xs font-bold px-2.5 py-1 rounded-full"
+                style={{background:'#e0f7fa', color:'#006064', border:'1px solid #80deea'}}>
+                🚚 {formatPrice(product.free_shipping_threshold)} 이상 무료배송
               </span>
             )}
           </div>

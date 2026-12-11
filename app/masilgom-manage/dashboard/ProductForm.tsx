@@ -46,6 +46,7 @@ export default function ProductForm({ onSuccess, editProduct, onCancelEdit }: Pr
   const [sampleSupport, setSampleSupport] = useState<SampleSupport | ''>('')
   const [brandHandlesShipping, setBrandHandlesShipping] = useState<BrandShipping | ''>('')
   const [brandHandlesCs, setBrandHandlesCs] = useState(false)
+  const [freeShippingThreshold, setFreeShippingThreshold] = useState('')
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState('')
 
@@ -83,6 +84,7 @@ export default function ProductForm({ onSuccess, editProduct, onCancelEdit }: Pr
       setSampleSupport(editProduct.sample_support || '')
       setBrandHandlesShipping(editProduct.brand_handles_shipping || '')
       setBrandHandlesCs(editProduct.brand_handles_cs || false)
+      setFreeShippingThreshold(editProduct.free_shipping_threshold?.toString() || '')
     } else {
       setType('influencer_available')
       setName(''); setSlug(''); setSummary(''); setCategory(''); setKeyBenefit('')
@@ -93,6 +95,7 @@ export default function ProductForm({ onSuccess, editProduct, onCancelEdit }: Pr
       setShippingFee(''); setShippingSchedule(''); setExchangePolicy('')
       setCsContact(''); setProductInfo(''); setSellerInfo(''); setSalesRecord('')
       setSampleSupport(''); setBrandHandlesShipping(''); setBrandHandlesCs(false)
+      setFreeShippingThreshold('')
     }
     setError('')
   }, [editProduct])
@@ -154,6 +157,7 @@ export default function ProductForm({ onSuccess, editProduct, onCancelEdit }: Pr
         sample_support: sampleSupport || null,
         brand_handles_shipping: brandHandlesShipping || null,
         brand_handles_cs: brandHandlesCs,
+        free_shipping_threshold: freeShippingThreshold ? Number(freeShippingThreshold) : null,
         payment_url: paymentUrl || null,
         sale_url: saleUrl || null,
         start_date: startDate ? new Date(startDate).toISOString() : null,
@@ -277,7 +281,7 @@ export default function ProductForm({ onSuccess, editProduct, onCancelEdit }: Pr
         <div className="md:col-span-2">
           <div className="border rounded-xl p-4" style={{borderColor:'#eadcc2', background:'#fafaf8'}}>
             <p className="text-sm font-bold mb-3" style={{color:'#183328'}}>서비스 지원 태그 <span className="text-xs font-normal" style={{color:'#8a9e96'}}>(카드에 뱃지로 표시)</span></p>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
               {/* 샘플 지원 */}
               <div>
                 <label className="block text-xs font-medium mb-1.5" style={{color:'#4d5f55'}}>🎁 샘플 지원</label>
@@ -305,6 +309,27 @@ export default function ProductForm({ onSuccess, editProduct, onCancelEdit }: Pr
                   <option value="paid">유료 배송</option>
                 </select>
               </div>
+              {/* 조건 무료배송 */}
+              <div>
+                <label className="block text-xs font-medium mb-1.5" style={{color:'#4d5f55'}}>🚚 조건 무료배송 기준금액</label>
+                <div className="flex items-center gap-1.5">
+                  <input
+                    type="number"
+                    value={freeShippingThreshold}
+                    onChange={(e) => setFreeShippingThreshold(e.target.value)}
+                    placeholder="예: 30000"
+                    className={cls} style={{...st, flex:1}}
+                    min={0}
+                  />
+                  <span className="text-xs whitespace-nowrap" style={{color:'#8a9e96'}}>원 이상</span>
+                </div>
+                {freeShippingThreshold && (
+                  <span className="inline-block mt-1.5 text-xs font-bold px-2.5 py-1 rounded-full"
+                    style={{background:'#e0f7fa', color:'#006064', border:'1px solid #80deea'}}>
+                    🚚 {Number(freeShippingThreshold).toLocaleString('ko-KR')}원 이상 무료배송
+                  </span>
+                )}
+              </div>
               {/* CS 본사 전담 */}
               <div className="flex flex-col justify-end">
                 <label className="flex items-center gap-2.5 cursor-pointer p-3 rounded-xl transition-colors"
@@ -323,7 +348,7 @@ export default function ProductForm({ onSuccess, editProduct, onCancelEdit }: Pr
               </div>
             </div>
             {/* 미리보기 */}
-            {(sampleSupport || !!brandHandlesShipping || brandHandlesCs) && (
+            {(sampleSupport || !!brandHandlesShipping || brandHandlesCs || freeShippingThreshold) && (
               <div className="mt-3 pt-3 flex flex-wrap gap-1.5" style={{borderTop:'1px solid #eadcc2'}}>
                 <p className="w-full text-xs mb-1" style={{color:'#8a9e96'}}>카드 미리보기:</p>
                 {sampleSupport === 'free' && <span className="text-xs font-bold px-2.5 py-1 rounded-full" style={{background:'#e8f5e9', color:'#1b5e20', border:'1px solid #a5d6a7'}}>🎁 샘플 무상</span>}
@@ -332,6 +357,7 @@ export default function ProductForm({ onSuccess, editProduct, onCancelEdit }: Pr
                 {brandHandlesShipping === 'free' && <span className="text-xs font-bold px-2.5 py-1 rounded-full" style={{background:'#e0f2f1', color:'#004d40', border:'1px solid #80cbc4'}}>🚚 배송 무료</span>}
                 {brandHandlesShipping === 'paid' && <span className="text-xs font-bold px-2.5 py-1 rounded-full" style={{background:'#fff3e0', color:'#7c4a00', border:'1px solid #ffcc80'}}>🚚 배송 유료</span>}
                 {brandHandlesCs && <span className="text-xs font-bold px-2.5 py-1 rounded-full" style={{background:'#f3e5f5', color:'#4a148c', border:'1px solid #ce93d8'}}>💬 CS 본사 전담</span>}
+                {freeShippingThreshold && <span className="text-xs font-bold px-2.5 py-1 rounded-full" style={{background:'#e0f7fa', color:'#006064', border:'1px solid #80deea'}}>🚚 {Number(freeShippingThreshold).toLocaleString('ko-KR')}원 이상 무료배송</span>}
               </div>
             )}
           </div>

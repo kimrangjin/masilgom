@@ -246,7 +246,7 @@ export default async function ProductPage({ params }: { params: { slug: string }
               <h2 className="text-base font-bold px-7 py-4 border-b" style={{ color: '#183328', borderColor: '#f0ebe0' }}>배송 · 교환 · 환불</h2>
               <div className="divide-y" style={{ borderColor: '#f0ebe0' }}>
                 {[
-                  { label: '배송비', value: product.shipping_fee },
+                  { label: '배송비', value: product.free_shipping_threshold ? `${formatPrice(product.free_shipping_threshold)} 이상 무료배송 (미만 시 ${product.shipping_fee || '별도'})` : product.shipping_fee },
                   { label: '발송 일정', value: product.shipping_schedule },
                   { label: '교환·환불', value: product.exchange_policy },
                   { label: 'CS 연락처', value: product.cs_contact },
