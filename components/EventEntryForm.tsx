@@ -109,14 +109,14 @@ export default function EventEntryForm({
 
       <div>
         <label className="block text-sm font-bold mb-1.5" style={{ color: '#183328' }}>
-          브랜드사 주문번호 <span style={{ color: '#e8a33d' }}>*</span>
+          결제 주문번호 <span style={{ color: '#e8a33d' }}>*</span>
         </label>
         <input
           type="text"
           name="order_number"
           value={form.order_number}
           onChange={handleChange}
-          placeholder="주문 완료 후 발급된 주문번호"
+          placeholder="결제 완료 후 발급된 주문번호"
           className="w-full border rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2"
           style={{ borderColor: '#eadcc2', background: '#fff', color: '#183328', '--tw-ring-color': '#f2b866' } as React.CSSProperties}
           required
