@@ -1,9 +1,9 @@
-import Image from 'next/image'
+﻿import Image from 'next/image'
 import { createClient } from '@/lib/supabase/server'
 import { Product } from '@/lib/types'
 import NotificationSection from '@/components/NotificationSection'
 import HomeProductTabs from '@/components/HomeProductTabs'
-import EventPublicStats from '@/components/EventPublicStats'
+import HomeEventSection from '@/components/HomeEventSection'
 
 export const revalidate = 0
 
@@ -15,7 +15,7 @@ export default async function Home() {
 
   const now = new Date().toISOString()
 
-  // 상태 업데이트 2개 병렬 실행
+  // ?곹깭 ?낅뜲?댄듃 2媛?蹂묐젹 ?ㅽ뻾
   await Promise.all([
     supabase
       .from('products')
@@ -33,7 +33,7 @@ export default async function Home() {
       .not('end_date', 'is', null),
   ])
 
-  // 상품 조회 3개 병렬 실행
+  // ?곹뭹 議고쉶 3媛?蹂묐젹 ?ㅽ뻾
   const [
     { data: activeData },
     { data: influencerData },
@@ -67,20 +67,20 @@ export default async function Home() {
 
   return (
     <div>
-      {/* ━━━ 히어로 ━━━ */}
+      {/* ?곣봺???덉뼱濡??곣봺??*/}
       <section style={{ background: '#183328' }} className="overflow-hidden">
         <div className="container-main">
           <div className="flex flex-col md:flex-row items-stretch">
             <div className="flex-1 py-8 md:py-12 md:pr-10 flex flex-col justify-center">
               <p className="text-xs font-bold tracking-widest uppercase mb-3" style={{ color: '#e8a33d' }}>
-                MASILGOM · 인플루언서 공동구매 파트너
+                MASILGOM 쨌 ?명뵆猷⑥뼵??怨듬룞援щℓ ?뚰듃??
               </p>
               <h1 className="text-4xl md:text-5xl leading-tight mb-4 text-white">
-                마실곰과 함께 여는<br />
-                공동구매
+                留덉떎怨곌낵 ?④퍡 ?щ뒗<br />
+                怨듬룞援щℓ
               </h1>
               <p className="text-sm md:text-base leading-relaxed mb-7" style={{ color: '#8aad9d' }}>
-                취급 상품과 공구가를 확인하고 DM으로 상세내역을 받아보세요.
+                痍④툒 ?곹뭹怨?怨듦뎄媛瑜??뺤씤?섍퀬 DM?쇰줈 ?곸꽭?댁뿭??諛쏆븘蹂댁꽭??
               </p>
               <div className="flex flex-col sm:flex-row gap-3 flex-wrap">
                 <a
@@ -88,7 +88,7 @@ export default async function Home() {
                   className="flex items-center justify-center h-[48px] px-7 rounded-btn font-bold text-sm transition-opacity hover:opacity-90"
                   style={{ background: '#f2b866', color: '#183328' }}
                 >
-                  공구 파트너 모집
+                  怨듦뎄 ?뚰듃??紐⑥쭛
                 </a>
               </div>
             </div>
@@ -96,7 +96,7 @@ export default async function Home() {
               <div className="rounded-full overflow-hidden flex items-center justify-center" style={{ width: '380px', height: '380px', background: 'white' }}>
                 <Image
                   src="/hero-bear.webp"
-                  alt="마실곰 캐릭터"
+                  alt="留덉떎怨?罹먮┃??
                   width={320}
                   height={320}
                   className="object-contain"
@@ -109,18 +109,19 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* ━━━ 상품 탭 ━━━ */}
+      {/* ?곣봺???곹뭹 ???곣봺??*/}
       <HomeProductTabs
         activeGroupBuys={activeGroupBuys}
         influencerProducts={influencerProducts}
         kakaoUrl={kakaoUrl}
       />
 
-      {/* ━━━ 구매인증 실적 (브랜드 소싱 레퍼런스) ━━━ */}
-      <EventPublicStats />
+      {/* ?곣봺??援щℓ?몄쬆 ?ㅼ쟻 (釉뚮옖???뚯떛 ?덊띁?곗뒪) ?곣봺??*/}
+      <HomeEventSection />
 
-      {/* ━━━ 소식 받기 ━━━ */}
+      {/* ?곣봺???뚯떇 諛쏄린 ?곣봺??*/}
       <NotificationSection kakaoUrl={kakaoUrl} instaUrl={instaUrl} />
     </div>
   )
 }
+

@@ -1,9 +1,9 @@
-import { NextRequest, NextResponse } from 'next/server'
+﻿import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
 
 export async function POST(req: NextRequest) {
   try {
-    const { name, phone, order_number, kakao_code, agreed } = await req.json()
+    const { name, phone, order_number, kakao_code, agreed, event_id } = await req.json()
 
     if (!name?.trim() || !phone?.trim() || !order_number?.trim() || !kakao_code?.trim()) {
       return NextResponse.json({ error: '모든 항목을 입력해 주세요.' }, { status: 400 })
@@ -12,7 +12,6 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: '개인정보 수집·이용에 동의해 주세요.' }, { status: 400 })
     }
 
-    // anon key로 삽입 → RLS 정책에 의해 INSERT만 허용
     const supabase = createClient(
       process.env.NEXT_PUBLIC_SUPABASE_URL!,
       process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
@@ -24,6 +23,7 @@ export async function POST(req: NextRequest) {
       phone: phone.trim(),
       order_number: order_number.trim(),
       kakao_code: kakao_code.trim(),
+      event_id: event_id || null,
       agreed_at: new Date().toISOString(),
     })
 
