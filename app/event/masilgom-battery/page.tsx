@@ -1,5 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import EventEntryForm from '@/components/EventEntryForm'
+import StaticPaginatedList from '@/components/StaticPaginatedList'
 
 export const metadata: Metadata = {
   title: '마실곰 배터리 공구 구매인증 이벤트 | 마실곰',
@@ -7,16 +9,16 @@ export const metadata: Metadata = {
 }
 
 const EXAMPLE_WINNERS = [
-  { number: 1,  name: '김*현', date: '2024.11.03', prize: '네이버페이 3,000원' },
-  { number: 2,  name: '이*지', date: '2024.11.05', prize: '네이버페이 3,000원' },
-  { number: 3,  name: '박*은', date: '2024.11.07', prize: '네이버페이 3,000원' },
-  { number: 4,  name: '최*수', date: '2024.11.10', prize: '네이버페이 3,000원' },
-  { number: 5,  name: '정*아', date: '2024.11.12', prize: '네이버페이 3,000원' },
-  { number: 6,  name: '강*민', date: '2024.11.15', prize: '네이버페이 3,000원' },
-  { number: 7,  name: '윤*희', date: '2024.11.18', prize: '네이버페이 3,000원' },
-  { number: 8,  name: '조*영', date: '2024.11.21', prize: '네이버페이 3,000원' },
-  { number: 9,  name: '장*나', date: '2024.11.24', prize: '네이버페이 3,000원' },
-  { number: 10, name: '임*준', date: '2024.11.27', prize: '네이버페이 3,000원' },
+  { number: 1,  name: '김*현', date: '2024.11.03' },
+  { number: 2,  name: '이*지', date: '2024.11.05' },
+  { number: 3,  name: '박*은', date: '2024.11.07' },
+  { number: 4,  name: '최*수', date: '2024.11.10' },
+  { number: 5,  name: '정*아', date: '2024.11.12' },
+  { number: 6,  name: '강*민', date: '2024.11.15' },
+  { number: 7,  name: '윤*희', date: '2024.11.18' },
+  { number: 8,  name: '조*영', date: '2024.11.21' },
+  { number: 9,  name: '장*나', date: '2024.11.24' },
+  { number: 10, name: '임*준', date: '2024.11.27' },
 ]
 
 const EXAMPLE_PARTICIPANTS = [
@@ -328,20 +330,19 @@ export default function MasilgomBatteryEventPage() {
       {/* 상단 네비 */}
       <div style={{ background: '#183328' }} className="py-3 flex-shrink-0">
         <div className="px-4 md:px-10 flex items-center gap-3">
-          <Link href="/event" className="text-sm font-bold hover:underline" style={{ color: '#8aad9d' }}>← 이벤트 목록</Link>
+          <Link href="/event" className="text-sm font-bold hover:underline" style={{ color: '#8aad9d' }}>&#8592; 이벤트 목록</Link>
           <span style={{ color: '#4d6b5a' }}>|</span>
           <span className="text-sm font-bold" style={{ color: '#f2b866' }}>MASILGOM EVENT</span>
           <span className="ml-auto text-xs font-bold px-3 py-1 rounded-full" style={{ background: '#E0F4FF', color: '#0369A1' }}>진행 중</span>
         </div>
       </div>
 
+      {/* 2분할 — 모바일: 세로 / 데스크톱: 가로 */}
       <div className="flex flex-col lg:flex-row flex-1">
 
-        {/* ── 왼쪽: 상품 정보 ── */}
+        {/* ── 왼쪽: 상품 + 경품 (데스크톱) ── */}
         <div className="hidden lg:flex lg:flex-1 flex-col p-14 gap-5 border-r"
           style={{ background: '#f9f7f2', borderColor: '#eadcc2' }}>
-
-          {/* 상품 카드 */}
           <div className="flex-1 rounded-3xl flex flex-col overflow-hidden"
             style={{ background: '#fff', border: '1.5px solid #eadcc2', boxShadow: '0 4px 24px rgba(24,51,40,0.07)' }}>
             <div className="flex-1 flex items-center justify-center" style={{ minHeight: 280 }}>
@@ -352,8 +353,6 @@ export default function MasilgomBatteryEventPage() {
               <h1 className="text-4xl font-bold" style={{ color: '#183328' }}>마실곰 배터리</h1>
             </div>
           </div>
-
-          {/* 경품 카드 */}
           <div className="flex-shrink-0 rounded-3xl p-5 flex items-center gap-4"
             style={{ background: '#183328', boxShadow: '0 4px 24px rgba(24,51,40,0.2)' }}>
             <div className="flex-shrink-0 rounded-2xl flex items-center justify-center text-3xl"
@@ -364,7 +363,6 @@ export default function MasilgomBatteryEventPage() {
               <p className="text-sm font-bold" style={{ color: '#f2b866' }}>총 10명 추첨</p>
             </div>
           </div>
-
           {/* 참여 현황 */}
           <div className="flex-shrink-0 rounded-2xl px-5 py-4 flex items-center gap-4"
             style={{ background: '#fff', border: '1px solid #eadcc2' }}>
@@ -373,14 +371,13 @@ export default function MasilgomBatteryEventPage() {
               <p className="text-xs font-bold" style={{ color: '#8a9e96' }}>현재 참여 인원</p>
               <p className="text-xl font-bold" style={{ color: '#183328' }}>300명 참여 중</p>
             </div>
-            <span className="ml-auto text-xs font-bold px-2.5 py-1 rounded-full" style={{ background: '#fff3cd', color: '#7d5a00' }}>📌 예시</span>
           </div>
         </div>
 
-        {/* ── 오른쪽: 참여 방법 + 당첨자 ── */}
+        {/* ── 오른쪽: 참여 폼 ── */}
         <div className="lg:flex-1 flex flex-col" style={{ background: '#fff' }}>
 
-          {/* 모바일 상품 헤더 */}
+          {/* 모바일 전용: 상품 + 경품 요약 헤더 */}
           <div className="lg:hidden" style={{ background: '#f9f7f2', borderBottom: '1px solid #eadcc2' }}>
             <div className="flex items-center gap-4 p-5">
               <div className="flex-shrink-0 rounded-2xl flex items-center justify-center text-5xl"
@@ -396,116 +393,49 @@ export default function MasilgomBatteryEventPage() {
             </div>
           </div>
 
-          <div className="flex-1 p-6 md:p-10 lg:p-14 overflow-y-auto">
+          {/* 폼 영역 */}
+          <div className="flex-1 p-6 md:p-10 lg:p-14">
+            <h2 className="text-xl md:text-2xl font-bold mb-1" style={{ color: '#183328' }}>지금 바로 참여하세요!</h2>
+            <p className="text-sm mb-4" style={{ color: '#4d5f55' }}>구매 후 아래 양식을 작성해 주세요.</p>
 
-            {/* 예시 배너 */}
-            <div className="rounded-xl px-4 py-3 mb-6 flex items-center gap-2"
-              style={{ background: '#fff8e1', border: '1.5px solid #f2b866' }}>
-              <span className="text-lg">📌</span>
-              <p className="text-sm font-bold" style={{ color: '#7d5a00' }}>
-                이 페이지는 참여 방법을 안내하는 예시 이벤트입니다.
-              </p>
-            </div>
-
-            {/* 참여 방법 */}
-            <h2 className="text-xl md:text-2xl font-bold mb-4" style={{ color: '#183328' }}>이벤트 참여 방법</h2>
-
-            <div className="flex flex-col gap-4 mb-8">
-
-              {/* STEP 1 */}
-              <div className="rounded-2xl overflow-hidden" style={{ border: '1.5px solid #eadcc2' }}>
-                <div className="px-5 py-3 flex items-center gap-3" style={{ background: '#183328' }}>
-                  <span className="text-xs font-bold px-2.5 py-1 rounded-full text-white" style={{ background: 'rgba(255,255,255,0.15)' }}>STEP 1</span>
-                  <span className="text-sm font-bold text-white">마실곰 배터리 공구 구매 → 주문번호 확인</span>
-                </div>
-                <div className="px-5 py-4" style={{ background: '#f9f7f2' }}>
-                  <p className="text-sm leading-relaxed mb-3" style={{ color: '#4d5f55' }}>
-                    네이버 스마트스토어에서 마실곰 배터리 공구 상품을 구매하세요.<br />
-                    결제 완료 후 아래처럼 <strong style={{ color: '#183328' }}>주문번호</strong>를 확인할 수 있습니다.
-                  </p>
-                  {/* 주문번호 확인 캡처 이미지 영역 */}
-                  <div className="rounded-xl overflow-hidden" style={{ border: '1px solid #eadcc2' }}>
-                    <div className="px-3 py-1.5 text-xs font-bold" style={{ background: '#eadcc2', color: '#4d5f55' }}>
-                      📸 네이버페이 주문번호 확인 화면
-                    </div>
-                    {/* TODO: 실제 캡처 이미지로 교체 — public/images/step1-naver-order.png */}
-                    <div className="flex items-center justify-center" style={{ background: '#fff', minHeight: 180 }}>
-                      <div className="text-center px-6">
-                        <span className="text-4xl block mb-2">🛒</span>
-                        <p className="text-xs font-bold" style={{ color: '#b2bdb8' }}>네이버페이 → 주문내역 → 주문번호 확인</p>
-                        <p className="text-xs mt-1" style={{ color: '#d0c8b8' }}>(캡처 이미지 준비 중)</p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
+            {/* 참여 방법 안내 */}
+            <div className="rounded-2xl overflow-hidden mb-6" style={{ border: '1px solid #eadcc2' }}>
+              <div className="px-4 py-2.5" style={{ background: '#183328' }}>
+                <p className="text-xs font-bold text-white">📋 응모 전 확인하세요</p>
               </div>
-
-              {/* STEP 2 */}
-              <div className="rounded-2xl overflow-hidden" style={{ border: '1.5px solid #eadcc2' }}>
-                <div className="px-5 py-3 flex items-center gap-3" style={{ background: '#183328' }}>
-                  <span className="text-xs font-bold px-2.5 py-1 rounded-full text-white" style={{ background: 'rgba(255,255,255,0.15)' }}>STEP 2</span>
-                  <span className="text-sm font-bold text-white">카카오 웰컴 메시지 인증코드 확인</span>
-                </div>
-                <div className="px-5 py-4" style={{ background: '#f9f7f2' }}>
-                  <p className="text-sm leading-relaxed mb-3" style={{ color: '#4d5f55' }}>
-                    마실곰 카카오톡 채널을 처음 추가하면 웰컴 메시지로 인증코드가 발송됩니다.<br />
-                    아래 화면처럼 <strong style={{ color: '#183328' }}>인증코드</strong>를 확인해 주세요.
-                  </p>
-                  {/* 카카오 웰컴 메시지 캡처 이미지 영역 */}
-                  <div className="rounded-xl overflow-hidden mb-3" style={{ border: '1px solid #FDE047' }}>
-                    <div className="px-3 py-1.5 text-xs font-bold" style={{ background: '#FEF9C3', color: '#713F12' }}>
-                      📸 카카오톡 웰컴 메시지 인증코드 화면
-                    </div>
-                    {/* TODO: 실제 캡처 이미지로 교체 — public/images/step2-kakao-welcome.png */}
-                    <div className="flex items-center justify-center" style={{ background: '#fff', minHeight: 180 }}>
-                      <div className="text-center px-6">
-                        <span className="text-4xl block mb-2">💬</span>
-                        <p className="text-xs font-bold" style={{ color: '#b2bdb8' }}>마실곰 카카오채널 → 채널 추가 → 웰컴 메시지</p>
-                        <p className="text-xs mt-1" style={{ color: '#d0c8b8' }}>(캡처 이미지 준비 중)</p>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="rounded-xl px-4 py-3 flex items-center gap-3" style={{ background: '#FEF9C3', border: '1px solid #FDE047' }}>
-                    <span className="text-xl">💡</span>
-                    <div>
-                      <p className="text-xs font-bold mb-0.5" style={{ color: '#713F12' }}>이미 채널 친구이신 분</p>
-                      <p className="text-sm font-bold" style={{ color: '#78350F' }}>마실곰 채널 소식에서 이번 공구 인증코드를 확인해 주세요!</p>
-                    </div>
+              <div className="px-4 py-4 flex flex-col gap-3" style={{ background: '#f9f7f2' }}>
+                <div className="flex gap-3">
+                  <span className="flex-shrink-0 text-xs font-bold px-2 py-0.5 rounded-full h-fit mt-0.5"
+                    style={{ background: '#183328', color: '#f2b866' }}>①</span>
+                  <div>
+                    <p className="text-sm font-bold mb-0.5" style={{ color: '#183328' }}>결제 주문번호 확인</p>
+                    <p className="text-xs leading-relaxed" style={{ color: '#4d5f55' }}>
+                      네이버 앱 → 하단 <strong>쇼핑</strong> → <strong>주문내역</strong> → 해당 상품 클릭<br />
+                      → 상단에 표시된 <strong>주문번호</strong>를 복사해 주세요.
+                    </p>
                   </div>
                 </div>
-              </div>
-
-              {/* STEP 3 */}
-              <div className="rounded-2xl overflow-hidden" style={{ border: '1.5px solid #eadcc2' }}>
-                <div className="px-5 py-3 flex items-center gap-3" style={{ background: '#183328' }}>
-                  <span className="text-xs font-bold px-2.5 py-1 rounded-full text-white" style={{ background: 'rgba(255,255,255,0.15)' }}>STEP 3</span>
-                  <span className="text-sm font-bold text-white">아래 양식 제출 → 추첨 완료!</span>
-                </div>
-                <div className="px-5 py-4" style={{ background: '#f9f7f2' }}>
-                  <p className="text-sm leading-relaxed" style={{ color: '#4d5f55' }}>
-                    이름, 연락처, 주문번호, 카카오 인증코드를 입력하고 제출하면 참여 완료!<br />
-                    추첨 결과는 <strong style={{ color: '#183328' }}>마실곰 카카오채널</strong>로 개별 안내해 드립니다.
-                  </p>
+                <div className="flex gap-3">
+                  <span className="flex-shrink-0 text-xs font-bold px-2 py-0.5 rounded-full h-fit mt-0.5"
+                    style={{ background: '#183328', color: '#f2b866' }}>②</span>
+                  <div>
+                    <p className="text-sm font-bold mb-0.5" style={{ color: '#183328' }}>카카오 채널 인증코드 확인</p>
+                    <p className="text-xs leading-relaxed" style={{ color: '#4d5f55' }}>
+                      카카오톡 앱 → 하단 <strong>#채널탭</strong> → <strong>마실곰</strong> 검색 후 채널 추가<br />
+                      → 웰컴 메시지로 발송된 <strong>인증코드</strong>를 입력해 주세요.<br />
+                      <span style={{ color: '#8a9e96' }}>이미 친구이신 분: 채널 소식에서 이번 공구 코드를 확인해 주세요.</span>
+                    </p>
+                  </div>
                 </div>
               </div>
             </div>
 
-            {/* 참여하기 버튼 (실제 이벤트 연결 전 임시) */}
-            <div className="rounded-2xl px-6 py-5 mb-8 text-center" style={{ background: '#f9f7f0', border: '1px dashed #c9b98a' }}>
-              <p className="text-sm font-bold mb-1" style={{ color: '#8a9e96' }}>현재 이 이벤트는 예시입니다</p>
-              <p className="text-xs" style={{ color: '#b2bdb8' }}>실제 공구가 시작되면 아래 버튼이 활성화됩니다.</p>
-              <button disabled
-                className="mt-4 w-full py-3.5 rounded-xl font-bold text-sm opacity-40 cursor-not-allowed"
-                style={{ background: '#183328', color: '#f2b866' }}>
-                구매인증 참여하기 (준비 중)
-              </button>
-            </div>
+            <EventEntryForm productName="마실곰 배터리" />
 
-            {/* 예시 당첨자 명단 */}
-            <div className="mb-6">
+            {/* 당첨자 명단 */}
+            <div className="mt-10 mb-6">
               <div className="flex items-center gap-2 mb-3">
                 <h3 className="text-base font-bold" style={{ color: '#183328' }}>🏆 당첨자 명단</h3>
-                <span className="text-xs font-bold px-2.5 py-1 rounded-full" style={{ background: '#fff3cd', color: '#7d5a00', border: '1px solid #f2b866' }}>예시</span>
                 <span className="text-xs font-bold px-2.5 py-1 rounded-full" style={{ background: '#f9f7f0', color: '#8a9e96' }}>총 {EXAMPLE_WINNERS.length}명</span>
               </div>
               <div className="flex flex-col gap-2">
@@ -516,9 +446,7 @@ export default function MasilgomBatteryEventPage() {
                     <span className="text-sm font-bold" style={{ color: '#183328' }}>{w.name}</span>
                     <span className="ml-auto flex items-center gap-1.5 flex-shrink-0">
                       <span className="text-xs font-bold px-2.5 py-1 rounded-full"
-                        style={{ background: '#183328', color: '#f2b866', letterSpacing: '0.03em' }}>
-                        🎫 쿠폰 당첨
-                      </span>
+                        style={{ background: '#183328', color: '#f2b866' }}>🎫 쿠폰 당첨</span>
                       <span className="text-xs" style={{ color: '#b2bdb8' }}>{w.date}</span>
                     </span>
                   </div>
@@ -526,28 +454,18 @@ export default function MasilgomBatteryEventPage() {
               </div>
             </div>
 
-            {/* 예시 참여자 명단 */}
+            {/* 참여자 명단 */}
             <div>
               <div className="flex items-center gap-2 mb-3">
                 <h3 className="text-base font-bold" style={{ color: '#183328' }}>참여 명단</h3>
-                <span className="text-xs font-bold px-2.5 py-1 rounded-full" style={{ background: '#fff3cd', color: '#7d5a00', border: '1px solid #f2b866' }}>예시</span>
                 <span className="text-xs font-bold px-2.5 py-1 rounded-full" style={{ background: '#f9f7f0', color: '#8a9e96' }}>총 {EXAMPLE_PARTICIPANTS.length}명</span>
               </div>
-              <div className="flex flex-col gap-1.5">
-                {EXAMPLE_PARTICIPANTS.map(p => (
-                  <div key={p.number} className="flex items-center gap-3 px-4 py-2.5 rounded-xl"
-                    style={{ background: '#f9f7f0', border: '1px solid #eadcc2' }}>
-                    <span className="text-xs font-bold w-6 text-center flex-shrink-0" style={{ color: '#b2bdb8' }}>{p.number}</span>
-                    <span className="text-sm font-bold" style={{ color: '#183328' }}>{p.name}</span>
-                    <span className="text-xs" style={{ color: '#8a9e96' }}>구매 인증 참여 완료</span>
-                    <span className="ml-auto text-xs flex-shrink-0" style={{ color: '#b2bdb8' }}>{p.date}</span>
-                  </div>
-                ))}
-              </div>
+              <StaticPaginatedList items={EXAMPLE_PARTICIPANTS} />
             </div>
 
           </div>
         </div>
+
       </div>
     </div>
   )
