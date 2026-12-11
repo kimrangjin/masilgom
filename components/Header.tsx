@@ -52,7 +52,7 @@ export default function Header() {
             className="text-sm font-bold whitespace-nowrap px-3 py-1 rounded-full transition-opacity hover:opacity-80"
             style={{background:'#fff0d6', color:'#c47f00'}}
           >
-            공구 참여 혜택 ❤️
+            공구 EVENT ❤️
           </Link>
         </nav>
 
@@ -111,7 +111,7 @@ export default function Header() {
               style={{borderColor:'#f0ebe0', color:'#c47f00'}}
               onClick={() => setMenuOpen(false)}
             >
-              공구 참여 혜택 ❤️
+              공구 EVENT ❤️
             </Link>
             <a
               href={kakaoUrl}
