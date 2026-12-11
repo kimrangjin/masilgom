@@ -62,8 +62,8 @@ export default async function EventListPage() {
                 </div>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2 mb-1 flex-wrap">
-                    <p className="text-lg md:text-2xl font-bold" style={{ color: '#183328' }}>마실곰 배터리 공구</p>
-                    <span className="text-xs font-bold px-2.5 py-0.5 rounded-full" style={{ background: '#fff3cd', color: '#7d5a00', border: '1px solid #f2b866' }}>📌 고정</span>
+                    <p className="text-lg md:text-2xl font-bold" style={{ color: '#183328' }}>마실곰 꿀템 공구 구매 인증 이벤트</p>
+                    <span className="text-xs font-bold px-2.5 py-0.5 rounded-full" style={{ background: '#fff3cd', color: '#7d5a00', border: '1px solid #f2b866' }}>👀 미리보기</span>
                   </div>
                   <p className="text-sm md:text-base font-bold" style={{ color: '#4d5f55' }}>
                     네이버페이 3천원 &times; 10명

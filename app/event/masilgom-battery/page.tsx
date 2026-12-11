@@ -5,8 +5,8 @@ import EventEntryForm from '@/components/EventEntryForm'
 import StaticPaginatedList from '@/components/StaticPaginatedList'
 
 export const metadata: Metadata = {
-  title: '마실곰 배터리 공구 구매인증 이벤트 | 마실곰',
-  description: '마실곰 배터리 공구 구매 후 인증하면 네이버페이 3천원을 드려요!',
+  title: '마실곰 꿀템 공구 구매 인증 이벤트 (예시) | 마실곰',
+  description: '마실곰 공구 상품 구매 후 인증하면 네이버페이 3천원을 드려요! 참여 방법 미리보기.',
 }
 
 const EXAMPLE_WINNERS = [
@@ -357,8 +357,11 @@ export default function MasilgomBatteryEventPage() {
               />
             </div>
             <div className="px-6 py-4 border-t" style={{ borderColor: '#f0ebe0' }}>
-              <p className="text-xs font-bold mb-1" style={{ color: '#8a9e96' }}>공구 상품</p>
-              <h1 className="text-4xl font-bold" style={{ color: '#183328' }}>마실곰 보조배터리</h1>
+              <div className="flex items-center gap-2 mb-1">
+                <p className="text-xs font-bold" style={{ color: '#8a9e96' }}>공구 예시</p>
+                <span className="text-xs font-bold px-2 py-0.5 rounded-full" style={{ background: '#fff3cd', color: '#7d5a00', border: '1px solid #f2b866' }}>👀 미리보기</span>
+              </div>
+              <h1 className="text-3xl font-bold leading-snug" style={{ color: '#183328' }}>마실곰 꿀템 공구<br />구매 인증 이벤트</h1>
             </div>
           </div>
           <div className="flex-shrink-0 rounded-3xl p-5 flex items-center gap-4"
@@ -401,8 +404,8 @@ export default function MasilgomBatteryEventPage() {
                 <Image src="/images/masilgom-battery.png" alt="마실곰 보조배터리" fill className="object-contain p-1" sizes="80px" />
               </div>
               <div className="flex-1 min-w-0">
-                <p className="text-xs font-bold mb-0.5" style={{ color: '#8a9e96' }}>공구 상품</p>
-                <p className="text-lg font-bold" style={{ color: '#183328' }}>마실곰 보조배터리</p>
+                <p className="text-xs font-bold mb-0.5" style={{ color: '#8a9e96' }}>공구 예시 👀 미리보기</p>
+                <p className="text-lg font-bold" style={{ color: '#183328' }}>마실곰 꿀템 공구 구매 인증 이벤트</p>
                 <div className="flex items-center gap-2 mt-1.5">
                   <div className="relative flex-shrink-0 rounded-lg overflow-hidden" style={{ width: 24, height: 24 }}>
                     <Image src="/images/naverpay-coupon.webp" alt="네이버페이" fill className="object-cover" sizes="24px" />
