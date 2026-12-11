@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import Image from 'next/image'
-import { createAdminClient } from '@/lib/supabase/admin'
+import { createClient } from '@/lib/supabase/server'
 
 export const metadata: Metadata = {
   title: '구매인증 이벤트 | 마실곰',
@@ -19,15 +19,19 @@ interface EventItem {
 
 export default async function EventListPage() {
   let events: EventItem[] = []
+  let dbError: string | null = null
   try {
-    const supabase = createAdminClient()
-    const { data } = await supabase
+    const supabase = createClient()
+    const { data, error } = await supabase
       .from('events')
       .select('id, product_name, prize_description, prize_image_url, winner_count')
       .eq('is_active', true)
       .order('created_at', { ascending: false })
+    if (error) dbError = error.message
     events = data ?? []
-  } catch {}
+  } catch (e) {
+    dbError = String(e)
+  }
 
   return (
     <div>
@@ -41,6 +45,9 @@ export default async function EventListPage() {
 
       <section className="py-12" style={{ background: '#fff8ec' }}>
         <div className="container-main">
+          {dbError && (
+            <div className="mb-6 p-3 rounded-lg text-xs bg-red-50 text-red-600 max-w-2xl mx-auto">{dbError}</div>
+          )}
           {events.length === 0 ? (
             <div className="text-center py-16">
               <p className="text-5xl mb-4">🎁</p>
@@ -52,17 +59,16 @@ export default async function EventListPage() {
               {events.map((event) => (
                 <div key={event.id} className="rounded-2xl overflow-hidden" style={{ background: '#fff', border: '1px solid #eadcc2', boxShadow: '0 4px 20px rgba(24,51,40,0.08)' }}>
                   {event.prize_image_url && (
-                    <div className="relative w-full" style={{ height: '200px', background: '#f9f7f0' }}>
-                      <Image src={event.prize_image_url} alt={event.prize_description} fill className="object-cover" sizes="100vw" />
-                      <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, rgba(24,51,40,0.6) 0%, transparent 55%)' }} />
-                      <div className="absolute bottom-4 left-5">
-                        <span className="inline-block text-xs font-bold px-3 py-1 rounded-full" style={{ background: '#f2b866', color: '#183328' }}>진행 중</span>
+                    <div className="relative w-full" style={{ height: '220px', background: '#f9f7f0' }}>
+                      <Image src={event.prize_image_url} alt={event.prize_description} fill className="object-contain p-4" sizes="100vw" />
+                      <div className="absolute top-4 left-4">
+                        <span className="inline-block text-xs font-bold px-3 py-1 rounded-full" style={{ background: '#f2b866', color: '#183328' }}>진행 중 🎉</span>
                       </div>
                     </div>
                   )}
                   <div className="p-6">
                     {!event.prize_image_url && (
-                      <span className="inline-block text-xs font-bold px-3 py-1 rounded-full mb-3" style={{ background: '#e6f4ed', color: '#24493a' }}>진행 중</span>
+                      <span className="inline-block text-xs font-bold px-3 py-1 rounded-full mb-3" style={{ background: '#e6f4ed', color: '#24493a' }}>진행 중 🎉</span>
                     )}
                     <h2 className="text-xl font-bold mb-1" style={{ color: '#183328' }}>{event.product_name} 공구</h2>
                     <p className="text-base mb-5" style={{ color: '#4d5f55' }}>
