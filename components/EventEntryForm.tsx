@@ -137,7 +137,7 @@ export default function EventEntryForm() {
         />
         <p className="mt-2 text-xs leading-relaxed rounded-xl px-3 py-2.5" style={{ background: '#fff8ec', color: '#4d5f55', border: '1px solid #eadcc2' }}>
           💬 처음 친구 추가 시 웰컴메시지로 코드가 발송됩니다.<br />
-          이미 친구이신 분은 마실곰 카카오채널에 <strong>'인증코드'</strong>를 입력해 주세요!
+          이미 친구이신 분은 마실곰 카카오채널에 <strong>&apos;인증코드&apos;</strong>를 입력해 주세요!
         </p>
       </div>
 

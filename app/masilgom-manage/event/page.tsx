@@ -23,7 +23,6 @@ export default function AdminEventPage() {
   const [entries, setEntries] = useState<Entry[]>([])
   const [isLoading, setIsLoading] = useState(true)
   const [drawCount, setDrawCount] = useState(10)
-  const [payId, setPayId] = useState('')
   const [payDesc, setPayDesc] = useState('')
   const [payModalEntry, setPayModalEntry] = useState<Entry | null>(null)
   const [msg, setMsg] = useState('')
@@ -252,7 +251,7 @@ export default function AdminEventPage() {
             <h3 className="font-bold text-lg mb-1" style={{ color: '#183328' }}>지급 완료 처리</h3>
             <p className="text-sm mb-4" style={{ color: '#4d5f55' }}>
               <strong>{payModalEntry.name}</strong>님에게 지급할 경품 내역을 입력하세요.<br />
-              <span className="text-xs" style={{ color: '#8a9e96' }}>공개 페이지에 "김** · {'{경품내역}'} 지급 완료" 형식으로 표시됩니다.</span>
+              <span className="text-xs" style={{ color: '#8a9e96' }}>공개 페이지에 &quot;김** · 경품내역 지급 완료&quot; 형식으로 표시됩니다.</span>
             </p>
             <input
               type="text"
