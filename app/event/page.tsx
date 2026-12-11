@@ -50,48 +50,74 @@ export default async function EventListPage() {
           {dbError && <div className="mb-4 p-3 rounded-xl text-xs text-red-700 bg-red-50">{dbError}</div>}
           <div className="rounded-2xl overflow-hidden" style={{ border: '1px solid #eadcc2' }}>
             <div className="px-5 md:px-10 py-4 md:py-6 border-b" style={{ borderColor: '#eadcc2', background: '#f9f7f0' }}>
-              <h2 className="text-xl md:text-2xl font-bold" style={{ color: '#183328' }}>이벤트 목록 ({events.length}개)</h2>
+              <h2 className="text-xl md:text-2xl font-bold" style={{ color: '#183328' }}>이벤트 목록 ({events.length + 1}개)</h2>
             </div>
-            {events.length === 0 ? (
-              <div className="text-center py-16 px-4" style={{ color: '#8a9e96' }}>
-                <p className="text-4xl mb-3">&#127873;</p>
-                <p className="text-base font-bold">현재 진행 중인 이벤트가 없습니다</p>
-                <p className="text-sm mt-1">곧 새로운 이벤트가 시작됩니다!</p>
-              </div>
-            ) : (
-              <div className="divide-y" style={{ borderColor: '#f0ebe0' }}>
-                {events.map(ev => (
-                  <div key={ev.event_id} className="flex items-center gap-4 md:gap-8 px-5 md:px-10 py-5 md:py-8">
-                    {ev.product_image_url ? (
-                      <div className="relative flex-shrink-0 rounded-xl md:rounded-2xl overflow-hidden" style={{ width: 80, height: 80, minWidth: 80, background: '#f9f7f2' }}>
-                        <Image src={ev.product_image_url} alt={ev.product_name} fill className="object-contain p-2 md:p-3" sizes="130px" />
-                      </div>
-                    ) : (
-                      <div className="flex-shrink-0 rounded-xl flex items-center justify-center text-3xl md:text-5xl"
-                        style={{ width: 80, height: 80, background: '#f9f7f2' }}>&#128717;</div>
-                    )}
-                    <div className="flex-1 min-w-0">
-                      <p className="text-lg md:text-2xl font-bold truncate" style={{ color: '#183328' }}>{ev.product_name} 공구</p>
-                      <div className="flex items-center gap-2 mt-1.5 flex-wrap">
-                        {ev.prize_image_url && (
-                          <div className="relative flex-shrink-0 rounded-lg overflow-hidden" style={{ width: 40, height: 40, background: '#f9f7f0' }}>
-                            <Image src={ev.prize_image_url} alt="경품" fill className="object-contain p-1" sizes="40px" />
-                          </div>
-                        )}
-                        <p className="text-sm md:text-lg font-bold" style={{ color: '#4d5f55' }}>{ev.prize_description} &times; {ev.winner_count}명</p>
-                      </div>
-                      <p className="text-xs md:text-base mt-1" style={{ color: '#8a9e96' }}>&#128101; {ev.total_entries}명 참여 중</p>
-                    </div>
-                    <div className="flex flex-col md:flex-row items-end md:items-center gap-2 flex-shrink-0">
-                      <span className="hidden md:inline text-sm font-bold px-3 py-1.5 rounded-full" style={{ background: '#E0F4FF', color: '#0369A1' }}>진행 중</span>
-                      <Link href={`/event/${ev.event_id}`}
-                        className="text-sm md:text-base font-bold px-5 md:px-8 py-3 md:py-4 rounded-xl"
-                        style={{ background: '#183328', color: '#f2b866' }}>참여하기 →</Link>
-                    </div>
+            <div className="divide-y" style={{ borderColor: '#f0ebe0' }}>
+
+              {/* ── 상단 고정 예시 이벤트: 마실곰 배터리 ── */}
+              <div className="flex items-center gap-4 md:gap-8 px-5 md:px-10 py-5 md:py-8" style={{ background: '#fffdf6' }}>
+                <div className="flex-shrink-0 rounded-xl md:rounded-2xl flex items-center justify-center text-4xl"
+                  style={{ width: 80, height: 80, minWidth: 80, background: '#fff8e1', border: '1.5px solid #f2b866' }}>
+                  🔋
+                </div>
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-center gap-2 mb-1 flex-wrap">
+                    <p className="text-lg md:text-2xl font-bold" style={{ color: '#183328' }}>마실곰 배터리 공구</p>
+                    <span className="text-xs font-bold px-2.5 py-0.5 rounded-full" style={{ background: '#fff3cd', color: '#7d5a00', border: '1px solid #f2b866' }}>📌 고정</span>
                   </div>
-                ))}
+                  <p className="text-sm md:text-base font-bold" style={{ color: '#4d5f55' }}>
+                    네이버페이 3천원 &times; 10명
+                  </p>
+                  <p className="text-xs md:text-sm mt-1" style={{ color: '#8a9e96' }}>
+                    ① 네이버 주문번호 &nbsp;②&nbsp; 카카오 웰컴 메시지 스샷 인증
+                  </p>
+                </div>
+                <div className="flex flex-col md:flex-row items-end md:items-center gap-2 flex-shrink-0">
+                  <span className="hidden md:inline text-sm font-bold px-3 py-1.5 rounded-full" style={{ background: '#E0F4FF', color: '#0369A1' }}>진행 중</span>
+                  <Link href="/event/masilgom-battery"
+                    className="text-sm md:text-base font-bold px-5 md:px-8 py-3 md:py-4 rounded-xl"
+                    style={{ background: '#183328', color: '#f2b866' }}>참여하기 →</Link>
+                </div>
               </div>
-            )}
+
+              {/* ── DB 이벤트 목록 ── */}
+              {events.map(ev => (
+                <div key={ev.event_id} className="flex items-center gap-4 md:gap-8 px-5 md:px-10 py-5 md:py-8">
+                  {ev.product_image_url ? (
+                    <div className="relative flex-shrink-0 rounded-xl md:rounded-2xl overflow-hidden" style={{ width: 80, height: 80, minWidth: 80, background: '#f9f7f2' }}>
+                      <Image src={ev.product_image_url} alt={ev.product_name} fill className="object-contain p-2 md:p-3" sizes="130px" />
+                    </div>
+                  ) : (
+                    <div className="flex-shrink-0 rounded-xl flex items-center justify-center text-3xl md:text-5xl"
+                      style={{ width: 80, height: 80, background: '#f9f7f2' }}>&#128717;</div>
+                  )}
+                  <div className="flex-1 min-w-0">
+                    <p className="text-lg md:text-2xl font-bold truncate" style={{ color: '#183328' }}>{ev.product_name} 공구</p>
+                    <div className="flex items-center gap-2 mt-1.5 flex-wrap">
+                      {ev.prize_image_url && (
+                        <div className="relative flex-shrink-0 rounded-lg overflow-hidden" style={{ width: 40, height: 40, background: '#f9f7f0' }}>
+                          <Image src={ev.prize_image_url} alt="경품" fill className="object-contain p-1" sizes="40px" />
+                        </div>
+                      )}
+                      <p className="text-sm md:text-lg font-bold" style={{ color: '#4d5f55' }}>{ev.prize_description} &times; {ev.winner_count}명</p>
+                    </div>
+                    <p className="text-xs md:text-base mt-1" style={{ color: '#8a9e96' }}>&#128101; {ev.total_entries}명 참여 중</p>
+                  </div>
+                  <div className="flex flex-col md:flex-row items-end md:items-center gap-2 flex-shrink-0">
+                    <span className="hidden md:inline text-sm font-bold px-3 py-1.5 rounded-full" style={{ background: '#E0F4FF', color: '#0369A1' }}>진행 중</span>
+                    <Link href={`/event/${ev.event_id}`}
+                      className="text-sm md:text-base font-bold px-5 md:px-8 py-3 md:py-4 rounded-xl"
+                      style={{ background: '#183328', color: '#f2b866' }}>참여하기 →</Link>
+                  </div>
+                </div>
+              ))}
+
+              {events.length === 0 && (
+                <div className="text-center py-10 px-4" style={{ color: '#8a9e96' }}>
+                  <p className="text-sm">추가 이벤트가 준비 중입니다.</p>
+                </div>
+              )}
+            </div>
           </div>
         </div>
       </section>
