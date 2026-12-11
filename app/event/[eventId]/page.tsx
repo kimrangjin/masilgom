@@ -51,7 +51,7 @@ export default async function EventDetailPage({ params }: Params) {
       <div className="flex flex-col lg:flex-row flex-1">
 
         {/* ── 왼쪽: 상품 + 경품 ── */}
-        <div className="flex-1 flex flex-col p-8 gap-5" style={{ background: '#f9f7f2', borderRight: '1px solid #eadcc2' }}>
+        <div className="flex-1 flex flex-col p-14 gap-5" style={{ background: '#f9f7f2', borderRight: '1px solid #eadcc2' }}>
 
           {/* 상품 이미지 카드 — flex-1로 남은 공간 채움 */}
           <div className="flex-1 rounded-3xl flex flex-col overflow-hidden" style={{ background: '#fff', border: '1.5px solid #eadcc2', boxShadow: '0 4px 24px rgba(24,51,40,0.07)' }}>
@@ -93,7 +93,7 @@ export default async function EventDetailPage({ params }: Params) {
         </div>
 
         {/* ── 오른쪽: 참여 폼 — 전체 높이 채움 ── */}
-        <div className="flex-1 flex flex-col p-8" style={{ background: '#fff' }}>
+        <div className="flex-1 flex flex-col p-14" style={{ background: '#fff' }}>
           <h2 className="text-2xl font-bold mb-1" style={{ color: '#183328' }}>지금 바로 참여하세요!</h2>
           <p className="text-sm mb-7" style={{ color: '#4d5f55' }}>구매 후 아래 양식을 작성해 주세요.</p>
           <EventEntryForm eventId={ev.id} productName={ev.product_name} />
