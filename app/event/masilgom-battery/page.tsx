@@ -372,7 +372,7 @@ export default function MasilgomBatteryEventPage() {
                 src="/images/naverpay-coupon.webp"
                 alt="네이버페이 포인트 쿠폰"
                 fill
-                className="object-cover"
+                className="object-contain"
                 sizes="80px"
               />
             </div>
@@ -408,7 +408,7 @@ export default function MasilgomBatteryEventPage() {
                 <p className="text-lg font-bold" style={{ color: '#183328' }}>마실곰 꿀템 공구 구매 인증 이벤트</p>
                 <div className="flex items-center gap-2 mt-1.5">
                   <div className="relative flex-shrink-0 rounded-lg overflow-hidden" style={{ width: 24, height: 24 }}>
-                    <Image src="/images/naverpay-coupon.webp" alt="네이버페이" fill className="object-cover" sizes="24px" />
+                    <Image src="/images/naverpay-coupon.webp" alt="네이버페이" fill className="object-contain" sizes="24px" />
                   </div>
                   <span className="text-sm font-bold" style={{ color: '#183328' }}>네이버페이 3,000원</span>
                   <span className="text-xs" style={{ color: '#f2b866', background: '#183328', borderRadius: 20, padding: '2px 8px' }}>10명 추첨</span>
