@@ -9,26 +9,32 @@ export const metadata: Metadata = {
 }
 export const dynamic = 'force-dynamic'
 
-interface EventItem {
-  id: string
+interface EventStats {
+  event_id: string
   product_name: string
   prize_description: string
   prize_image_url: string | null
   winner_count: number
+  total_entries: number
 }
 
 export default async function EventListPage() {
-  let events: EventItem[] = []
+  let events: EventStats[] = []
   let dbError: string | null = null
   try {
     const supabase = createClient()
-    const { data, error } = await supabase
-      .from('events')
-      .select('id, product_name, prize_description, prize_image_url, winner_count')
-      .eq('is_active', true)
-      .order('created_at', { ascending: false })
-    if (error) dbError = error.message
-    events = data ?? []
+    const { data: rpcData, error: rpcError } = await supabase.rpc('get_all_events_public_stats')
+    if (!rpcError && rpcData) {
+      events = Array.isArray(rpcData) ? rpcData : JSON.parse(String(rpcData))
+    } else {
+      const { data, error } = await supabase
+        .from('events')
+        .select('id, product_name, prize_description, prize_image_url, winner_count')
+        .eq('is_active', true)
+        .order('created_at', { ascending: false })
+      if (error) dbError = error.message
+      events = (data ?? []).map((e: { id: string; product_name: string; prize_description: string; prize_image_url: string | null; winner_count: number }) => ({ ...e, event_id: e.id, total_entries: 0 }))
+    }
   } catch (e) {
     dbError = String(e)
   }
@@ -43,45 +49,50 @@ export default async function EventListPage() {
         </div>
       </section>
 
-      <section className="py-12" style={{ background: '#fff8ec' }}>
-        <div className="container-main">
+      <section className="py-12 bg-white">
+        <div className="container-main max-w-3xl">
           {dbError && (
-            <div className="mb-6 p-3 rounded-lg text-xs bg-red-50 text-red-600 max-w-2xl mx-auto">{dbError}</div>
+            <div className="mb-4 p-3 rounded-lg text-xs bg-red-50 text-red-600">{dbError}</div>
           )}
-          {events.length === 0 ? (
-            <div className="text-center py-16">
-              <p className="text-5xl mb-4">🎁</p>
-              <p className="font-bold text-lg mb-2" style={{ color: '#183328' }}>현재 진행 중인 이벤트가 없습니다</p>
-              <p className="text-sm" style={{ color: '#8a9e96' }}>곧 새로운 이벤트로 찾아올게요!</p>
+
+          <div className="rounded-2xl overflow-hidden" style={{ border: '1px solid #eadcc2' }}>
+            <div className="px-6 py-4 border-b" style={{ borderColor: '#eadcc2', background: '#f9f7f0' }}>
+              <h2 className="font-bold" style={{ color: '#183328' }}>이벤트 목록 ({events.length}개)</h2>
             </div>
-          ) : (
-            <div className="grid gap-6 max-w-2xl mx-auto">
-              {events.map((event) => (
-                <div key={event.id} className="rounded-2xl overflow-hidden" style={{ background: '#fff', border: '1px solid #eadcc2', boxShadow: '0 4px 20px rgba(24,51,40,0.08)' }}>
-                  {event.prize_image_url && (
-                    <div className="relative w-full" style={{ height: '220px', background: '#f9f7f0' }}>
-                      <Image src={event.prize_image_url} alt={event.prize_description} fill className="object-contain p-4" sizes="100vw" />
-                      <div className="absolute top-4 left-4">
-                        <span className="inline-block text-xs font-bold px-3 py-1 rounded-full" style={{ background: '#f2b866', color: '#183328' }}>진행 중 🎉</span>
+
+            {events.length === 0 ? (
+              <div className="text-center py-16">
+                <p className="text-4xl mb-3">🎁</p>
+                <p className="font-bold mb-1" style={{ color: '#183328' }}>현재 진행 중인 이벤트가 없습니다</p>
+                <p className="text-sm" style={{ color: '#8a9e96' }}>곧 새로운 이벤트로 찾아올게요!</p>
+              </div>
+            ) : (
+              <div className="divide-y" style={{ borderColor: '#f0ebe0' }}>
+                {events.map((event) => (
+                  <div key={event.event_id} className="flex items-center gap-4 px-6 py-4">
+                    {event.prize_image_url ? (
+                      <div className="relative flex-shrink-0 rounded-xl overflow-hidden" style={{ width: 56, height: 56, background: '#f9f7f0' }}>
+                        <Image src={event.prize_image_url} alt={event.prize_description} fill className="object-contain p-1" sizes="56px" />
                       </div>
-                    </div>
-                  )}
-                  <div className="p-6">
-                    {!event.prize_image_url && (
-                      <span className="inline-block text-xs font-bold px-3 py-1 rounded-full mb-3" style={{ background: '#e6f4ed', color: '#24493a' }}>진행 중 🎉</span>
+                    ) : (
+                      <div className="flex-shrink-0 rounded-xl flex items-center justify-center text-2xl" style={{ width: 56, height: 56, background: '#f9f7f0' }}>🎁</div>
                     )}
-                    <h2 className="text-xl font-bold mb-1" style={{ color: '#183328' }}>{event.product_name} 공구</h2>
-                    <p className="text-base mb-5" style={{ color: '#4d5f55' }}>
-                      🎁 <strong>{event.prize_description}</strong> × {event.winner_count}명 추첨
-                    </p>
-                    <Link href={`/event/${event.id}`} className="block text-center py-3.5 rounded-xl font-bold text-sm transition-opacity hover:opacity-90" style={{ background: '#183328', color: '#f2b866' }}>
-                      이벤트 참여하기 →
-                    </Link>
+                    <div className="flex-1 min-w-0">
+                      <p className="font-bold" style={{ color: '#183328' }}>{event.product_name} 공구</p>
+                      <p className="text-sm" style={{ color: '#4d5f55' }}>{event.prize_description} × {event.winner_count}명 추첨</p>
+                      <p className="text-xs mt-0.5" style={{ color: '#8a9e96' }}>👥 {event.total_entries}명 참여 중</p>
+                    </div>
+                    <div className="flex items-center gap-2 flex-shrink-0">
+                      <span className="text-xs font-bold px-2.5 py-1 rounded-full hidden sm:inline-block" style={{ background: '#E0F4FF', color: '#0369A1' }}>진행 중</span>
+                      <Link href={`/event/${event.event_id}`} className="text-xs font-bold px-4 py-2 rounded-xl whitespace-nowrap" style={{ background: '#183328', color: '#f2b866' }}>
+                        참여하기 →
+                      </Link>
+                    </div>
                   </div>
-                </div>
-              ))}
-            </div>
-          )}
+                ))}
+              </div>
+            )}
+          </div>
         </div>
       </section>
     </div>

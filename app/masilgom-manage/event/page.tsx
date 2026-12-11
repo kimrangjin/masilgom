@@ -18,6 +18,7 @@ interface EventItem {
 export default function AdminEventsPage() {
   const router = useRouter()
   const fileRef = useRef<HTMLInputElement>(null)
+  const editFileRef = useRef<HTMLInputElement>(null)
   const [events, setEvents] = useState<EventItem[]>([])
   const [isLoading, setIsLoading] = useState(true)
   const [msg, setMsg] = useState('')
@@ -26,6 +27,10 @@ export default function AdminEventsPage() {
   const [isUploading, setIsUploading] = useState(false)
   const [isCreating, setIsCreating] = useState(false)
   const [showCreate, setShowCreate] = useState(false)
+  const [editingEvent, setEditingEvent] = useState<EventItem | null>(null)
+  const [editForm, setEditForm] = useState({ product_name: '', prize_description: '', winner_count: 1, prize_image_url: '' })
+  const [editImagePreview, setEditImagePreview] = useState('')
+  const [isSaving, setIsSaving] = useState(false)
 
   const toast = (text: string) => { setMsg(text); setTimeout(() => setMsg(''), 3500) }
 
@@ -41,7 +46,7 @@ export default function AdminEventsPage() {
 
   useEffect(() => { fetchEvents() }, [fetchEvents])
 
-  const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>, isEdit = false) => {
     const file = e.target.files?.[0]
     if (!file) return
     setIsUploading(true)
@@ -51,15 +56,21 @@ export default function AdminEventsPage() {
       const res = await fetch('/api/admin/events/upload', { method: 'POST', body: fd })
       const data = await res.json()
       if (res.ok) {
-        setForm(prev => ({ ...prev, prize_image_url: data.url }))
-        setImagePreview(data.url)
-        toast('✅ 이미지 업로드 완료!')
+        if (isEdit) {
+          setEditForm(prev => ({ ...prev, prize_image_url: data.url }))
+          setEditImagePreview(data.url)
+        } else {
+          setForm(prev => ({ ...prev, prize_image_url: data.url }))
+          setImagePreview(data.url)
+        }
+        toast('이미지 업로드 완료!')
       } else {
-        toast(`❌ ${data.error}`)
+        toast(data.error)
       }
     } finally {
       setIsUploading(false)
       if (fileRef.current) fileRef.current.value = ''
+      if (editFileRef.current) editFileRef.current.value = ''
     }
   }
 
@@ -75,13 +86,13 @@ export default function AdminEventsPage() {
       })
       const data = await res.json()
       if (res.ok) {
-        toast('✅ 이벤트 생성 완료!')
+        toast('이벤트 생성 완료!')
         setForm({ product_name: '', prize_description: '', winner_count: 1, prize_image_url: '' })
         setImagePreview('')
         setShowCreate(false)
         fetchEvents()
       } else {
-        toast(`❌ ${data.error}`)
+        toast(data.error)
       }
     } finally { setIsCreating(false) }
   }
@@ -95,8 +106,36 @@ export default function AdminEventsPage() {
     setEvents(prev => prev.map(e => e.id === id ? { ...e, is_active: !is_active } : e))
   }
 
+  const openEdit = (event: EventItem) => {
+    setEditingEvent(event)
+    setEditForm({ product_name: event.product_name, prize_description: event.prize_description, winner_count: event.winner_count, prize_image_url: event.prize_image_url || '' })
+    setEditImagePreview(event.prize_image_url || '')
+  }
+
+  const handleEditSubmit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    if (!editingEvent) return
+    setIsSaving(true)
+    try {
+      const res = await fetch(`/api/admin/events/${editingEvent.id}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(editForm),
+      })
+      if (res.ok) {
+        toast('수정 완료!')
+        setEditingEvent(null)
+        fetchEvents()
+      } else {
+        const data = await res.json()
+        toast(data.error)
+      }
+    } finally { setIsSaving(false) }
+  }
+
   return (
     <div className="max-w-4xl mx-auto px-4 py-8">
+      {/* 헤더 */}
       <div className="flex items-center justify-between mb-6 gap-4 flex-wrap">
         <div>
           <h1 className="text-2xl font-bold" style={{ color: '#183328' }}>구매인증 이벤트 관리</h1>
@@ -114,55 +153,29 @@ export default function AdminEventsPage() {
         <div className="mb-4 px-4 py-3 rounded-xl text-sm font-bold" style={{ background: '#e6f4ed', color: '#183328', border: '1px solid #b2d8c4' }}>{msg}</div>
       )}
 
+      {/* 생성 폼 */}
       {showCreate && (
         <form onSubmit={handleCreate} className="rounded-2xl p-6 mb-6" style={{ background: '#fff', border: '2px solid #f2b866' }}>
           <h2 className="font-bold text-lg mb-4" style={{ color: '#183328' }}>새 이벤트 만들기</h2>
           <div className="grid gap-4">
             <div>
               <label className="block text-sm font-bold mb-1.5" style={{ color: '#183328' }}>상품명 *</label>
-              <input
-                value={form.product_name}
-                onChange={e => setForm(p => ({ ...p, product_name: e.target.value }))}
-                placeholder="예: 다지기, 올리브유, 가습기"
-                className="w-full border rounded-xl px-4 py-3 text-sm outline-none"
-                style={{ borderColor: '#eadcc2', color: '#183328' }}
-                required
-              />
+              <input value={form.product_name} onChange={e => setForm(p => ({ ...p, product_name: e.target.value }))} placeholder="예: 다지기, 올리브유, 가습기" className="w-full border rounded-xl px-4 py-3 text-sm outline-none" style={{ borderColor: '#eadcc2', color: '#183328' }} required />
             </div>
             <div className="grid grid-cols-2 gap-4">
               <div>
                 <label className="block text-sm font-bold mb-1.5" style={{ color: '#183328' }}>경품 내역 *</label>
-                <input
-                  value={form.prize_description}
-                  onChange={e => setForm(p => ({ ...p, prize_description: e.target.value }))}
-                  placeholder="예: 네이버페이 5,000원"
-                  className="w-full border rounded-xl px-4 py-3 text-sm outline-none"
-                  style={{ borderColor: '#eadcc2', color: '#183328' }}
-                  required
-                />
+                <input value={form.prize_description} onChange={e => setForm(p => ({ ...p, prize_description: e.target.value }))} placeholder="예: 네이버페이 5,000원" className="w-full border rounded-xl px-4 py-3 text-sm outline-none" style={{ borderColor: '#eadcc2', color: '#183328' }} required />
               </div>
               <div>
                 <label className="block text-sm font-bold mb-1.5" style={{ color: '#183328' }}>당첨자 수 *</label>
-                <input
-                  type="number" min={1} max={100}
-                  value={form.winner_count}
-                  onChange={e => setForm(p => ({ ...p, winner_count: Number(e.target.value) }))}
-                  className="w-full border rounded-xl px-4 py-3 text-sm outline-none"
-                  style={{ borderColor: '#eadcc2', color: '#183328' }}
-                  required
-                />
+                <input type="number" min={1} max={100} value={form.winner_count} onChange={e => setForm(p => ({ ...p, winner_count: Number(e.target.value) }))} className="w-full border rounded-xl px-4 py-3 text-sm outline-none" style={{ borderColor: '#eadcc2', color: '#183328' }} required />
               </div>
             </div>
             <div>
               <label className="block text-sm font-bold mb-1.5" style={{ color: '#183328' }}>경품 이미지 (선택)</label>
               <div className="flex gap-3 items-center">
-                <button
-                  type="button"
-                  onClick={() => fileRef.current?.click()}
-                  disabled={isUploading}
-                  className="px-4 py-2.5 rounded-xl text-sm font-bold border transition-colors disabled:opacity-40"
-                  style={{ borderColor: '#eadcc2', color: '#183328', background: '#f9f7f0' }}
-                >
+                <button type="button" onClick={() => fileRef.current?.click()} disabled={isUploading} className="px-4 py-2.5 rounded-xl text-sm font-bold border transition-colors disabled:opacity-40" style={{ borderColor: '#eadcc2', color: '#183328', background: '#f9f7f0' }}>
                   {isUploading ? '업로드 중...' : '📷 이미지 선택'}
                 </button>
                 {imagePreview && (
@@ -170,24 +183,67 @@ export default function AdminEventsPage() {
                     <Image src={imagePreview} alt="preview" fill className="object-cover" sizes="64px" />
                   </div>
                 )}
-                {imagePreview && (
-                  <button type="button" onClick={() => { setImagePreview(''); setForm(p => ({ ...p, prize_image_url: '' })) }} className="text-xs" style={{ color: '#8a9e96' }}>✕ 제거</button>
-                )}
+                {imagePreview && <button type="button" onClick={() => { setImagePreview(''); setForm(p => ({ ...p, prize_image_url: '' })) }} className="text-xs" style={{ color: '#8a9e96' }}>✕ 제거</button>}
               </div>
-              <input ref={fileRef} type="file" accept="image/*" className="hidden" onChange={handleImageUpload} />
+              <input ref={fileRef} type="file" accept="image/*" className="hidden" onChange={e => handleImageUpload(e, false)} />
             </div>
           </div>
-          <button
-            type="submit"
-            disabled={isCreating || !form.product_name || !form.prize_description}
-            className="mt-5 w-full py-3 rounded-xl font-bold text-sm disabled:opacity-40"
-            style={{ background: '#183328', color: '#f2b866' }}
-          >
+          <button type="submit" disabled={isCreating || !form.product_name || !form.prize_description} className="mt-5 w-full py-3 rounded-xl font-bold text-sm disabled:opacity-40" style={{ background: '#183328', color: '#f2b866' }}>
             {isCreating ? '생성 중...' : '이벤트 생성하기'}
           </button>
         </form>
       )}
 
+      {/* 수정 모달 */}
+      {editingEvent && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{ background: 'rgba(0,0,0,0.4)' }}>
+          <form onSubmit={handleEditSubmit} className="w-full max-w-lg rounded-2xl p-6" style={{ background: '#fff', border: '2px solid #f2b866' }}>
+            <div className="flex items-center justify-between mb-4">
+              <h2 className="font-bold text-lg" style={{ color: '#183328' }}>이벤트 수정</h2>
+              <button type="button" onClick={() => setEditingEvent(null)} className="text-xl font-bold" style={{ color: '#8a9e96' }}>✕</button>
+            </div>
+            <div className="grid gap-4">
+              <div>
+                <label className="block text-sm font-bold mb-1.5" style={{ color: '#183328' }}>상품명 *</label>
+                <input value={editForm.product_name} onChange={e => setEditForm(p => ({ ...p, product_name: e.target.value }))} className="w-full border rounded-xl px-4 py-3 text-sm outline-none" style={{ borderColor: '#eadcc2', color: '#183328' }} required />
+              </div>
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-sm font-bold mb-1.5" style={{ color: '#183328' }}>경품 내역 *</label>
+                  <input value={editForm.prize_description} onChange={e => setEditForm(p => ({ ...p, prize_description: e.target.value }))} className="w-full border rounded-xl px-4 py-3 text-sm outline-none" style={{ borderColor: '#eadcc2', color: '#183328' }} required />
+                </div>
+                <div>
+                  <label className="block text-sm font-bold mb-1.5" style={{ color: '#183328' }}>당첨자 수 *</label>
+                  <input type="number" min={1} max={100} value={editForm.winner_count} onChange={e => setEditForm(p => ({ ...p, winner_count: Number(e.target.value) }))} className="w-full border rounded-xl px-4 py-3 text-sm outline-none" style={{ borderColor: '#eadcc2', color: '#183328' }} required />
+                </div>
+              </div>
+              <div>
+                <label className="block text-sm font-bold mb-1.5" style={{ color: '#183328' }}>경품 이미지</label>
+                <div className="flex gap-3 items-center">
+                  <button type="button" onClick={() => editFileRef.current?.click()} disabled={isUploading} className="px-4 py-2.5 rounded-xl text-sm font-bold border disabled:opacity-40" style={{ borderColor: '#eadcc2', color: '#183328', background: '#f9f7f0' }}>
+                    {isUploading ? '업로드 중...' : '📷 이미지 변경'}
+                  </button>
+                  {editImagePreview && (
+                    <div className="relative rounded-xl overflow-hidden" style={{ width: 64, height: 64, border: '1px solid #eadcc2' }}>
+                      <Image src={editImagePreview} alt="preview" fill className="object-cover" sizes="64px" />
+                    </div>
+                  )}
+                  {editImagePreview && <button type="button" onClick={() => { setEditImagePreview(''); setEditForm(p => ({ ...p, prize_image_url: '' })) }} className="text-xs" style={{ color: '#8a9e96' }}>✕ 제거</button>}
+                </div>
+                <input ref={editFileRef} type="file" accept="image/*" className="hidden" onChange={e => handleImageUpload(e, true)} />
+              </div>
+            </div>
+            <div className="flex gap-3 mt-5">
+              <button type="button" onClick={() => setEditingEvent(null)} className="flex-1 py-3 rounded-xl font-bold text-sm border" style={{ borderColor: '#eadcc2', color: '#8a9e96' }}>취소</button>
+              <button type="submit" disabled={isSaving} className="flex-1 py-3 rounded-xl font-bold text-sm disabled:opacity-40" style={{ background: '#183328', color: '#f2b866' }}>
+                {isSaving ? '저장 중...' : '저장하기'}
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
+
+      {/* 이벤트 목록 */}
       <div className="rounded-2xl overflow-hidden" style={{ border: '1px solid #eadcc2' }}>
         <div className="px-6 py-4 border-b" style={{ borderColor: '#eadcc2', background: '#f9f7f0' }}>
           <h2 className="font-bold" style={{ color: '#183328' }}>이벤트 목록 ({events.length}개)</h2>
@@ -212,21 +268,14 @@ export default function AdminEventsPage() {
                   <p className="text-sm" style={{ color: '#4d5f55' }}>{event.prize_description} × {event.winner_count}명</p>
                   <p className="text-xs mt-0.5" style={{ color: '#8a9e96' }}>{new Date(event.created_at).toLocaleDateString('ko-KR')}</p>
                 </div>
-                <div className="flex items-center gap-2">
-                  <button
-                    onClick={() => handleToggle(event.id, event.is_active)}
-                    className="text-xs px-3 py-1.5 rounded-full font-bold border"
-                    style={event.is_active
-                      ? { background: '#e6f4ed', color: '#24493a', borderColor: '#b2d8c4' }
-                      : { background: '#f9f7f0', color: '#8a9e96', borderColor: '#eadcc2' }}
-                  >
+                <div className="flex items-center gap-2 flex-wrap justify-end">
+                  <button onClick={() => handleToggle(event.id, event.is_active)} className="text-xs px-3 py-1.5 rounded-full font-bold border" style={event.is_active ? { background: '#e6f4ed', color: '#24493a', borderColor: '#b2d8c4' } : { background: '#f9f7f0', color: '#8a9e96', borderColor: '#eadcc2' }}>
                     {event.is_active ? '진행 중' : '종료됨'}
                   </button>
-                  <Link
-                    href={`/masilgom-manage/event/${event.id}`}
-                    className="text-xs px-3 py-1.5 rounded-xl font-bold border"
-                    style={{ borderColor: '#183328', color: '#183328' }}
-                  >
+                  <button onClick={() => openEdit(event)} className="text-xs px-3 py-1.5 rounded-xl font-bold border" style={{ borderColor: '#f2b866', color: '#183328', background: '#fff8ec' }}>
+                    수정
+                  </button>
+                  <Link href={`/masilgom-manage/event/${event.id}`} className="text-xs px-3 py-1.5 rounded-xl font-bold border" style={{ borderColor: '#183328', color: '#183328' }}>
                     관리 →
                   </Link>
                 </div>
