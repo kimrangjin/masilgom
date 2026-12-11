@@ -3,6 +3,7 @@ import { createClient } from '@/lib/supabase/server'
 import { Product } from '@/lib/types'
 import NotificationSection from '@/components/NotificationSection'
 import HomeProductTabs from '@/components/HomeProductTabs'
+import EventPublicStats from '@/components/EventPublicStats'
 
 export const revalidate = 0
 
@@ -114,6 +115,9 @@ export default async function Home() {
         influencerProducts={influencerProducts}
         kakaoUrl={kakaoUrl}
       />
+
+      {/* ━━━ 구매인증 실적 (브랜드 소싱 레퍼런스) ━━━ */}
+      <EventPublicStats />
 
       {/* ━━━ 소식 받기 ━━━ */}
       <NotificationSection kakaoUrl={kakaoUrl} instaUrl={instaUrl} />

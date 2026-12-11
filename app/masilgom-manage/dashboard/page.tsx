@@ -67,6 +67,9 @@ export default function AdminDashboardPage() {
             <Link href="/masilgom-manage/analytics" className="inline-block text-xs font-bold px-3 py-1 rounded-full" style={{background:'#edf2ff', color:'#183328', border:'1px solid #b2c5f5'}}>
               📊 방문 통계
             </Link>
+            <Link href="/masilgom-manage/event" className="inline-block text-xs font-bold px-3 py-1 rounded-full" style={{background:'#fff8ec', color:'#e8a33d', border:'1px solid #f2b866'}}>
+              🎁 구매인증 이벤트
+            </Link>
           </div>
         </div>
         <button
