@@ -19,8 +19,6 @@ export default async function EventStatsSection({ eventId }: { eventId: string }
     if (data) stats = data
   } catch {}
 
-  const winners = stats.paid_winners ?? []
-
   return (
     <div className="flex-shrink-0 rounded-2xl px-5 py-4 flex items-center gap-4"
       style={{ background: '#fff', border: '1px solid #eadcc2' }}>
