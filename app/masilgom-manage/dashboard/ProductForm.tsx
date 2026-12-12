@@ -199,7 +199,7 @@ export default function ProductForm({ onSuccess, editProduct, onCancelEdit }: Pr
 
   const cls = "w-full border rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-green-600"
   const st = {borderColor:'#eadcc2'}
-  const isActive = type === 'active_groupbuy'
+  const isActive = type === 'active_groupbuy' || type === 'both'
 
   return (
     <form onSubmit={handleSubmit} className="bg-white border rounded-2xl p-6" style={st}>
@@ -211,21 +211,29 @@ export default function ProductForm({ onSuccess, editProduct, onCancelEdit }: Pr
       {/* 상품 구분 */}
       <div className="mb-5 p-4 rounded-xl" style={{background:'#f9f7f0'}}>
         <label className="block text-sm font-bold mb-3" style={{color:'#183328'}}>상품 구분 *</label>
-        <div className="flex gap-3">
-          <label className={`flex-1 flex items-center gap-2 p-3 rounded-xl border cursor-pointer transition-colors ${type === 'influencer_available' ? 'border-green-deep bg-white' : 'border-transparent'}`}
-            style={{border: type === 'influencer_available' ? '2px solid #183328' : '2px solid #eadcc2'}}>
+        <div className="flex gap-3 flex-wrap">
+          <label className="flex-1 min-w-[140px] flex items-center gap-2 p-3 rounded-xl cursor-pointer transition-colors"
+            style={{border: type === 'influencer_available' ? '2px solid #183328' : '2px solid #eadcc2', background: type === 'influencer_available' ? 'white' : 'transparent'}}>
             <input type="radio" name="type" value="influencer_available" checked={type === 'influencer_available'} onChange={() => setType('influencer_available')} className="sr-only" />
             <div>
               <p className="text-sm font-bold" style={{color:'#183328'}}>공구 파트너 모집</p>
               <p className="text-xs" style={{color:'#8a9e96'}}>인플루언서용 — DM 문의 유도</p>
             </div>
           </label>
-          <label className={`flex-1 flex items-center gap-2 p-3 rounded-xl border cursor-pointer transition-colors`}
-            style={{border: type === 'active_groupbuy' ? '2px solid #183328' : '2px solid #eadcc2'}}>
+          <label className="flex-1 min-w-[140px] flex items-center gap-2 p-3 rounded-xl cursor-pointer transition-colors"
+            style={{border: type === 'active_groupbuy' ? '2px solid #183328' : '2px solid #eadcc2', background: type === 'active_groupbuy' ? 'white' : 'transparent'}}>
             <input type="radio" name="type" value="active_groupbuy" checked={type === 'active_groupbuy'} onChange={() => setType('active_groupbuy')} className="sr-only" />
             <div>
               <p className="text-sm font-bold" style={{color:'#183328'}}>공구중인 상품</p>
               <p className="text-xs" style={{color:'#8a9e96'}}>마실곰 직접 운영 — 결제 링크 연결</p>
+            </div>
+          </label>
+          <label className="flex-1 min-w-[140px] flex items-center gap-2 p-3 rounded-xl cursor-pointer transition-colors"
+            style={{border: type === 'both' ? '2px solid #0369a1' : '2px solid #eadcc2', background: type === 'both' ? '#f0f9ff' : 'transparent'}}>
+            <input type="radio" name="type" value="both" checked={type === 'both'} onChange={() => setType('both')} className="sr-only" />
+            <div>
+              <p className="text-sm font-bold" style={{color:'#183328'}}>양쪽 모두 게시 ✦</p>
+              <p className="text-xs" style={{color:'#8a9e96'}}>파트너 모집 + 공구중인 상품 동시 표시</p>
             </div>
           </label>
         </div>

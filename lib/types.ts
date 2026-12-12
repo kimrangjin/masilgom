@@ -21,7 +21,13 @@ export type ProductStatus =
   | 'closed'
   | 'dropped'
 
-export type ProductType = 'active_groupbuy' | 'influencer_available'
+export type ProductType = 'active_groupbuy' | 'influencer_available' | 'both'
+
+export const TYPE_LABELS: Record<ProductType, string> = {
+  influencer_available: '파트너 모집',
+  active_groupbuy: '공구중인 상품',
+  both: '양쪽 모두',
+}
 
 export const STATUS_LABELS: Record<ProductStatus, string> = {
   surveying:   '공구 오픈 희망',

@@ -15,8 +15,8 @@ export default async function Home() {
   const now = new Date().toISOString()
 
   await Promise.all([
-    supabase.from('products').update({ status: 'live' }).eq('type', 'active_groupbuy').eq('status', 'upcoming').lte('start_date', now).not('start_date', 'is', null),
-    supabase.from('products').update({ status: 'closed' }).eq('type', 'active_groupbuy').not('status', 'in', '("closed","dropped")').lt('end_date', now).not('end_date', 'is', null),
+    supabase.from('products').update({ status: 'live' }).in('type', ['active_groupbuy', 'both']).eq('status', 'upcoming').lte('start_date', now).not('start_date', 'is', null),
+    supabase.from('products').update({ status: 'closed' }).in('type', ['active_groupbuy', 'both']).not('status', 'in', '("closed","dropped")').lt('end_date', now).not('end_date', 'is', null),
   ])
 
   const [
@@ -24,9 +24,9 @@ export default async function Home() {
     { data: influencerData },
     { data: closedGroupBuyData },
   ] = await Promise.all([
-    supabase.from('products').select('*').eq('type', 'active_groupbuy').not('status', 'in', '("closed","dropped")').order('sort_order', { ascending: true }),
-    supabase.from('products').select('*').eq('type', 'influencer_available').not('status', 'in', '("closed","dropped")').order('sort_order', { ascending: true }),
-    supabase.from('products').select('*').eq('type', 'active_groupbuy').eq('status', 'closed').order('sort_order', { ascending: true }),
+    supabase.from('products').select('*').in('type', ['active_groupbuy', 'both']).not('status', 'in', '("closed","dropped")').order('sort_order', { ascending: true }),
+    supabase.from('products').select('*').in('type', ['influencer_available', 'both']).not('status', 'in', '("closed","dropped")').order('sort_order', { ascending: true }),
+    supabase.from('products').select('*').in('type', ['active_groupbuy', 'both']).eq('status', 'closed').order('sort_order', { ascending: true }),
   ])
 
   const activeGroupBuys: Product[] = (activeData as Product[]) || []

@@ -13,7 +13,7 @@ export default function AdminDashboardPage() {
   const [products, setProducts] = useState<Product[]>([])
   const [isLoading, setIsLoading] = useState(true)
   const [editingProduct, setEditingProduct] = useState<Product | null>(null)
-  const [filterType, setFilterType] = useState<'all' | 'active_groupbuy' | 'influencer_available'>('all')
+  const [filterType, setFilterType] = useState<'all' | 'active_groupbuy' | 'influencer_available' | 'both'>('all')
 
   const fetchProducts = useCallback(async () => {
     setIsLoading(true)
@@ -95,13 +95,13 @@ export default function AdminDashboardPage() {
         <div className="px-6 py-4 border-b flex items-center justify-between gap-4" style={{borderColor:'#eadcc2'}}>
           <h2 className="font-bold" style={{color:'#183328'}}>상품 목록 ({visible.length}개)</h2>
           <div className="flex gap-2">
-            {(['all','active_groupbuy','influencer_available'] as const).map((t) => (
+            {(['all','influencer_available','active_groupbuy','both'] as const).map((t) => (
               <button key={t} onClick={() => setFilterType(t)}
                 className="text-xs px-3 py-1.5 rounded-full font-medium transition-colors"
                 style={filterType === t
                   ? {background:'#183328', color:'white'}
                   : {background:'#f9f7f0', color:'#4d5f55'}}>
-                {t === 'all' ? '전체' : t === 'active_groupbuy' ? '공구중인 상품' : '공구 파트너 모집'}
+                {t === 'all' ? '전체' : t === 'active_groupbuy' ? '공구중인 상품' : t === 'influencer_available' ? '파트너 모집' : '양쪽 모두'}
               </button>
             ))}
           </div>
@@ -133,8 +133,10 @@ export default function AdminDashboardPage() {
                         <span className="text-xs font-medium px-2 py-0.5 rounded-full whitespace-nowrap"
                           style={product.type === 'active_groupbuy'
                             ? {background:'#183328', color:'white'}
+                            : product.type === 'both'
+                            ? {background:'#0369a1', color:'white'}
                             : {background:'#fff8ec', color:'#183328', border:'1px solid #eadcc2'}}>
-                          {product.type === 'active_groupbuy' ? '진행중' : '인플루언서'}
+                          {product.type === 'active_groupbuy' ? '공구중' : product.type === 'both' ? '양쪽 모두' : '파트너'}
                         </span>
                       </td>
                       <td className="px-4 py-3">
