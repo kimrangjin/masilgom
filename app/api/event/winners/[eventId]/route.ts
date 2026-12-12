@@ -3,12 +3,6 @@ import { createAdminClient } from '@/lib/supabase/admin'
 
 export const dynamic = 'force-dynamic'
 
-function maskHandle(handle: string) {
-  if (handle.length <= 4) return handle
-  const tail = Math.min(2, handle.length - 3)
-  return handle.slice(0, 2) + '*'.repeat(handle.length - 2 - tail) + handle.slice(handle.length - tail)
-}
-
 export async function GET(_: Request, { params }: { params: { eventId: string } }) {
   const supabase = createAdminClient()
   const { data, error } = await supabase
@@ -22,7 +16,7 @@ export async function GET(_: Request, { params }: { params: { eventId: string } 
 
   const winners = (data ?? []).map((e, i) => ({
     number: i + 1,
-    name: '@' + maskHandle(e.instagram_handle || ''),
+    name: '@' + (e.instagram_handle || ''),
     paid: e.prize_paid ?? false,
     date: new Date(e.created_at).toLocaleDateString('ko-KR', { month: 'numeric', day: 'numeric' }),
   }))

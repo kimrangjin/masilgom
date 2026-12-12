@@ -5,9 +5,9 @@ import { useEffect, useState } from 'react'
 interface Winner { number: number; name: string; paid: boolean; date: string }
 
 const EXAMPLE_WINNERS: Winner[] = [
-  { number: 1, name: '@su**_life', paid: true, date: '12/1' },
-  { number: 2, name: '@je**na22', paid: true, date: '12/2' },
-  { number: 3, name: '@da**y_eats', paid: false, date: '12/3' },
+  { number: 1, name: '@daily_soo_life', paid: true, date: '12/1' },
+  { number: 2, name: '@jiyeon.eats', paid: true, date: '12/2' },
+  { number: 3, name: '@minji_foodlog', paid: false, date: '12/3' },
 ]
 
 export default function EventWinnersSection({ eventId }: { eventId: string }) {

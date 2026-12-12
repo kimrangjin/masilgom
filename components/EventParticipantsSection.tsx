@@ -5,16 +5,16 @@ import { useCallback, useEffect, useState } from 'react'
 interface Item { number: number; name: string; date: string }
 
 const EXAMPLE_ITEMS: Item[] = [
-  { number: 1, name: '@su**_life', date: '12/1' },
-  { number: 2, name: '@je**na22', date: '12/1' },
-  { number: 3, name: '@mi**_daily', date: '12/2' },
-  { number: 4, name: '@ha**_eats', date: '12/2' },
-  { number: 5, name: '@yo**nge', date: '12/3' },
-  { number: 6, name: '@ji**y_log', date: '12/4' },
-  { number: 7, name: '@so**ie99', date: '12/4' },
-  { number: 8, name: '@na**_home', date: '12/5' },
-  { number: 9, name: '@hy**ni_j', date: '12/5' },
-  { number: 10, name: '@eu**_life', date: '12/6' },
+  { number: 1, name: '@daily_soo_life', date: '12/1' },
+  { number: 2, name: '@jiyeon.eats', date: '12/1' },
+  { number: 3, name: '@minji_foodlog', date: '12/2' },
+  { number: 4, name: '@hana_kitchen', date: '12/2' },
+  { number: 5, name: '@yoona_daily', date: '12/3' },
+  { number: 6, name: '@jiyoung_log', date: '12/4' },
+  { number: 7, name: '@sohee99', date: '12/4' },
+  { number: 8, name: '@nara_home', date: '12/5' },
+  { number: 9, name: '@hyunni_j', date: '12/5' },
+  { number: 10, name: '@eunji_life', date: '12/6' },
 ]
 
 export default function EventParticipantsSection({ eventId }: { eventId: string }) {
