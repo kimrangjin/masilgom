@@ -27,12 +27,17 @@ export default async function EventListPage() {
   try {
     const supabase = createClient()
     const { data: rpcData, error: rpcError } = await supabase.rpc('get_all_events_public_stats')
+    const { data: statusData } = await supabase.from('events').select('id, status').neq('status', 'hidden')
+    const statusMap: Record<string, string> = {}
+    ;(statusData ?? []).forEach((e: { id: string; status: string }) => { statusMap[e.id] = e.status })
     if (!rpcError && rpcData) {
-      events = Array.isArray(rpcData) ? rpcData : JSON.parse(String(rpcData))
+      const raw = Array.isArray(rpcData) ? rpcData : JSON.parse(String(rpcData))
+      events = raw.filter((e: EventStats) => statusMap[e.event_id] !== 'hidden')
+                  .map((e: EventStats) => ({ ...e, status: statusMap[e.event_id] ?? 'active' }))
     } else {
       const { data, error } = await supabase.from('events').select('id, product_name, product_image_url, prize_description, prize_image_url, winner_count, status').neq('status', 'hidden').order('created_at', { ascending: false })
       if (error) dbError = error.message
-      else events = (data ?? []).map((e: { id: string; product_name: string; product_image_url: string | null; prize_description: string; prize_image_url: string | null; winner_count: number }) => ({ ...e, event_id: e.id, total_entries: 0 }))
+      else events = (data ?? []).map((e: { id: string; product_name: string; product_image_url: string | null; prize_description: string; prize_image_url: string | null; winner_count: number; status: string }) => ({ ...e, event_id: e.id, total_entries: 0 }))
     }
   } catch (e) { dbError = String(e) }
 
@@ -58,8 +63,8 @@ export default async function EventListPage() {
               {/* ── 상단 고정 예시 이벤트: 마실곰 배터리 ── */}
               <div className="flex items-center gap-4 md:gap-8 px-5 md:px-10 py-5 md:py-8" style={{ background: '#fffdf6' }}>
                 <div className="relative flex-shrink-0 rounded-xl md:rounded-2xl overflow-hidden"
-                  style={{ width: 80, height: 80, minWidth: 80, background: '#fff8e1', border: '1.5px solid #f2b866' }}>
-                  <Image src="/images/masilgom-battery.webp" alt="마실곰 보조배터리" fill className="object-contain p-1.5" sizes="80px" />
+                  style={{ width: 110, height: 110, minWidth: 110, background: '#fff8e1', border: '1.5px solid #f2b866' }}>
+                  <Image src="/images/masilgom-battery.webp" alt="마실곰 보조배터리" fill className="object-contain p-1" sizes="110px" />
                 </div>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2 mb-1 flex-wrap">
