@@ -3,13 +3,14 @@ import { createClient } from '@supabase/supabase-js'
 
 export async function POST(req: NextRequest) {
   try {
-    const { name, phone, order_number, kakao_code, agreed, event_id } = await req.json()
+    const { instagram_handle, order_number, agreed, event_id } = await req.json()
 
-    if (!name?.trim() || !phone?.trim() || !order_number?.trim() || !kakao_code?.trim()) {
+    const handle = (instagram_handle || '').replace(/^@/, '').trim()
+    if (!handle || !order_number?.trim()) {
       return NextResponse.json({ error: '모든 항목을 입력해 주세요.' }, { status: 400 })
     }
     if (!agreed) {
-      return NextResponse.json({ error: '개인정보 수집·이용에 동의해 주세요.' }, { status: 400 })
+      return NextResponse.json({ error: '참여 동의를 체크해 주세요.' }, { status: 400 })
     }
 
     const supabase = createClient(
@@ -19,10 +20,8 @@ export async function POST(req: NextRequest) {
     )
 
     const { error } = await supabase.from('event_entries').insert({
-      name: name.trim(),
-      phone: phone.trim(),
+      instagram_handle: handle,
       order_number: order_number.trim(),
-      kakao_code: kakao_code.trim(),
       event_id: event_id || null,
       agreed_at: new Date().toISOString(),
     })
