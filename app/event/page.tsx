@@ -94,9 +94,6 @@ export default async function EventListPage() {
                     </div>
                     <p className="text-sm md:text-base font-bold" style={{ color: '#4d5f55' }}>네이버페이 3천원 &times; 10명</p>
                   </div>
-                  <p className="text-xs md:text-sm mt-1" style={{ color: '#8a9e96' }}>
-                    💗 공구 구매 인증 이벤트 참여방법
-                  </p>
                 </div>
                 <div className="flex flex-col md:flex-row items-end md:items-center gap-2 flex-shrink-0">
                   <Link href="/event/masilgom-battery"
