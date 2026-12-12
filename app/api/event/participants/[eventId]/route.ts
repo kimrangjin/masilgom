@@ -20,7 +20,11 @@ export async function GET(req: NextRequest, { params }: { params: { eventId: str
   const total = count ?? 0
   const items = (data ?? []).map((e, i) => ({
     number: offset + i + 1,
-    name: e.name.charAt(0) + '**',
+    name: e.name.length <= 1
+      ? e.name
+      : e.name.length === 2
+        ? e.name.charAt(0) + '*'
+        : e.name.charAt(0) + '*'.repeat(e.name.length - 2) + e.name.charAt(e.name.length - 1),
     date: new Date(e.created_at).toLocaleDateString('ko-KR', { month: 'numeric', day: 'numeric' }),
   }))
 
