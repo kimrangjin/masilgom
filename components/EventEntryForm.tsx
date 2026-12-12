@@ -16,7 +16,6 @@ export default function EventEntryForm({
     name: '',
     phone: '',
     order_number: '',
-    kakao_code: '',
     agreed: false,
   })
   const [error, setError] = useState('')
@@ -31,7 +30,7 @@ export default function EventEntryForm({
     e.preventDefault()
     setError('')
 
-    if (!form.name.trim() || !form.phone.trim() || !form.order_number.trim() || !form.kakao_code.trim()) {
+    if (!form.name.trim() || !form.phone.trim() || !form.order_number.trim()) {
       setError('모든 항목을 입력해 주세요.')
       return
     }
@@ -121,26 +120,6 @@ export default function EventEntryForm({
           style={{ borderColor: '#eadcc2', background: '#fff', color: '#183328', '--tw-ring-color': '#f2b866' } as React.CSSProperties}
           required
         />
-      </div>
-
-      <div>
-        <label className="block text-sm font-bold mb-1.5" style={{ color: '#183328' }}>
-          카카오톡 채널 인증코드 <span style={{ color: '#e8a33d' }}>*</span>
-        </label>
-        <input
-          type="text"
-          name="kakao_code"
-          value={form.kakao_code}
-          onChange={handleChange}
-          placeholder="인증코드 입력"
-          className="w-full border rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2"
-          style={{ borderColor: '#eadcc2', background: '#fff', color: '#183328', '--tw-ring-color': '#f2b866' } as React.CSSProperties}
-          required
-        />
-        <p className="mt-2 text-xs leading-relaxed rounded-xl px-3 py-2.5" style={{ background: '#fff8ec', color: '#4d5f55', border: '1px solid #eadcc2' }}>
-          💬 처음 카톡 채널 친구 추가 시 웰컴메시지로 코드가 발송됩니다.<br />
-          이미 친구이신 분은 <strong>마실곰 카카오채널 알림 메시지(또는 채널 소식)</strong>에서 이번 공구 코드를 확인해 주세요!
-        </p>
       </div>
 
       <div className="rounded-xl p-4" style={{ background: '#f9f7f0', border: '1px solid #eadcc2' }}>

@@ -194,18 +194,6 @@ export default async function EventDetailPage({ params }: Params) {
                         </p>
                       </div>
                     </div>
-                    <div className="flex gap-3">
-                      <span className="flex-shrink-0 text-xs font-bold px-2 py-0.5 rounded-full h-fit mt-0.5"
-                        style={{ background: '#183328', color: '#f2b866' }}>②</span>
-                      <div>
-                        <p className="text-sm font-bold mb-0.5" style={{ color: '#183328' }}>인증코드 확인 방법</p>
-                        <p className="text-xs leading-relaxed" style={{ color: '#4d5f55' }}>
-                          카카오톡 앱 → <strong>돋보기 누르기</strong> → <strong>마실곰</strong> 검색 후 채널 추가<br />
-                          → 웰컴 메시지로 발송된 <strong>인증코드</strong>를 입력해 주세요.<br />
-                          <span style={{ color: '#4d5f55', fontWeight: 600 }}>이미 친추하신 분: 채널 소식에서 이번 공구템 인증코드를 확인해 주세요.</span>
-                        </p>
-                      </div>
-                    </div>
                   </div>
                 </div>
 
