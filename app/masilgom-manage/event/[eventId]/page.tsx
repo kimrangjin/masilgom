@@ -42,6 +42,7 @@ export default function AdminEventDetailPage() {
   const [payDesc, setPayDesc] = useState('')
   const [payModalEntry, setPayModalEntry] = useState<Entry | null>(null)
   const [msg, setMsg] = useState('')
+  const [startDate, setStartDate] = useState('')
   const [endDate, setEndDate] = useState('')
   const [isSavingDate, setIsSavingDate] = useState(false)
 
@@ -54,6 +55,7 @@ export default function AdminEventDetailPage() {
       if (res.status === 401) { router.push('/masilgom-manage'); return }
       const data = await res.json()
       setEventInfo(data.event ?? null)
+      if (data.event?.start_date) setStartDate(data.event.start_date.slice(0, 16))
       if (data.event?.end_date) setEndDate(data.event.end_date.slice(0, 16))
       setEntries(Array.isArray(data.entries) ? data.entries : [])
     } finally { setIsLoading(false) }
@@ -85,15 +87,18 @@ export default function AdminEventDetailPage() {
     } else toast(`❌ ${data.error}`)
   }
 
-  const handleSaveEndDate = async () => {
-    if (!endDate) return
+  const handleSaveDates = async () => {
     setIsSavingDate(true)
     try {
+      const body: Record<string, string | null> = {
+        start_date: startDate ? new Date(startDate).toISOString() : null,
+        end_date: endDate ? new Date(endDate).toISOString() : null,
+      }
       const res = await fetch(`/api/admin/events/${eventId}`, {
         method: 'PATCH', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ end_date: new Date(endDate).toISOString() }),
+        body: JSON.stringify(body),
       })
-      if (res.ok) toast('✅ 응모 종료일 저장 완료!')
+      if (res.ok) toast('✅ 응모기간 저장 완료!')
       else toast('❌ 저장 실패')
     } finally { setIsSavingDate(false) }
   }
@@ -145,28 +150,40 @@ export default function AdminEventDetailPage() {
 
       {/* 응모기간 설정 */}
       <div className="rounded-2xl px-6 py-5 mb-6" style={{ background: '#fff', border: '1px solid #eadcc2' }}>
-        <p className="font-bold text-sm mb-3" style={{ color: '#183328' }}>📅 응모기간 설정</p>
-        <div className="flex items-center gap-3 flex-wrap">
-          <div className="flex items-center gap-2">
-            <span className="text-xs font-bold" style={{ color: '#4d5f55' }}>종료일시</span>
+        <p className="font-bold text-sm mb-4" style={{ color: '#183328' }}>📅 응모기간 설정</p>
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-2 mb-4">
+          <div>
+            <label className="block text-xs font-bold mb-1.5" style={{ color: '#4d5f55' }}>시작일시</label>
+            <input
+              type="datetime-local"
+              value={startDate}
+              onChange={e => setStartDate(e.target.value)}
+              className="w-full border rounded-xl px-3 py-2 text-sm outline-none"
+              style={{ borderColor: '#eadcc2', color: '#183328' }}
+            />
+          </div>
+          <div>
+            <label className="block text-xs font-bold mb-1.5" style={{ color: '#4d5f55' }}>종료일시</label>
             <input
               type="datetime-local"
               value={endDate}
               onChange={e => setEndDate(e.target.value)}
-              className="border rounded-xl px-3 py-2 text-sm outline-none"
+              className="w-full border rounded-xl px-3 py-2 text-sm outline-none"
               style={{ borderColor: '#eadcc2', color: '#183328' }}
             />
           </div>
-          <button onClick={handleSaveEndDate} disabled={isSavingDate || !endDate}
-            className="px-4 py-2 rounded-xl font-bold text-sm disabled:opacity-40"
+        </div>
+        <div className="flex items-center gap-3 flex-wrap">
+          <button onClick={handleSaveDates} disabled={isSavingDate}
+            className="px-5 py-2 rounded-xl font-bold text-sm disabled:opacity-40"
             style={{ background: '#183328', color: '#f2b866' }}>
-            {isSavingDate ? '저장 중...' : '저장'}
+            {isSavingDate ? '저장 중...' : '기간 저장'}
           </button>
           <p className="text-xs" style={{ color: '#8a9e96' }}>종료일시가 지나면 자동으로 추첨+진행완료 처리됩니다. (중복 이름·번호 1명만 추첨)</p>
         </div>
-        {eventInfo?.end_date && (
-          <p className="text-xs mt-2 font-bold" style={{ color: '#24493a' }}>
-            현재 설정: {new Date(eventInfo.end_date).toLocaleString('ko-KR')} 종료
+        {(eventInfo?.start_date || eventInfo?.end_date) && (
+          <p className="text-xs mt-3 font-bold" style={{ color: '#24493a' }}>
+            현재: {eventInfo.start_date ? new Date(eventInfo.start_date).toLocaleString('ko-KR') : '미설정'} ~ {eventInfo.end_date ? new Date(eventInfo.end_date).toLocaleString('ko-KR') : '미설정'}
           </p>
         )}
       </div>
