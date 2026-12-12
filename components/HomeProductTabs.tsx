@@ -103,14 +103,25 @@ function GroupBuyCard({ product }: { product: Product }) {
           </div>
         </div>
 
-        <div className="mt-auto">
+        <div className="mt-auto flex flex-col gap-2">
+          {!isUpcoming && product.reels_url && (
+            <a
+              href={product.reels_url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block text-center text-sm font-bold py-2.5 rounded-btn text-white transition-opacity hover:opacity-90"
+              style={{ background: 'linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%)' }}
+            >
+              공구 릴스 보기
+            </a>
+          )}
           {product.slug ? (
             <Link
               href={`/products/${product.slug}`}
               className="block text-center text-sm font-bold py-2.5 rounded-btn text-white transition-opacity hover:opacity-90"
               style={{ background: '#183328' }}
             >
-              {isUpcoming ? '공구 예정 상세보기' : '공구 참여하기 →'}
+              {isUpcoming ? '공구 예정 상세보기' : '지금 결제하기 →'}
             </Link>
           ) : product.payment_url ? (
             <a
@@ -120,7 +131,7 @@ function GroupBuyCard({ product }: { product: Product }) {
               className="block text-center text-sm font-bold py-2.5 rounded-btn text-white transition-opacity hover:opacity-90"
               style={{ background: '#183328' }}
             >
-              {isUpcoming ? '공구 예정 알림 신청' : '공구 참여하기 →'}
+              {isUpcoming ? '공구 예정 알림 신청' : '지금 결제하기 →'}
             </a>
           ) : null}
         </div>

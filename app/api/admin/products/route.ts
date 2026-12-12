@@ -52,6 +52,7 @@ export async function POST(request: NextRequest) {
         store_price: body.store_price ?? null,
         group_price: body.group_price ?? null,
         payment_url: body.payment_url ?? null,
+        reels_url: body.reels_url ?? null,
         end_date: body.end_date ?? null,
         promo_text: body.promo_text ?? null,
         promo_images: body.promo_images ?? null,

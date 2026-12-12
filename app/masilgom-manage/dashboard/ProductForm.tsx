@@ -27,6 +27,7 @@ export default function ProductForm({ onSuccess, editProduct, onCancelEdit }: Pr
   const [storePrice, setStorePrice] = useState('')
   const [groupPrice, setGroupPrice] = useState('')
   const [paymentUrl, setPaymentUrl] = useState('')
+  const [reelsUrl, setReelsUrl] = useState('')
   const [saleUrl, setSaleUrl] = useState('')
   const [startDate, setStartDate] = useState('')
   const [endDate, setEndDate] = useState('')
@@ -67,6 +68,7 @@ export default function ProductForm({ onSuccess, editProduct, onCancelEdit }: Pr
       setStorePrice(editProduct.store_price?.toString() || '')
       setGroupPrice(editProduct.group_price?.toString() || '')
       setPaymentUrl(editProduct.payment_url || '')
+      setReelsUrl(editProduct.reels_url || '')
       setSaleUrl(editProduct.sale_url || '')
       setStartDate(editProduct.start_date ? editProduct.start_date.slice(0, 10) : '')
       setEndDate(editProduct.end_date ? editProduct.end_date.slice(0, 10) : '')
@@ -89,7 +91,7 @@ export default function ProductForm({ onSuccess, editProduct, onCancelEdit }: Pr
       setName(''); setSlug(''); setSummary(''); setCategory(''); setKeyBenefit('')
       setStatus('live'); setSortOrder(0); setImagePreview(null); setImageFile(null)
       setOptions([])
-      setStorePrice(''); setGroupPrice(''); setPaymentUrl(''); setSaleUrl(''); setStartDate(''); setEndDate('')
+      setStorePrice(''); setGroupPrice(''); setPaymentUrl(''); setReelsUrl(''); setSaleUrl(''); setStartDate(''); setEndDate('')
       setPromoText(''); setPromoImages(''); setBenefits('')
       setShippingFee(''); setShippingSchedule(''); setExchangePolicy('')
       setCsContact(''); setProductInfo(''); setSellerInfo(''); setSalesRecord('')
@@ -160,6 +162,7 @@ export default function ProductForm({ onSuccess, editProduct, onCancelEdit }: Pr
         brand_handles_cs: brandHandlesCs,
         free_shipping_threshold: freeShippingThreshold ? Number(freeShippingThreshold) : null,
         payment_url: paymentUrl || null,
+        reels_url: reelsUrl || null,
         sale_url: saleUrl || null,
         start_date: startDate ? `${startDate}T00:00:00+09:00` : null,
         end_date: endDate ? `${endDate}T23:59:59+09:00` : null,
@@ -484,7 +487,14 @@ export default function ProductForm({ onSuccess, editProduct, onCancelEdit }: Pr
         {isActive && (
           <>
             <div className="md:col-span-2">
-              <label className="block text-sm font-medium mb-1.5" style={{color:'#183328'}}>결제 링크 (네이버스토어)</label>
+              <label className="block text-sm font-medium mb-1.5" style={{color:'#183328'}}>
+                공구 릴스 링크
+                <span className="ml-2 text-xs font-normal" style={{color:'#8a9e96'}}>결제 버튼 위에 표시 (인스타그램 릴스 등)</span>
+              </label>
+              <input type="url" value={reelsUrl} onChange={(e) => setReelsUrl(e.target.value)} placeholder="https://www.instagram.com/reel/..." className={cls} style={st} />
+            </div>
+            <div className="md:col-span-2">
+              <label className="block text-sm font-medium mb-1.5" style={{color:'#183328'}}>결제 링크</label>
               <input type="url" value={paymentUrl} onChange={(e) => setPaymentUrl(e.target.value)} placeholder="https://smartstore.naver.com/..." className={cls} style={st} />
             </div>
             <div className="md:col-span-2">

@@ -69,6 +69,7 @@ export interface Product {
   store_price: number | null
   group_price: number | null
   payment_url: string | null
+  reels_url: string | null
   start_date: string | null
   end_date: string | null
   key_benefit: string | null

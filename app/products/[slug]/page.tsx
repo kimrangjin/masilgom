@@ -45,15 +45,31 @@ export default async function ProductPage({ params }: { params: { slug: string }
   const dmUrl = 'https://ig.me/m/masilgom_market'
 
   const BuyButton = ({ large = false }: { large?: boolean }) => (
-    <a
-      href={product.payment_url || '#'}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={`flex items-center justify-center w-full font-bold rounded-btn text-white transition-opacity hover:opacity-90 ${large ? 'py-4 text-base' : 'py-3.5 text-sm'}`}
-      style={{ background: isClosed ? '#8a9e96' : '#183328', pointerEvents: isClosed ? 'none' : 'auto' }}
-    >
-      {isClosed ? '공구 종료' : '네이버스토어에서 구매하기'}
-    </a>
+    <div className="flex flex-col gap-2 w-full">
+      {!isClosed && product.reels_url && (
+        <a
+          href={product.reels_url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={`flex items-center justify-center gap-2 w-full font-bold rounded-btn text-white transition-opacity hover:opacity-90 ${large ? 'py-4 text-base' : 'py-3.5 text-sm'}`}
+          style={{ background: 'linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%)' }}
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="white">
+            <polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
+          </svg>
+          공구 릴스 보기
+        </a>
+      )}
+      <a
+        href={product.payment_url || '#'}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={`flex items-center justify-center gap-2 w-full font-bold rounded-btn text-white transition-opacity hover:opacity-90 ${large ? 'py-4 text-base' : 'py-3.5 text-sm'}`}
+        style={{ background: isClosed ? '#8a9e96' : '#183328', pointerEvents: isClosed ? 'none' : 'auto' }}
+      >
+        {isClosed ? '공구 종료' : '지금 결제하기 →'}
+      </a>
+    </div>
   )
 
   const DmButton = ({ large = false }: { large?: boolean }) => (
