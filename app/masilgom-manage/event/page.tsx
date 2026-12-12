@@ -15,6 +15,9 @@ interface EventItem {
   is_active: boolean
   status: string
   created_at: string
+  start_date?: string | null
+  end_date?: string | null
+  prizes?: Array<{ description: string; count: number; image_url?: string | null }>
 }
 
 type UploadTarget = 'create_product' | 'create_prize' | 'edit_product' | 'edit_prize'
@@ -42,9 +45,10 @@ export default function AdminEventsPage() {
   const [prizes, setPrizes] = useState<PrizeTier[]>([{ description: '', count: 1, image_url: '', preview: '' }])
   const [createProductPreview, setCreateProductPreview] = useState('')
 
-  const [editForm, setEditForm] = useState({ product_name: '', prize_description: '', winner_count: 1, product_image_url: '', prize_image_url: '' })
+  const [editForm, setEditForm] = useState({ product_name: '', product_image_url: '', start_date: '', end_date: '' })
+  const [editPrizes, setEditPrizes] = useState<PrizeTier[]>([{ description: '', count: 1, image_url: '', preview: '' }])
   const [editProductPreview, setEditProductPreview] = useState('')
-  const [editPrizePreview, setEditPrizePreview] = useState('')
+  const currentEditPrizeIdxRef = useRef<number>(0)
 
   const toast = (text: string) => { setMsg(text); setTimeout(() => setMsg(''), 3500) }
 
@@ -75,7 +79,10 @@ export default function AdminEventsPage() {
         setPrizes(prev => prev.map((p, i) => i === idx ? { ...p, image_url: url, preview: url } : p))
       }
       if (target === 'edit_product') { setEditForm(p => ({ ...p, product_image_url: url })); setEditProductPreview(url) }
-      if (target === 'edit_prize') { setEditForm(p => ({ ...p, prize_image_url: url })); setEditPrizePreview(url) }
+      if (target === 'edit_prize') {
+        const idx = currentEditPrizeIdxRef.current
+        setEditPrizes(prev => prev.map((p, i) => i === idx ? { ...p, image_url: url, preview: url } : p))
+      }
       toast('이미지 업로드 완료!')
     } finally { setIsUploading(null) }
   }
@@ -126,17 +133,37 @@ export default function AdminEventsPage() {
 
   const openEdit = (event: EventItem) => {
     setEditingEvent(event)
-    setEditForm({ product_name: event.product_name, prize_description: event.prize_description, winner_count: event.winner_count, product_image_url: event.product_image_url || '', prize_image_url: event.prize_image_url || '' })
+    setEditForm({
+      product_name: event.product_name,
+      product_image_url: event.product_image_url || '',
+      start_date: event.start_date ? event.start_date.slice(0, 10) : '',
+      end_date: event.end_date ? event.end_date.slice(0, 10) : '',
+    })
     setEditProductPreview(event.product_image_url || '')
-    setEditPrizePreview(event.prize_image_url || '')
+    if (event.prizes && event.prizes.length > 0) {
+      setEditPrizes(event.prizes.map(p => ({ description: p.description, count: p.count, image_url: p.image_url || '', preview: p.image_url || '' })))
+    } else {
+      setEditPrizes([{ description: event.prize_description || '', count: event.winner_count || 1, image_url: event.prize_image_url || '', preview: event.prize_image_url || '' }])
+    }
   }
 
   const handleEditSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     if (!editingEvent) return
+    if (editPrizes.some(p => !p.description.trim())) { toast('경품 내역을 모두 입력해 주세요.'); return }
     setIsSaving(true)
     try {
-      const res = await fetch(`/api/admin/events/${editingEvent.id}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(editForm) })
+      const body = {
+        product_name: editForm.product_name,
+        product_image_url: editForm.product_image_url || null,
+        start_date: editForm.start_date ? new Date(editForm.start_date + 'T00:00:00+09:00').toISOString() : null,
+        end_date: editForm.end_date ? new Date(editForm.end_date + 'T23:59:59+09:00').toISOString() : null,
+        prizes: editPrizes.map(p => ({ description: p.description, count: Number(p.count), image_url: p.image_url || null })),
+        prize_description: editPrizes[0]?.description || '',
+        prize_image_url: editPrizes[0]?.image_url || null,
+        winner_count: editPrizes.reduce((sum, p) => sum + Number(p.count), 0),
+      }
+      const res = await fetch(`/api/admin/events/${editingEvent.id}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
       if (res.ok) { toast('수정 완료!'); setEditingEvent(null); fetchEvents() }
       else { const data = await res.json(); toast(data.error) }
     } finally { setIsSaving(false) }
@@ -170,7 +197,7 @@ export default function AdminEventsPage() {
             if (target === 'create_product') { setCreateProductPreview(''); setForm(p => ({ ...p, product_image_url: '' })) }
             if (target === 'create_prize') { /* prize images managed in prizes state */ }
             if (target === 'edit_product') { setEditProductPreview(''); setEditForm(p => ({ ...p, product_image_url: '' })) }
-            if (target === 'edit_prize') { setEditPrizePreview(''); setEditForm(p => ({ ...p, prize_image_url: '' })) }
+            if (target === 'edit_prize') { /* prize images managed in editPrizes state */ }
           }} className="mt-1 text-xs" style={{ color: '#8a9e96' }}>✕ 제거</button>
         )}
       </div>
@@ -274,23 +301,69 @@ export default function AdminEventsPage() {
               <button type="button" onClick={() => setEditingEvent(null)} className="text-xl font-bold" style={{ color: '#8a9e96' }}>✕</button>
             </div>
             <div className="grid gap-4">
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-sm font-bold mb-1.5" style={{ color: '#183328' }}>상품명 *</label>
+                  <input value={editForm.product_name} onChange={e => setEditForm(p => ({ ...p, product_name: e.target.value }))} className="w-full border rounded-xl px-4 py-3 text-sm outline-none" style={{ borderColor: '#eadcc2', color: '#183328' }} required />
+                </div>
+                <ImageUploadBox preview={editProductPreview} target="edit_product" label="상품 이미지 (선택)" hint="공구 상품 사진" />
+              </div>
               <div>
-                <label className="block text-sm font-bold mb-1.5" style={{ color: '#183328' }}>상품명 *</label>
-                <input value={editForm.product_name} onChange={e => setEditForm(p => ({ ...p, product_name: e.target.value }))} className="w-full border rounded-xl px-4 py-3 text-sm outline-none" style={{ borderColor: '#eadcc2', color: '#183328' }} required />
-              </div>
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-sm font-bold mb-1.5" style={{ color: '#183328' }}>경품 내역 *</label>
-                  <input value={editForm.prize_description} onChange={e => setEditForm(p => ({ ...p, prize_description: e.target.value }))} className="w-full border rounded-xl px-4 py-3 text-sm outline-none" style={{ borderColor: '#eadcc2', color: '#183328' }} required />
+                <label className="block text-sm font-bold mb-1.5" style={{ color: '#183328' }}>📅 응모기간</label>
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <p className="text-xs mb-1" style={{ color: '#8a9e96' }}>시작일</p>
+                    <input type="date" value={editForm.start_date} onChange={e => setEditForm(p => ({ ...p, start_date: e.target.value }))} className="w-full border rounded-xl px-3 py-2 text-sm outline-none" style={{ borderColor: '#eadcc2', color: '#183328' }} />
+                  </div>
+                  <div>
+                    <p className="text-xs mb-1" style={{ color: '#8a9e96' }}>종료일 (자동추첨)</p>
+                    <input type="date" value={editForm.end_date} onChange={e => setEditForm(p => ({ ...p, end_date: e.target.value }))} className="w-full border rounded-xl px-3 py-2 text-sm outline-none" style={{ borderColor: '#eadcc2', color: '#183328' }} />
+                  </div>
                 </div>
-                <div>
-                  <label className="block text-sm font-bold mb-1.5" style={{ color: '#183328' }}>당첨자 수 *</label>
-                  <input type="number" min={1} max={100} value={editForm.winner_count} onChange={e => setEditForm(p => ({ ...p, winner_count: Number(e.target.value) }))} className="w-full border rounded-xl px-4 py-3 text-sm outline-none" style={{ borderColor: '#eadcc2', color: '#183328' }} required />
-                </div>
               </div>
-              <div className="grid grid-cols-2 gap-4">
-                <ImageUploadBox preview={editProductPreview} target="edit_product" label="상품 이미지" hint="공구 상품 사진" />
-                <ImageUploadBox preview={editPrizePreview} target="edit_prize" label="경품 이미지" hint="네이버페이, 상품권 등" />
+              <div>
+                <div className="flex items-center justify-between mb-2">
+                  <label className="text-sm font-bold" style={{ color: '#183328' }}>🎁 경품 종류 *</label>
+                  <button type="button" onClick={() => setEditPrizes(p => [...p, { description: '', count: 1, image_url: '', preview: '' }])}
+                    className="text-xs font-bold px-3 py-1 rounded-full" style={{ background: '#e6f4ed', color: '#183328' }}>+ 경품 추가</button>
+                </div>
+                <div className="flex flex-col gap-3">
+                  {editPrizes.map((prize, idx) => (
+                    <div key={idx} className="rounded-xl p-3 flex gap-3 items-start" style={{ background: '#f9f7f0', border: '1px solid #eadcc2' }}>
+                      <div className="flex-1 grid grid-cols-2 gap-2">
+                        <div>
+                          <p className="text-xs mb-1" style={{ color: '#8a9e96' }}>{idx + 1}등 경품 내역 *</p>
+                          <input value={prize.description} onChange={e => setEditPrizes(p => p.map((x, i) => i === idx ? { ...x, description: e.target.value } : x))}
+                            placeholder="예: 네이버페이 5,000원" className="w-full border rounded-lg px-3 py-2 text-xs outline-none" style={{ borderColor: '#eadcc2', color: '#183328' }} />
+                        </div>
+                        <div>
+                          <p className="text-xs mb-1" style={{ color: '#8a9e96' }}>당첨자 수 *</p>
+                          <input type="number" min={1} max={100} value={prize.count} onChange={e => setEditPrizes(p => p.map((x, i) => i === idx ? { ...x, count: Number(e.target.value) } : x))}
+                            className="w-full border rounded-lg px-3 py-2 text-xs outline-none" style={{ borderColor: '#eadcc2', color: '#183328' }} />
+                        </div>
+                      </div>
+                      <div className="flex flex-col items-center gap-1 flex-shrink-0">
+                        <button type="button" onClick={() => { currentEditPrizeIdxRef.current = idx; editPrizeRef.current?.click() }}
+                          className="text-xs px-2 py-1 rounded-lg border" style={{ borderColor: '#eadcc2', color: '#4d5f55', background: '#fff' }}>
+                          {prize.preview ? (
+                            <span className="flex items-center gap-1">
+                              <span className="inline-block w-8 h-8 relative"><img src={prize.preview} alt="" className="w-full h-full object-contain rounded" /></span>
+                              변경
+                            </span>
+                          ) : '이미지업로드'}
+                        </button>
+                        {prize.preview && (
+                          <button type="button" onClick={() => setEditPrizes(p => p.map((x, i) => i === idx ? { ...x, image_url: '', preview: '' } : x))}
+                            className="text-xs" style={{ color: '#8a9e96' }}>✕ 제거</button>
+                        )}
+                      </div>
+                      {editPrizes.length > 1 && (
+                        <button type="button" onClick={() => setEditPrizes(p => p.filter((_, i) => i !== idx))}
+                          className="text-xs font-bold flex-shrink-0" style={{ color: '#ef4444' }}>✕</button>
+                      )}
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
             <div className="flex gap-3 mt-5">
