@@ -10,7 +10,7 @@ export async function GET(req: NextRequest, { params }: { params: { eventId: str
   const supabase = createAdminClient()
   const { data, count, error } = await supabase
     .from('event_entries')
-    .select('instagram_handle, created_at', { count: 'exact' })
+    .select('name, created_at', { count: 'exact' })
     .eq('event_id', params.eventId)
     .order('created_at', { ascending: true })
     .range(offset, offset + limit - 1)
@@ -20,7 +20,7 @@ export async function GET(req: NextRequest, { params }: { params: { eventId: str
   const total = count ?? 0
   const items = (data ?? []).map((e, i) => ({
     number: offset + i + 1,
-    name: '@' + (e.instagram_handle || ''),
+    name: e.name?.startsWith('@') ? e.name : '@' + (e.name || ''),
     date: new Date(e.created_at).toLocaleDateString('ko-KR', { month: 'numeric', day: 'numeric' }),
   }))
 

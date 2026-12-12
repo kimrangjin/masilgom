@@ -7,7 +7,7 @@ export async function GET(_: Request, { params }: { params: { eventId: string } 
   const supabase = createAdminClient()
   const { data, error } = await supabase
     .from('event_entries')
-    .select('instagram_handle, created_at, prize_paid')
+    .select('name, created_at, prize_paid')
     .eq('event_id', params.eventId)
     .eq('is_winner', true)
     .order('created_at', { ascending: true })
@@ -16,7 +16,7 @@ export async function GET(_: Request, { params }: { params: { eventId: string } 
 
   const winners = (data ?? []).map((e, i) => ({
     number: i + 1,
-    name: '@' + (e.instagram_handle || ''),
+    name: e.name?.startsWith('@') ? e.name : '@' + (e.name || ''),
     paid: e.prize_paid ?? false,
     date: new Date(e.created_at).toLocaleDateString('ko-KR', { month: 'numeric', day: 'numeric' }),
   }))
