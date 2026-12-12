@@ -52,13 +52,13 @@ export default async function EventDetailPage({ params }: Params) {
       <div className="flex flex-col lg:flex-row flex-1">
 
         {/* ── 왼쪽: 상품 + 경품 (데스크톱만) ── */}
-        <div className="hidden lg:flex lg:flex-1 flex-col p-14 gap-5 border-r"
+        <div className="hidden lg:flex lg:w-[520px] flex-col p-10 gap-5 border-r sticky top-0 self-start"
           style={{ background: '#f9f7f2', borderColor: '#eadcc2' }}>
-          <div className="flex-1 rounded-3xl flex flex-col overflow-hidden"
+          <div className="rounded-3xl flex flex-col overflow-hidden"
             style={{ background: '#fff', border: '1.5px solid #eadcc2', boxShadow: '0 4px 24px rgba(24,51,40,0.07)' }}>
-            <div className="flex-1 relative">
+            <div className="relative" style={{ height: 400 }}>
               {ev.product_image_url ? (
-                <Image src={ev.product_image_url} alt={ev.product_name} fill className="object-contain" style={{ padding: '13%' }} sizes="800px" />
+                <Image src={ev.product_image_url} alt={ev.product_name} fill className="object-contain" style={{ padding: '8%' }} sizes="520px" />
               ) : (
                 <div className="absolute inset-0 flex items-center justify-center">
                   <span className="text-6xl">&#128717;</span>
