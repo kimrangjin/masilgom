@@ -68,6 +68,23 @@ export default async function Home() {
                   공구 참여 혜택 ❤️
                 </Link>
               </div>
+
+              {/* 카카오채널 추가 배너 */}
+              <a
+                href={kakaoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-4 flex items-center gap-3 px-5 py-3 rounded-xl transition-opacity hover:opacity-90"
+                style={{ background: '#fee500' }}
+              >
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="#191600" className="flex-shrink-0">
+                  <path d="M12 3C6.477 3 2 6.701 2 11.249c0 2.916 1.878 5.482 4.717 6.993L5.6 21.5a.5.5 0 00.73.544l4.14-2.75A11.9 11.9 0 0012 19.5c5.523 0 10-3.701 10-8.251S17.523 3 12 3z"/>
+                </svg>
+                <div className="flex flex-col leading-tight">
+                  <span className="text-xs" style={{ color: '#5a4800' }}>최저가보다 더 싼 공구가 소식을 전해드릴게요</span>
+                  <span className="text-sm font-bold" style={{ color: '#191600' }}>마실곰 카카오채널 추가하기 →</span>
+                </div>
+              </a>
             </div>
             <div className="hidden md:flex flex-shrink-0 items-center justify-center self-center py-6">
               <div className="rounded-full overflow-hidden flex items-center justify-center" style={{ width: '380px', height: '380px', background: 'white' }}>
