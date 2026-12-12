@@ -12,12 +12,23 @@ export const dynamic = 'force-dynamic'
 
 interface Params { params: { eventId: string } }
 
+function formatDateRange(start?: string | null, end?: string | null) {
+  const fmt = (d: string) => {
+    const dt = new Date(d)
+    return `${dt.getFullYear()}.${String(dt.getMonth() + 1).padStart(2, '0')}.${String(dt.getDate()).padStart(2, '0')}`
+  }
+  if (start && end) return `${fmt(start)} ~ ${fmt(end)}`
+  if (start) return `${fmt(start)} ~`
+  if (end) return `~ ${fmt(end)}`
+  return null
+}
+
 async function getEvent(eventId: string) {
   try {
     const supabase = createClient()
     const { data } = await supabase
       .from('events')
-      .select('id, product_name, product_image_url, prize_description, prize_image_url, winner_count, is_active, status')
+      .select('id, product_name, product_image_url, prize_description, prize_image_url, winner_count, is_active, status, start_date, end_date')
       .eq('id', eventId)
       .neq('status', 'hidden')
       .single()
@@ -85,6 +96,9 @@ export default async function EventDetailPage({ params }: Params) {
               <p className="text-xs font-bold mb-1" style={{ color: '#8aad9d' }}>구매인증 시 지급 예정</p>
               <p className="text-2xl font-bold text-white mb-0.5">{ev.prize_description}</p>
               <p className="text-sm font-bold" style={{ color: '#f2b866' }}>총 {ev.winner_count}명 추첨</p>
+              {formatDateRange(ev.start_date, ev.end_date) && (
+                <p className="text-xs mt-1.5" style={{ color: '#8aad9d' }}>📅 응모기간 {formatDateRange(ev.start_date, ev.end_date)}</p>
+              )}
             </div>
           </div>
           <div className="flex-shrink-0">
@@ -123,6 +137,9 @@ export default async function EventDetailPage({ params }: Params) {
                   <p className="text-xs font-bold mb-0.5" style={{ color: '#8aad9d' }}>구매인증 시 추첨 지급</p>
                   <p className="text-base font-bold text-white">{ev.prize_description}</p>
                   <p className="text-xs font-bold" style={{ color: '#f2b866' }}>총 {ev.winner_count}명 추첨</p>
+                  {formatDateRange(ev.start_date, ev.end_date) && (
+                    <p className="text-xs mt-1" style={{ color: '#8aad9d' }}>📅 {formatDateRange(ev.start_date, ev.end_date)}</p>
+                  )}
                 </div>
               </div>
               {/* 참여 현황 */}
@@ -150,7 +167,15 @@ export default async function EventDetailPage({ params }: Params) {
               /* 진행 중: 정상 폼 */
               <div>
                 <h2 className="text-xl md:text-2xl font-bold mb-1" style={{ color: '#183328' }}>지금 바로 참여하세요!</h2>
-                <p className="text-sm mb-4" style={{ color: '#4d5f55' }}>구매 후 아래 양식을 작성해 주세요.</p>
+                <p className="text-sm mb-2" style={{ color: '#4d5f55' }}>구매 후 아래 양식을 작성해 주세요.</p>
+                {formatDateRange(ev.start_date, ev.end_date) && (
+                  <div className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 mb-4"
+                    style={{ background: '#f0f9f4', border: '1px solid #b2d8c4' }}>
+                    <span className="text-xs">📅</span>
+                    <span className="text-xs font-bold" style={{ color: '#183328' }}>응모기간</span>
+                    <span className="text-xs" style={{ color: '#4d5f55' }}>{formatDateRange(ev.start_date, ev.end_date)}</span>
+                  </div>
+                )}
 
                 {/* 응모 전 확인 */}
                 <div className="rounded-2xl overflow-hidden mb-6" style={{ border: '1px solid #eadcc2' }}>

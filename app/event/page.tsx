@@ -19,6 +19,19 @@ interface EventStats {
   winner_count: number
   total_entries: number
   status?: string
+  start_date?: string | null
+  end_date?: string | null
+}
+
+function formatDateRange(start?: string | null, end?: string | null) {
+  const fmt = (d: string) => {
+    const dt = new Date(d)
+    return `${dt.getFullYear()}.${String(dt.getMonth() + 1).padStart(2, '0')}.${String(dt.getDate()).padStart(2, '0')}`
+  }
+  if (start && end) return `${fmt(start)} ~ ${fmt(end)}`
+  if (start) return `${fmt(start)} ~`
+  if (end) return `~ ${fmt(end)}`
+  return null
 }
 
 export default async function EventListPage() {
@@ -27,17 +40,21 @@ export default async function EventListPage() {
   try {
     const supabase = createClient()
     const { data: rpcData, error: rpcError } = await supabase.rpc('get_all_events_public_stats')
-    const { data: statusData } = await supabase.from('events').select('id, status').neq('status', 'hidden')
+    const { data: statusData } = await supabase.from('events').select('id, status, start_date, end_date').neq('status', 'hidden')
     const statusMap: Record<string, string> = {}
-    ;(statusData ?? []).forEach((e: { id: string; status: string }) => { statusMap[e.id] = e.status })
+    const dateMap: Record<string, { start_date: string | null; end_date: string | null }> = {}
+    ;(statusData ?? []).forEach((e: { id: string; status: string; start_date: string | null; end_date: string | null }) => {
+      statusMap[e.id] = e.status
+      dateMap[e.id] = { start_date: e.start_date, end_date: e.end_date }
+    })
     if (!rpcError && rpcData) {
       const raw = Array.isArray(rpcData) ? rpcData : JSON.parse(String(rpcData))
       events = raw.filter((e: EventStats) => statusMap[e.event_id] !== 'hidden')
-                  .map((e: EventStats) => ({ ...e, status: statusMap[e.event_id] ?? 'active' }))
+                  .map((e: EventStats) => ({ ...e, status: statusMap[e.event_id] ?? 'active', ...dateMap[e.event_id] }))
     } else {
-      const { data, error } = await supabase.from('events').select('id, product_name, product_image_url, prize_description, prize_image_url, winner_count, status').neq('status', 'hidden').order('created_at', { ascending: false })
+      const { data, error } = await supabase.from('events').select('id, product_name, product_image_url, prize_description, prize_image_url, winner_count, status, start_date, end_date').neq('status', 'hidden').order('created_at', { ascending: false })
       if (error) dbError = error.message
-      else events = (data ?? []).map((e: { id: string; product_name: string; product_image_url: string | null; prize_description: string; prize_image_url: string | null; winner_count: number; status: string }) => ({ ...e, event_id: e.id, total_entries: 0 }))
+      else events = (data ?? []).map((e: { id: string; product_name: string; product_image_url: string | null; prize_description: string; prize_image_url: string | null; winner_count: number; status: string; start_date: string | null; end_date: string | null }) => ({ ...e, event_id: e.id, total_entries: 0 }))
     }
   } catch (e) { dbError = String(e) }
 
@@ -110,7 +127,10 @@ export default async function EventListPage() {
                       )}
                       <p className="text-sm md:text-base font-bold" style={{ color: '#4d5f55' }}>{ev.prize_description} &times; {ev.winner_count}명</p>
                     </div>
-                    <p className="text-xs md:text-sm mt-1" style={{ color: '#8a9e96' }}>&#128101; {ev.total_entries}명 참여 중</p>
+                    {formatDateRange(ev.start_date, ev.end_date) && (
+                      <p className="text-xs md:text-sm mt-1" style={{ color: '#8a9e96' }}>📅 {formatDateRange(ev.start_date, ev.end_date)}</p>
+                    )}
+                    <p className="text-xs md:text-sm mt-0.5" style={{ color: '#8a9e96' }}>&#128101; {ev.total_entries}명 참여 중</p>
                   </div>
                   <div className="flex flex-col md:flex-row items-end md:items-center gap-2 flex-shrink-0">
                     <span className="hidden md:inline text-sm font-bold px-3 py-1.5 rounded-full"
