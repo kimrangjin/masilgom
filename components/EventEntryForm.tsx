@@ -84,7 +84,7 @@ export default function EventEntryForm({
           {[
             { n: 1, text: '아래 버튼을 눌러 @masilgom_market 인스타그램을 팔로우해주세요.' },
             { n: 2, text: '팔로우 완료 후, 본인의 인스타그램 계정명을 입력해주세요.' },
-            { n: 3, text: '구매 주문번호를 입력하고 참여하기 버튼을 눌러주세요.' },
+            { n: 3, text: '핸드폰 뒷자리 4자리를 입력하고 참여하기 버튼을 눌러주세요.' },
           ].map(({ n, text }) => (
             <li key={n} className="flex items-start gap-2.5 text-xs leading-relaxed" style={{ color: '#4d5f55' }}>
               <span className="flex-shrink-0 w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold"
@@ -148,18 +148,18 @@ export default function EventEntryForm({
         </div>
       </div>
 
-      {/* STEP 3: 주문번호 */}
+      {/* STEP 3: 핸드폰 뒷자리 */}
       <div>
-        <p className="text-xs font-bold mb-2 tracking-wide uppercase" style={{ color: '#8a9e96' }}>Step 3 · 주문번호</p>
+        <p className="text-xs font-bold mb-2 tracking-wide uppercase" style={{ color: '#8a9e96' }}>Step 3 · 핸드폰 뒷자리</p>
         <label className="block text-sm font-bold mb-1.5" style={{ color: '#183328' }}>
-          결제 주문번호 <span style={{ color: '#e8a33d' }}>*</span>
+          핸드폰 뒷자리 4자리 <span style={{ color: '#e8a33d' }}>*</span>
         </label>
         <input
           type="text"
           name="order_number"
           value={form.order_number}
           onChange={handleChange}
-          placeholder="결제 완료 후 발급된 주문번호"
+          placeholder="핸드폰 뒷자리 4자리 입력"
           className="w-full border rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2"
           style={{ borderColor: '#eadcc2', background: '#fff', color: '#183328', '--tw-ring-color': '#f2b866' } as React.CSSProperties}
           required

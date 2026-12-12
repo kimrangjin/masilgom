@@ -432,10 +432,10 @@ export default function MasilgomBatteryEventPage() {
                   <span className="flex-shrink-0 text-xs font-bold px-2 py-0.5 rounded-full h-fit mt-0.5"
                     style={{ background: '#183328', color: '#f2b866' }}>①</span>
                   <div>
-                    <p className="text-sm font-bold mb-0.5" style={{ color: '#183328' }}>주문 번호 확인방법</p>
+                    <p className="text-sm font-bold mb-0.5" style={{ color: '#183328' }}>핸드폰 뒷자리 입력 안내</p>
                     <p className="text-xs leading-relaxed" style={{ color: '#4d5f55' }}>
-                      네이버 앱 → <strong>Pay 버튼</strong> → <strong>결제내역</strong> → 주문 상품 누르기<br />
-                      → <strong>주문번호 복사</strong> → 결제 주문번호 입력하기
+                      구매 시 사용하신 휴대폰 번호의 <strong>뒷자리 4자리</strong>를 입력해 주세요.<br />
+                      예) 010-1234-<strong>5678</strong> → 5678 입력
                     </p>
                   </div>
                 </div>

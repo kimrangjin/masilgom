@@ -77,14 +77,17 @@ export default async function EventListPage() {
             </div>
             <div className="divide-y" style={{ borderColor: '#f0ebe0' }}>
 
-              {/* ── 상단 고정 예시 이벤트: 마실곰 에코백 ── */}
+              {/* ── 상단 고정 예시 이벤트 ── */}
               <div className="flex items-center gap-4 px-5 md:px-10 py-5 md:py-7">
                 <div className="relative flex-shrink-0 rounded-xl overflow-hidden"
                   style={{ width: 80, height: 80, minWidth: 80, background: '#fff8e1', border: '1.5px solid #f2b866' }}>
-                  <Image src="/images/masilgom-ecobag.webp" alt="마실곰 에코백" fill className="object-contain p-1" sizes="80px" />
+                  <Image src="/images/masilgom-ecobag.webp" alt="공구 구매 인증 이벤트" fill className="object-contain p-1" sizes="80px" />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className="text-base font-bold leading-snug mb-1.5" style={{ color: '#183328' }}>마실곰 에코백 공구 구매 인증 이벤트</p>
+                  <div className="flex items-center gap-2 mb-1.5">
+                    <p className="text-base font-bold leading-snug" style={{ color: '#183328' }}>공구 구매 인증 이벤트 안내</p>
+                    <span className="text-xs font-bold px-2 py-0.5 rounded-full flex-shrink-0" style={{ background: '#fff0d6', color: '#c47f00' }}>예시 이벤트</span>
+                  </div>
                   <div className="flex items-center gap-1.5">
                     <div className="relative flex-shrink-0 rounded overflow-hidden" style={{ width: 20, height: 20 }}>
                       <Image src="/images/naverpay-coupon.webp" alt="네이버페이" fill className="object-contain" sizes="20px" />
