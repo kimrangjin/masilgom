@@ -69,8 +69,8 @@ export default function ProductForm({ onSuccess, editProduct, onCancelEdit }: Pr
       setGroupPrice(editProduct.group_price?.toString() || '')
       setPaymentUrl(editProduct.payment_url || '')
       setSaleUrl(editProduct.sale_url || '')
-      setStartDate(editProduct.start_date ? editProduct.start_date.slice(0, 16) : '')
-      setEndDate(editProduct.end_date ? editProduct.end_date.slice(0, 16) : '')
+      setStartDate(editProduct.start_date ? editProduct.start_date.slice(0, 10) : '')
+      setEndDate(editProduct.end_date ? editProduct.end_date.slice(0, 10) : '')
       setPromoText(editProduct.promo_text || '')
       setPromoImages((editProduct.promo_images || []).join('\n'))
       setBenefits((editProduct.benefits || []).join('\n'))
@@ -160,8 +160,8 @@ export default function ProductForm({ onSuccess, editProduct, onCancelEdit }: Pr
         free_shipping_threshold: freeShippingThreshold ? Number(freeShippingThreshold) : null,
         payment_url: paymentUrl || null,
         sale_url: saleUrl || null,
-        start_date: startDate ? new Date(startDate).toISOString() : null,
-        end_date: endDate ? new Date(endDate).toISOString() : null,
+        start_date: startDate ? `${startDate}T00:00:00+09:00` : null,
+        end_date: endDate ? `${endDate}T23:59:59+09:00` : null,
         promo_text: promoText || null,
         promo_images: promoImages ? promoImages.split('\n').filter(Boolean) : null,
         benefits: benefits ? benefits.split('\n').filter(Boolean) : null,
@@ -494,11 +494,11 @@ export default function ProductForm({ onSuccess, editProduct, onCancelEdit }: Pr
               <label className="block text-sm font-medium mb-1.5" style={{color:'#183328'}}>공구 시작일
                 <span className="ml-2 text-xs font-normal" style={{color:'#8a9e96'}}>도달 시 자동으로 &quot;진행중&quot;으로 전환</span>
               </label>
-              <input type="datetime-local" value={startDate} onChange={(e) => setStartDate(e.target.value)} className={cls} style={st} />
+              <input type="date" value={startDate} onChange={(e) => setStartDate(e.target.value)} className={cls} style={st} />
             </div>
             <div>
               <label className="block text-sm font-medium mb-1.5" style={{color:'#183328'}}>공구 마감일</label>
-              <input type="datetime-local" value={endDate} onChange={(e) => setEndDate(e.target.value)} className={cls} style={st} />
+              <input type="date" value={endDate} onChange={(e) => setEndDate(e.target.value)} className={cls} style={st} />
             </div>
           </>
         )}
