@@ -1,7 +1,6 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { createClient } from '@/lib/supabase/client'
 import { Product, ProductOption, STATUS_LABELS, ALL_STATUSES, ProductStatus, ProductType, SampleSupport, BrandShipping } from '@/lib/types'
 import { calcDiscount, generateSlug } from '@/lib/utils'
 
@@ -117,13 +116,15 @@ export default function ProductForm({ onSuccess, editProduct, onCancelEdit }: Pr
       let image_url: string | null = editProduct?.image_url ?? null
 
       if (imageFile) {
-        const supabase = createClient()
-        const fileName = `${Date.now()}-${imageFile.name.replace(/[^a-zA-Z0-9.]/g, '_')}`
-        const BUCKET = process.env.NEXT_PUBLIC_STORAGE_BUCKET || 'product-images'
-        const { error: uploadError } = await supabase.storage.from(BUCKET).upload(fileName, imageFile)
-        if (uploadError) throw new Error('이미지 업로드 실패: ' + uploadError.message)
-        const { data: urlData } = supabase.storage.from(BUCKET).getPublicUrl(fileName)
-        image_url = urlData.publicUrl
+        const uploadForm = new FormData()
+        uploadForm.append('file', imageFile)
+        const uploadRes = await fetch('/api/admin/upload', { method: 'POST', body: uploadForm })
+        if (!uploadRes.ok) {
+          const d = await uploadRes.json()
+          throw new Error('이미지 업로드 실패: ' + (d.error || '알 수 없는 오류'))
+        }
+        const { url } = await uploadRes.json()
+        image_url = url
       }
 
       // URL 전체가 입력된 경우 마지막 경로만 추출
