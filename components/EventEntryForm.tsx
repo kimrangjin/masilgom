@@ -14,7 +14,7 @@ export default function EventEntryForm({
   productName?: string
 }) {
   const [step, setStep] = useState<Step>('form')
-  const [form, setForm] = useState({ instagram_handle: '', order_number: '', agreed: false })
+  const [form, setForm] = useState({ instagram_handle: '', order_number: '' })
   const [error, setError] = useState('')
   const [isLoading, setIsLoading] = useState(false)
 
@@ -32,10 +32,6 @@ export default function EventEntryForm({
       setError('모든 항목을 입력해 주세요.')
       return
     }
-    if (!form.agreed) {
-      setError('참여 동의를 체크해 주세요.')
-      return
-    }
 
     setIsLoading(true)
     try {
@@ -45,7 +41,7 @@ export default function EventEntryForm({
         body: JSON.stringify({
           instagram_handle: handle,
           order_number: form.order_number.trim(),
-          agreed: form.agreed,
+          agreed: true,
           event_id: eventId || null,
         }),
       })
@@ -142,23 +138,6 @@ export default function EventEntryForm({
         </p>
       </div>
 
-      {/* 참여 동의 */}
-      <div className="rounded-xl p-4" style={{ background: '#f9f7f0', border: '1px solid #eadcc2' }}>
-        <label className="flex items-start gap-2 cursor-pointer select-none">
-          <input
-            type="checkbox"
-            name="agreed"
-            checked={form.agreed}
-            onChange={handleChange}
-            className="w-4 h-4 mt-0.5 rounded accent-amber-500 flex-shrink-0"
-          />
-          <span className="text-sm leading-relaxed" style={{ color: '#4d5f55' }}>
-            이벤트 당첨 확인 목적으로 인스타그램 계정명을 활용하는 것에 동의합니다.{' '}
-            <span style={{ color: '#e8a33d' }}>*</span>
-          </span>
-        </label>
-      </div>
-
       {error && (
         <p className="text-sm text-center rounded-xl px-4 py-3"
           style={{ background: '#fff0f0', color: '#e53e3e', border: '1px solid #fed7d7' }}>
@@ -168,7 +147,7 @@ export default function EventEntryForm({
 
       <button
         type="submit"
-        disabled={isLoading || !form.agreed}
+        disabled={isLoading}
         className="w-full py-3.5 rounded-xl font-bold text-sm transition-opacity disabled:opacity-40"
         style={{ background: '#183328', color: '#f2b866' }}
       >
