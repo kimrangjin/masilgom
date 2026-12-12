@@ -348,7 +348,7 @@ export default function MasilgomBatteryEventPage() {
             style={{ background: '#fff', border: '1.5px solid #eadcc2', boxShadow: '0 4px 24px rgba(24,51,40,0.07)' }}>
             <div className="flex-1 relative" style={{ minHeight: 280 }}>
               <Image
-                src="/images/masilgom-battery.png"
+                src="/images/masilgom-battery.webp"
                 alt="마실곰 보조배터리"
                 fill
                 className="object-contain"
@@ -401,7 +401,7 @@ export default function MasilgomBatteryEventPage() {
             <div className="flex items-center gap-4 p-5">
               <div className="relative flex-shrink-0 rounded-2xl overflow-hidden"
                 style={{ width: 80, height: 80, background: '#fff', border: '1px solid #eadcc2' }}>
-                <Image src="/images/masilgom-battery.png" alt="마실곰 보조배터리" fill className="object-contain p-1" sizes="80px" />
+                <Image src="/images/masilgom-battery.webp" alt="마실곰 보조배터리" fill className="object-contain p-1" sizes="80px" />
               </div>
               <div className="flex-1 min-w-0">
                 <p className="text-xs font-bold mb-0.5" style={{ color: '#8a9e96' }}>공구 예시 👀 미리보기</p>
