@@ -74,7 +74,7 @@ export default async function Home() {
                 href={kakaoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-4 flex items-center gap-3 px-5 py-3 rounded-xl transition-opacity hover:opacity-90"
+                className="mt-4 inline-flex items-center gap-3 px-5 py-3 rounded-xl transition-opacity hover:opacity-90 self-start"
                 style={{ background: '#fee500' }}
               >
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="#191600" className="flex-shrink-0">
