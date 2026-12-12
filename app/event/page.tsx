@@ -29,7 +29,7 @@ export default async function EventListPage() {
     if (!rpcError && rpcData) {
       events = Array.isArray(rpcData) ? rpcData : JSON.parse(String(rpcData))
     } else {
-      const { data, error } = await supabase.from('events').select('id, product_name, product_image_url, prize_description, prize_image_url, winner_count').eq('is_active', true).order('created_at', { ascending: false })
+      const { data, error } = await supabase.from('events').select('id, product_name, product_image_url, prize_description, prize_image_url, winner_count, status').neq('status', 'hidden').order('created_at', { ascending: false })
       if (error) dbError = error.message
       else events = (data ?? []).map((e: { id: string; product_name: string; product_image_url: string | null; prize_description: string; prize_image_url: string | null; winner_count: number }) => ({ ...e, event_id: e.id, total_entries: 0 }))
     }

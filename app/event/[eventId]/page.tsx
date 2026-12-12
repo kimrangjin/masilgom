@@ -16,9 +16,9 @@ async function getEvent(eventId: string) {
     const supabase = createClient()
     const { data } = await supabase
       .from('events')
-      .select('id, product_name, product_image_url, prize_description, prize_image_url, winner_count, is_active')
+      .select('id, product_name, product_image_url, prize_description, prize_image_url, winner_count, is_active, status')
       .eq('id', eventId)
-      .eq('is_active', true)
+      .neq('status', 'hidden')
       .single()
     return data
   } catch { return null }
@@ -132,7 +132,40 @@ export default async function EventDetailPage({ params }: Params) {
           {/* 폼 영역 */}
           <div className="flex-1 p-6 md:p-10 lg:p-14">
             <h2 className="text-xl md:text-2xl font-bold mb-1" style={{ color: '#183328' }}>지금 바로 참여하세요!</h2>
-            <p className="text-sm mb-6" style={{ color: '#4d5f55' }}>구매 후 아래 양식을 작성해 주세요.</p>
+            <p className="text-sm mb-4" style={{ color: '#4d5f55' }}>구매 후 아래 양식을 작성해 주세요.</p>
+
+            {/* 응모 전 확인 */}
+            <div className="rounded-2xl overflow-hidden mb-6" style={{ border: '1px solid #eadcc2' }}>
+              <div className="px-4 py-2.5" style={{ background: '#183328' }}>
+                <p className="text-xs font-bold text-white">📋 응모 전 확인하세요</p>
+              </div>
+              <div className="px-4 py-4 flex flex-col gap-4" style={{ background: '#f9f7f2' }}>
+                <div className="flex gap-3">
+                  <span className="flex-shrink-0 text-xs font-bold px-2 py-0.5 rounded-full h-fit mt-0.5"
+                    style={{ background: '#183328', color: '#f2b866' }}>①</span>
+                  <div>
+                    <p className="text-sm font-bold mb-0.5" style={{ color: '#183328' }}>주문 번호 확인방법</p>
+                    <p className="text-xs leading-relaxed" style={{ color: '#4d5f55' }}>
+                      네이버 앱 → <strong>Pay 버튼</strong> → <strong>결제내역</strong> → 주문 상품 누르기<br />
+                      → <strong>주문번호 복사</strong> → 결제 주문번호 입력하기
+                    </p>
+                  </div>
+                </div>
+                <div className="flex gap-3">
+                  <span className="flex-shrink-0 text-xs font-bold px-2 py-0.5 rounded-full h-fit mt-0.5"
+                    style={{ background: '#183328', color: '#f2b866' }}>②</span>
+                  <div>
+                    <p className="text-sm font-bold mb-0.5" style={{ color: '#183328' }}>인증코드 확인 방법</p>
+                    <p className="text-xs leading-relaxed" style={{ color: '#4d5f55' }}>
+                      카카오톡 앱 → <strong>돋보기 누르기</strong> → <strong>마실곰</strong> 검색 후 채널 추가<br />
+                      → 웰컴 메시지로 발송된 <strong>인증코드</strong>를 입력해 주세요.<br />
+                      <span style={{ color: '#4d5f55', fontWeight: 600 }}>이미 친추하신 분: 채널 소식에서 이번 공구템 인증코드를 확인해 주세요.</span>
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
             <EventEntryForm eventId={ev.id} productName={ev.product_name} />
             <EventParticipantsSection eventId={ev.id} />
           </div>

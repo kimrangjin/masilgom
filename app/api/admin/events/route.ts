@@ -7,7 +7,7 @@ export async function GET() {
   const supabase = createAdminClient()
   const { data, error } = await supabase
     .from('events')
-    .select('id, product_name, prize_description, prize_image_url, winner_count, is_active, created_at')
+    .select('id, product_name, prize_description, prize_image_url, winner_count, is_active, status, created_at')
     .order('created_at', { ascending: false })
   if (error) return NextResponse.json({ error: error.message }, { status: 500 })
   return NextResponse.json(data ?? [])

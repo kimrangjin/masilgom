@@ -13,6 +13,7 @@ interface EventItem {
   prize_image_url: string | null
   winner_count: number
   is_active: boolean
+  status: string
   created_at: string
 }
 
@@ -95,9 +96,10 @@ export default function AdminEventsPage() {
     } finally { setIsCreating(false) }
   }
 
-  const handleToggle = async (id: string, is_active: boolean) => {
-    await fetch(`/api/admin/events/${id}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ is_active: !is_active }) })
-    setEvents(prev => prev.map(e => e.id === id ? { ...e, is_active: !is_active } : e))
+  const handleToggleStatus = async (id: string, status: string) => {
+    const next = status === 'active' ? 'completed' : 'active'
+    await fetch(`/api/admin/events/${id}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ status: next }) })
+    setEvents(prev => prev.map(e => e.id === id ? { ...e, status: next } : e))
   }
 
   const openEdit = (event: EventItem) => {
@@ -273,8 +275,12 @@ export default function AdminEventsPage() {
                   <p className="text-xs mt-0.5" style={{ color: '#8a9e96' }}>{new Date(event.created_at).toLocaleDateString('ko-KR')}</p>
                 </div>
                 <div className="flex items-center gap-2 flex-wrap justify-end">
-                  <button onClick={() => handleToggle(event.id, event.is_active)} className="text-xs px-3 py-1.5 rounded-full font-bold border" style={event.is_active ? { background: '#e6f4ed', color: '#24493a', borderColor: '#b2d8c4' } : { background: '#f9f7f0', color: '#8a9e96', borderColor: '#eadcc2' }}>
-                    {event.is_active ? '진행 중' : '종료됨'}
+                  <button onClick={() => handleToggleStatus(event.id, event.status ?? (event.is_active ? 'active' : 'hidden'))}
+                    className="text-xs px-3 py-1.5 rounded-full font-bold border"
+                    style={(event.status ?? (event.is_active ? 'active' : 'hidden')) === 'active'
+                      ? { background: '#e6f4ed', color: '#24493a', borderColor: '#b2d8c4' }
+                      : { background: '#fff3cd', color: '#7d5a00', borderColor: '#f2b866' }}>
+                    {(event.status ?? (event.is_active ? 'active' : 'hidden')) === 'active' ? '진행 중' : '진행 완료'}
                   </button>
                   <button onClick={() => openEdit(event)} className="text-xs px-3 py-1.5 rounded-xl font-bold border" style={{ borderColor: '#f2b866', color: '#183328', background: '#fff8ec' }}>수정</button>
                   <Link href={`/masilgom-manage/event/${event.id}`} className="text-xs px-3 py-1.5 rounded-xl font-bold border" style={{ borderColor: '#183328', color: '#183328' }}>관리 →</Link>
