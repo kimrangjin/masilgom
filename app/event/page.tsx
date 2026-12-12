@@ -77,15 +77,15 @@ export default async function EventListPage() {
             </div>
             <div className="divide-y" style={{ borderColor: '#f0ebe0' }}>
 
-              {/* ── 상단 고정 예시 이벤트: 마실곰 배터리 ── */}
+              {/* ── 상단 고정 예시 이벤트: 마실곰 에코백 ── */}
               <div className="flex items-center gap-4 md:gap-8 px-5 md:px-10 py-5 md:py-8" style={{ background: '#fffdf6' }}>
                 <div className="relative flex-shrink-0 rounded-xl md:rounded-2xl overflow-hidden"
                   style={{ width: 80, height: 80, minWidth: 80, background: '#fff8e1', border: '1.5px solid #f2b866' }}>
-                  <Image src="/images/masilgom-battery.webp" alt="마실곰 보조배터리" fill className="object-contain p-0.5" sizes="80px" />
+                  <Image src="/images/masilgom-ecobag.webp" alt="마실곰 에코백" fill className="object-contain p-0.5" sizes="80px" />
                 </div>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2 mb-1 flex-wrap">
-                    <p className="text-lg md:text-2xl font-bold" style={{ color: '#183328' }}>마실곰 꿀템 공구 구매 인증 이벤트</p>
+                    <p className="text-lg md:text-2xl font-bold" style={{ color: '#183328' }}>마실곰 에코백 공구 구매 인증 이벤트</p>
                     <span className="text-xs font-bold px-2.5 py-0.5 rounded-full" style={{ background: '#fff3cd', color: '#7d5a00', border: '1px solid #f2b866' }}>👀 미리보기</span>
                   </div>
                   <div className="flex items-center gap-1.5">
@@ -95,14 +95,13 @@ export default async function EventListPage() {
                     <p className="text-sm md:text-base font-bold" style={{ color: '#4d5f55' }}>네이버페이 3천원 &times; 10명</p>
                   </div>
                   <p className="text-xs md:text-sm mt-1" style={{ color: '#8a9e96' }}>
-                    구매 이벤트 참여방법
+                    💗 공구 구매 인증 이벤트 참여방법
                   </p>
                 </div>
                 <div className="flex flex-col md:flex-row items-end md:items-center gap-2 flex-shrink-0">
-                  <span className="hidden md:inline text-sm font-bold px-3 py-1.5 rounded-full" style={{ background: '#e8f5e9', color: '#2e7d32' }}>진행 완료</span>
                   <Link href="/event/masilgom-battery"
                     className="text-sm md:text-base font-bold px-5 md:px-8 py-3 md:py-4 rounded-xl"
-                    style={{ background: '#183328', color: '#f2b866' }}>참여하기 →</Link>
+                    style={{ background: '#183328', color: '#f2b866' }}>확인하기</Link>
                 </div>
               </div>
 
