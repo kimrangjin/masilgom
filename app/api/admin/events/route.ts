@@ -15,7 +15,7 @@ export async function GET() {
 
 export async function POST(req: NextRequest) {
   if (!isAdminAuthenticated()) return NextResponse.json({ error: '인증 필요' }, { status: 401 })
-  const { product_name, prize_description, prize_image_url, winner_count, prizes, start_date, end_date } = await req.json()
+  const { product_name, product_image_url, prize_description, prize_image_url, winner_count, prizes, start_date, end_date } = await req.json()
   if (!product_name?.trim()) return NextResponse.json({ error: '상품명을 입력해 주세요.' }, { status: 400 })
 
   // prizes 배열이 있으면 대표 경품/당첨자수는 첫 번째 항목으로
@@ -29,6 +29,7 @@ export async function POST(req: NextRequest) {
     .from('events')
     .insert({
       product_name: product_name.trim(),
+      product_image_url: product_image_url || null,
       prize_description: repPrize,
       prize_image_url: repImage,
       winner_count: repCount,
