@@ -6,6 +6,7 @@ import { createClient } from '@/lib/supabase/server'
 import EventEntryForm from '@/components/EventEntryForm'
 import EventStatsSection from '@/components/EventStatsSection'
 import EventParticipantsSection from '@/components/EventParticipantsSection'
+import EventWinnersSection from '@/components/EventWinnersSection'
 
 export const dynamic = 'force-dynamic'
 
@@ -142,6 +143,7 @@ export default async function EventDetailPage({ params }: Params) {
                     <p className="text-sm" style={{ color: '#4d5f55' }}>참여해 주신 분들 감사합니다. 아래에서 당첨 결과를 확인하세요.</p>
                   </div>
                 </div>
+                <EventWinnersSection eventId={ev.id} />
                 <EventParticipantsSection eventId={ev.id} />
               </div>
             ) : (
