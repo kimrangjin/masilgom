@@ -94,32 +94,37 @@ export default async function EventDetailPage({ params }: Params) {
         {/* ── 오른쪽: 참여 폼 ── */}
         <div className="lg:flex-1 flex flex-col" style={{ background: '#fff' }}>
 
-          {/* 모바일 전용: 상품 + 경품 요약 헤더 */}
+          {/* 모바일 전용: 상품 카드 */}
           <div className="lg:hidden" style={{ background: '#f9f7f2', borderBottom: '1px solid #eadcc2' }}>
-            <div className="flex items-center gap-4 p-5">
+            {/* 상품 이미지 */}
+            <div className="relative" style={{ height: 240, background: '#fff', borderBottom: '1px solid #eadcc2' }}>
               {ev.product_image_url ? (
-                <div className="relative flex-shrink-0 rounded-2xl overflow-hidden" style={{ width: 80, height: 80, background: '#fff', border: '1px solid #eadcc2' }}>
-                  <Image src={ev.product_image_url} alt={ev.product_name} fill className="object-contain p-2" sizes="80px" />
-                </div>
+                <Image src={ev.product_image_url} alt={ev.product_name} fill className="object-contain" style={{ padding: '5%' }} sizes="100vw" />
               ) : (
-                <div className="flex-shrink-0 rounded-2xl flex items-center justify-center text-3xl"
-                  style={{ width: 80, height: 80, background: '#fff', border: '1px solid #eadcc2' }}>&#128717;</div>
+                <div className="absolute inset-0 flex items-center justify-center text-6xl">&#128717;</div>
               )}
-              <div className="flex-1 min-w-0">
-                <p className="text-xs font-bold mb-0.5" style={{ color: '#8a9e96' }}>공구 상품</p>
-                <p className="text-lg font-bold truncate" style={{ color: '#183328' }}>{ev.product_name}</p>
-                <div className="flex items-center gap-2 mt-1.5">
-                  {ev.prize_image_url && (
-                    <div className="relative flex-shrink-0 rounded-lg overflow-hidden" style={{ width: 28, height: 28, background: '#fff' }}>
-                      <Image src={ev.prize_image_url} alt="경품" fill className="object-contain p-0.5" sizes="28px" />
-                    </div>
-                  )}
-                  <span className="text-sm font-bold" style={{ color: '#183328' }}>{ev.prize_description}</span>
-                  <span className="text-xs" style={{ color: '#f2b866', background: '#183328', borderRadius: 20, padding: '2px 8px' }}>{ev.winner_count}명 추첨</span>
+            </div>
+            {/* 이벤트 정보 */}
+            <div className="px-5 pt-4 pb-3">
+              <p className="text-xs font-bold mb-1" style={{ color: '#8a9e96' }}>공구 상품</p>
+              <p className="text-xl font-bold leading-snug mb-3" style={{ color: '#183328' }}>{ev.product_name}</p>
+              {/* 경품 카드 */}
+              <div className="flex items-center gap-3 rounded-2xl p-3 mb-3" style={{ background: '#183328' }}>
+                {ev.prize_image_url ? (
+                  <div className="relative flex-shrink-0 rounded-xl overflow-hidden" style={{ width: 48, height: 48, background: '#fff' }}>
+                    <Image src={ev.prize_image_url} alt={ev.prize_description} fill className="object-contain" sizes="48px" />
+                  </div>
+                ) : (
+                  <div className="flex-shrink-0 rounded-xl flex items-center justify-center text-2xl"
+                    style={{ width: 48, height: 48, background: 'rgba(255,255,255,0.1)' }}>&#127873;</div>
+                )}
+                <div>
+                  <p className="text-xs font-bold mb-0.5" style={{ color: '#8aad9d' }}>구매인증 시 추첨 지급</p>
+                  <p className="text-base font-bold text-white">{ev.prize_description}</p>
+                  <p className="text-xs font-bold" style={{ color: '#f2b866' }}>총 {ev.winner_count}명 추첨</p>
                 </div>
               </div>
-            </div>
-            <div className="px-5 pb-4">
+              {/* 참여 현황 */}
               <EventStatsSection eventId={ev.id} />
             </div>
           </div>
