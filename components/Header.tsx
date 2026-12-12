@@ -7,6 +7,7 @@ import { usePathname } from 'next/navigation'
 
 const NAV_LINKS = [
   { href: '/products', label: '공구 파트너 모집' },
+  { href: '/live',     label: '공구중인 상품' },
   { href: '/about',    label: '마실곰 소개' },
   { href: '/propose',  label: '브랜드·제조사 제안' },
 ]
@@ -105,6 +106,14 @@ export default function Header() {
                 {link.label}
               </Link>
             ))}
+            <Link
+              href="/live"
+              className="text-sm font-bold py-3 border-b"
+              style={{borderColor:'#f0ebe0', color:'#2a6645'}}
+              onClick={() => setMenuOpen(false)}
+            >
+              공구중인 상품
+            </Link>
             <Link
               href="/event"
               className="text-sm font-bold py-3 border-b"

@@ -60,6 +60,13 @@ export default async function Home() {
                 >
                   공구 파트너 모집
                 </a>
+                <a
+                  href="/live"
+                  className="flex items-center justify-center h-[48px] px-7 rounded-btn font-bold text-sm transition-opacity hover:opacity-90"
+                  style={{ background: '#c8e6d4', color: '#183328' }}
+                >
+                  공구중인 상품
+                </a>
                 <Link
                   href="/event"
                   className="flex items-center justify-center h-[48px] px-7 rounded-btn font-bold text-sm transition-opacity hover:opacity-90"

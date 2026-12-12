@@ -26,6 +26,13 @@ export default function HomeProductTabs({ influencerProducts }: Props) {
               </button>
             </div>
             <Link
+              href="/live"
+              className="px-4 py-2 rounded-lg text-sm font-bold whitespace-nowrap transition-opacity hover:opacity-80"
+              style={{background:'#c8e6d4', color:'#183328'}}
+            >
+              공구중인 상품
+            </Link>
+            <Link
               href="/event"
               className="px-4 py-2 rounded-lg text-sm font-bold whitespace-nowrap transition-opacity hover:opacity-80"
               style={{background:'#F6D5C8', color:'#8B3A2A'}}
