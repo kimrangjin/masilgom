@@ -5,8 +5,8 @@ import EventEntryForm from '@/components/EventEntryForm'
 import StaticPaginatedList from '@/components/StaticPaginatedList'
 
 export const metadata: Metadata = {
-  title: '마실곰 꿀템 공구 구매 인증 이벤트 (예시) | 마실곰',
-  description: '마실곰 공구 상품 구매 후 인증하면 네이버페이 3천원을 드려요! 참여 방법 미리보기.',
+  title: '마실곰 에코백 공구 구매 인증 이벤트 | 마실곰',
+  description: '마실곰 공구 상품 구매 후 인증하면 네이버페이 3천원을 드려요!',
 }
 
 const EXAMPLE_WINNERS = [
@@ -348,8 +348,8 @@ export default function MasilgomBatteryEventPage() {
             style={{ background: '#fff', border: '1.5px solid #eadcc2', boxShadow: '0 4px 24px rgba(24,51,40,0.07)' }}>
             <div className="relative" style={{ height: 400 }}>
               <Image
-                src="/images/masilgom-battery.webp"
-                alt="마실곰 보조배터리"
+                src="/images/masilgom-ecobag.webp"
+                alt="마실곰 에코백"
                 fill
                 className="object-contain"
                 style={{ padding: '4%' }}
@@ -357,11 +357,8 @@ export default function MasilgomBatteryEventPage() {
               />
             </div>
             <div className="px-6 py-4 border-t" style={{ borderColor: '#f0ebe0' }}>
-              <div className="flex items-center gap-2 mb-1">
-                <p className="text-xs font-bold" style={{ color: '#8a9e96' }}>공구 예시</p>
-                <span className="text-xs font-bold px-2 py-0.5 rounded-full" style={{ background: '#fff3cd', color: '#7d5a00', border: '1px solid #f2b866' }}>👀 미리보기</span>
-              </div>
-              <h1 className="text-3xl font-bold leading-snug" style={{ color: '#183328' }}>마실곰 꿀템 공구<br />구매 인증 이벤트</h1>
+              <p className="text-xs font-bold mb-1" style={{ color: '#8a9e96' }}>공구 상품</p>
+              <h1 className="text-3xl font-bold leading-snug" style={{ color: '#183328' }}>마실곰 에코백<br />구매 인증 이벤트</h1>
             </div>
           </div>
           <div className="flex-shrink-0 rounded-3xl p-5 flex items-center gap-4"
@@ -400,12 +397,12 @@ export default function MasilgomBatteryEventPage() {
           <div className="lg:hidden" style={{ background: '#f9f7f2', borderBottom: '1px solid #eadcc2' }}>
             {/* 상품 이미지 */}
             <div className="relative mx-auto" style={{ height: 240, background: '#fff', borderBottom: '1px solid #eadcc2' }}>
-              <Image src="/images/masilgom-battery.webp" alt="마실곰 보조배터리" fill className="object-contain" style={{ padding: '5%' }} sizes="100vw" />
+              <Image src="/images/masilgom-ecobag.webp" alt="마실곰 에코백" fill className="object-contain" style={{ padding: '5%' }} sizes="100vw" />
             </div>
             {/* 이벤트 정보 */}
             <div className="px-5 pt-4 pb-3">
-              <p className="text-xs font-bold mb-1" style={{ color: '#8a9e96' }}>공구 예시 👀 미리보기</p>
-              <p className="text-xl font-bold leading-snug mb-3" style={{ color: '#183328' }}>마실곰 꿀템 공구<br />구매 인증 이벤트</p>
+              <p className="text-xs font-bold mb-1" style={{ color: '#8a9e96' }}>공구 상품</p>
+              <p className="text-xl font-bold leading-snug mb-3" style={{ color: '#183328' }}>마실곰 에코백<br />구매 인증 이벤트</p>
               {/* 경품 카드 */}
               <div className="flex items-center gap-3 rounded-2xl p-3 mb-3"
                 style={{ background: '#183328' }}>
