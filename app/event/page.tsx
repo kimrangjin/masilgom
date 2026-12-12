@@ -88,12 +88,6 @@ export default async function EventListPage() {
                     <p className="text-base font-bold leading-snug" style={{ color: '#183328' }}>공구 구매 인증 이벤트 안내</p>
                     <span className="text-xs font-bold px-2 py-0.5 rounded-full flex-shrink-0" style={{ background: '#fff0d6', color: '#c47f00' }}>예시 이벤트</span>
                   </div>
-                  <div className="flex items-center gap-1.5">
-                    <div className="relative flex-shrink-0 rounded overflow-hidden" style={{ width: 20, height: 20 }}>
-                      <Image src="/images/naverpay-coupon.webp" alt="네이버페이" fill className="object-contain" sizes="20px" />
-                    </div>
-                    <p className="text-sm font-bold" style={{ color: '#4d5f55' }}>네이버페이 3천원 &times; 10명</p>
-                  </div>
                 </div>
                 <div className="flex-shrink-0">
                   <Link href="/event/masilgom-battery"
