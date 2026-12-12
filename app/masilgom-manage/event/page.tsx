@@ -213,11 +213,11 @@ export default function AdminEventsPage() {
 
       <div className="flex items-center justify-between mb-6 gap-4 flex-wrap">
         <div>
-          <h1 className="text-2xl font-bold" style={{ color: '#183328' }}>구매인증 이벤트 관리</h1>
-          <div className="flex gap-2 mt-2 flex-wrap">
-            <Link href="/masilgom-manage/dashboard" className="text-xs font-bold px-3 py-1 rounded-full" style={{ background: '#fff8ec', color: '#183328', border: '1px solid #eadcc2' }}>← 대시보드</Link>
-            <a href="/event" target="_blank" rel="noopener noreferrer" className="text-xs font-bold px-3 py-1 rounded-full" style={{ background: '#e6f4ed', color: '#183328', border: '1px solid #b2d8c4' }}>🎁 공개 이벤트 페이지 ↗</a>
+          <div className="flex gap-2 mb-3 flex-wrap">
+            <Link href="/masilgom-manage/dashboard" className="inline-flex items-center gap-1.5 text-sm font-bold px-4 py-2 rounded-xl" style={{ background: '#fff8ec', color: '#183328', border: '1px solid #eadcc2' }}>← 대시보드</Link>
+            <a href="/event" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-sm font-bold px-4 py-2 rounded-xl" style={{ background: '#e6f4ed', color: '#183328', border: '1px solid #b2d8c4' }}>🎁 공개 이벤트 페이지 ↗</a>
           </div>
+          <h1 className="text-2xl font-bold" style={{ color: '#183328' }}>구매인증 이벤트 관리</h1>
         </div>
         <button onClick={() => setShowCreate(!showCreate)} className="px-4 py-2 rounded-xl font-bold text-sm" style={{ background: '#183328', color: '#f2b866' }}>
           {showCreate ? '닫기' : '+ 이벤트 추가'}
