@@ -97,7 +97,7 @@ export default async function EventDetailPage({ params }: Params) {
               <p className="text-2xl font-bold text-white mb-0.5">{ev.prize_description}</p>
               <p className="text-sm font-bold" style={{ color: '#f2b866' }}>총 {ev.winner_count}명 추첨</p>
               {formatDateRange(ev.start_date, ev.end_date) && (
-                <p className="text-xs mt-1.5" style={{ color: '#8aad9d' }}>📅 응모기간 {formatDateRange(ev.start_date, ev.end_date)}</p>
+                <p className="text-sm font-bold mt-2" style={{ color: '#8aad9d' }}>📅 응모기간 {formatDateRange(ev.start_date, ev.end_date)}</p>
               )}
             </div>
           </div>
@@ -138,7 +138,7 @@ export default async function EventDetailPage({ params }: Params) {
                   <p className="text-base font-bold text-white">{ev.prize_description}</p>
                   <p className="text-xs font-bold" style={{ color: '#f2b866' }}>총 {ev.winner_count}명 추첨</p>
                   {formatDateRange(ev.start_date, ev.end_date) && (
-                    <p className="text-xs mt-1" style={{ color: '#8aad9d' }}>📅 {formatDateRange(ev.start_date, ev.end_date)}</p>
+                    <p className="text-xs font-bold mt-1" style={{ color: '#8aad9d' }}>📅 응모기간 {formatDateRange(ev.start_date, ev.end_date)}</p>
                   )}
                 </div>
               </div>
@@ -169,11 +169,11 @@ export default async function EventDetailPage({ params }: Params) {
                 <h2 className="text-xl md:text-2xl font-bold mb-1" style={{ color: '#183328' }}>지금 바로 참여하세요!</h2>
                 <p className="text-sm mb-2" style={{ color: '#4d5f55' }}>구매 후 아래 양식을 작성해 주세요.</p>
                 {formatDateRange(ev.start_date, ev.end_date) && (
-                  <div className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 mb-4"
-                    style={{ background: '#f0f9f4', border: '1px solid #b2d8c4' }}>
-                    <span className="text-xs">📅</span>
-                    <span className="text-xs font-bold" style={{ color: '#183328' }}>응모기간</span>
-                    <span className="text-xs" style={{ color: '#4d5f55' }}>{formatDateRange(ev.start_date, ev.end_date)}</span>
+                  <div className="inline-flex items-center gap-2 rounded-xl px-4 py-2 mb-4"
+                    style={{ background: '#f0f9f4', border: '1.5px solid #b2d8c4' }}>
+                    <span className="text-base">📅</span>
+                    <span className="text-sm font-extrabold" style={{ color: '#183328' }}>응모기간</span>
+                    <span className="text-sm font-bold" style={{ color: '#1a6640' }}>{formatDateRange(ev.start_date, ev.end_date)}</span>
                   </div>
                 )}
 

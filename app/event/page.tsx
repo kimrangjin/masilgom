@@ -128,7 +128,7 @@ export default async function EventListPage() {
                       <p className="text-sm md:text-base font-bold" style={{ color: '#4d5f55' }}>{ev.prize_description} &times; {ev.winner_count}명</p>
                     </div>
                     {formatDateRange(ev.start_date, ev.end_date) && (
-                      <p className="text-xs md:text-sm mt-1" style={{ color: '#8a9e96' }}>📅 {formatDateRange(ev.start_date, ev.end_date)}</p>
+                      <p className="text-sm md:text-base font-bold mt-1" style={{ color: '#4d5f55' }}>📅 {formatDateRange(ev.start_date, ev.end_date)}</p>
                     )}
                     <p className="text-xs md:text-sm mt-0.5" style={{ color: '#8a9e96' }}>&#128101; {ev.total_entries}명 참여 중</p>
                   </div>
