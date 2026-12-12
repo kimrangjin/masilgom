@@ -25,6 +25,9 @@ interface EventInfo {
   prize_description: string
   winner_count: number
   is_active: boolean
+  status: string
+  start_date: string | null
+  end_date: string | null
 }
 
 export default function AdminEventDetailPage() {
@@ -39,6 +42,8 @@ export default function AdminEventDetailPage() {
   const [payDesc, setPayDesc] = useState('')
   const [payModalEntry, setPayModalEntry] = useState<Entry | null>(null)
   const [msg, setMsg] = useState('')
+  const [endDate, setEndDate] = useState('')
+  const [isSavingDate, setIsSavingDate] = useState(false)
 
   const toast = (text: string) => { setMsg(text); setTimeout(() => setMsg(''), 3500) }
 
@@ -49,6 +54,7 @@ export default function AdminEventDetailPage() {
       if (res.status === 401) { router.push('/masilgom-manage'); return }
       const data = await res.json()
       setEventInfo(data.event ?? null)
+      if (data.event?.end_date) setEndDate(data.event.end_date.slice(0, 16))
       setEntries(Array.isArray(data.entries) ? data.entries : [])
     } finally { setIsLoading(false) }
   }, [eventId, router])
@@ -77,6 +83,19 @@ export default function AdminEventDetailPage() {
       toast(`✅ ${data.masked_name} · ${data.masked_phone ?? ''} 지급 완료 처리!`)
       setPayModalEntry(null); setPayDesc(''); fetchData()
     } else toast(`❌ ${data.error}`)
+  }
+
+  const handleSaveEndDate = async () => {
+    if (!endDate) return
+    setIsSavingDate(true)
+    try {
+      const res = await fetch(`/api/admin/events/${eventId}`, {
+        method: 'PATCH', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ end_date: new Date(endDate).toISOString() }),
+      })
+      if (res.ok) toast('✅ 응모 종료일 저장 완료!')
+      else toast('❌ 저장 실패')
+    } finally { setIsSavingDate(false) }
   }
 
   const handlePurge = async () => {
@@ -123,6 +142,71 @@ export default function AdminEventDetailPage() {
           </div>
         ))}
       </div>
+
+      {/* 응모기간 설정 */}
+      <div className="rounded-2xl px-6 py-5 mb-6" style={{ background: '#fff', border: '1px solid #eadcc2' }}>
+        <p className="font-bold text-sm mb-3" style={{ color: '#183328' }}>📅 응모기간 설정</p>
+        <div className="flex items-center gap-3 flex-wrap">
+          <div className="flex items-center gap-2">
+            <span className="text-xs font-bold" style={{ color: '#4d5f55' }}>종료일시</span>
+            <input
+              type="datetime-local"
+              value={endDate}
+              onChange={e => setEndDate(e.target.value)}
+              className="border rounded-xl px-3 py-2 text-sm outline-none"
+              style={{ borderColor: '#eadcc2', color: '#183328' }}
+            />
+          </div>
+          <button onClick={handleSaveEndDate} disabled={isSavingDate || !endDate}
+            className="px-4 py-2 rounded-xl font-bold text-sm disabled:opacity-40"
+            style={{ background: '#183328', color: '#f2b866' }}>
+            {isSavingDate ? '저장 중...' : '저장'}
+          </button>
+          <p className="text-xs" style={{ color: '#8a9e96' }}>종료일시가 지나면 자동으로 추첨+진행완료 처리됩니다. (중복 이름·번호 1명만 추첨)</p>
+        </div>
+        {eventInfo?.end_date && (
+          <p className="text-xs mt-2 font-bold" style={{ color: '#24493a' }}>
+            현재 설정: {new Date(eventInfo.end_date).toLocaleString('ko-KR')} 종료
+          </p>
+        )}
+      </div>
+
+      {/* 당첨자 명단 (쿠폰 발송용) */}
+      {entries.filter(e => e.is_winner && !e.pii_deleted).length > 0 && (
+        <div className="rounded-2xl overflow-hidden mb-6" style={{ border: '1px solid #b2dfc5' }}>
+          <div className="px-6 py-4 border-b" style={{ borderColor: '#b2dfc5', background: '#f0faf4' }}>
+            <h2 className="font-bold" style={{ color: '#183328' }}>🏆 당첨자 명단 (쿠폰 발송용) — {entries.filter(e => e.is_winner && !e.pii_deleted).length}명</h2>
+          </div>
+          <div className="overflow-x-auto bg-white">
+            <table className="w-full text-sm">
+              <thead style={{ background: '#f9f7f0' }}>
+                <tr>
+                  {['#', '이름', '휴대전화', '지급상태'].map(h => (
+                    <th key={h} className="text-left px-5 py-3 font-medium whitespace-nowrap" style={{ color: '#4d5f55' }}>{h}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {entries.filter(e => e.is_winner && !e.pii_deleted).map((entry, i) => (
+                  <tr key={entry.id} className="border-t" style={{ borderColor: '#f0faf4' }}>
+                    <td className="px-5 py-3 text-xs font-bold" style={{ color: '#b2bdb8' }}>{i + 1}</td>
+                    <td className="px-5 py-3 font-bold" style={{ color: '#183328' }}>{entry.name}</td>
+                    <td className="px-5 py-3 font-mono text-sm" style={{ color: '#183328' }}>{entry.phone}</td>
+                    <td className="px-5 py-3">
+                      {entry.prize_paid
+                        ? <span className="text-xs px-2.5 py-1 rounded-full font-bold" style={{ background: '#e6f4ed', color: '#24493a' }}>지급완료</span>
+                        : <button onClick={() => { setPayModalEntry(entry); setPayDesc(eventInfo?.prize_description ?? '') }}
+                            className="text-xs border px-3 py-1.5 rounded-xl font-bold"
+                            style={{ borderColor: '#24493a', color: '#24493a' }}>쿠폰 지급 처리</button>
+                      }
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
 
       <div className="rounded-2xl px-6 py-5 mb-6 flex items-center gap-4 flex-wrap" style={{ background: '#fff', border: '1px solid #eadcc2' }}>
         <span className="font-bold text-sm" style={{ color: '#183328' }}>🎲 랜덤 추첨</span>
