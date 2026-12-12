@@ -102,6 +102,13 @@ export default function AdminEventsPage() {
     setEvents(prev => prev.map(e => e.id === id ? { ...e, status: next } : e))
   }
 
+  const handleDelete = async (id: string, name: string) => {
+    if (!confirm(`"${name}" 이벤트를 삭제하시겠습니까?\n응모 데이터도 모두 삭제됩니다.`)) return
+    const res = await fetch(`/api/admin/events/${id}`, { method: 'DELETE' })
+    if (res.ok) { toast('삭제 완료!'); fetchEvents() }
+    else { const data = await res.json(); toast(data.error) }
+  }
+
   const openEdit = (event: EventItem) => {
     setEditingEvent(event)
     setEditForm({ product_name: event.product_name, prize_description: event.prize_description, winner_count: event.winner_count, product_image_url: event.product_image_url || '', prize_image_url: event.prize_image_url || '' })
@@ -284,6 +291,7 @@ export default function AdminEventsPage() {
                   </button>
                   <button onClick={() => openEdit(event)} className="text-xs px-3 py-1.5 rounded-xl font-bold border" style={{ borderColor: '#f2b866', color: '#183328', background: '#fff8ec' }}>수정</button>
                   <Link href={`/masilgom-manage/event/${event.id}`} className="text-xs px-3 py-1.5 rounded-xl font-bold border" style={{ borderColor: '#183328', color: '#183328' }}>관리 →</Link>
+                  <button onClick={() => handleDelete(event.id, event.product_name)} className="text-xs px-3 py-1.5 rounded-xl font-bold border" style={{ borderColor: '#fca5a5', color: '#ef4444', background: '#fff5f5' }}>삭제</button>
                 </div>
               </div>
             ))}
