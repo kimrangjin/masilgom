@@ -55,8 +55,8 @@ export default function AdminEventDetailPage() {
       if (res.status === 401) { router.push('/masilgom-manage'); return }
       const data = await res.json()
       setEventInfo(data.event ?? null)
-      if (data.event?.start_date) setStartDate(data.event.start_date.slice(0, 16))
-      if (data.event?.end_date) setEndDate(data.event.end_date.slice(0, 16))
+      if (data.event?.start_date) setStartDate(data.event.start_date.slice(0, 10))
+      if (data.event?.end_date) setEndDate(data.event.end_date.slice(0, 10))
       setEntries(Array.isArray(data.entries) ? data.entries : [])
     } finally { setIsLoading(false) }
   }, [eventId, router])
@@ -91,8 +91,8 @@ export default function AdminEventDetailPage() {
     setIsSavingDate(true)
     try {
       const body: Record<string, string | null> = {
-        start_date: startDate ? new Date(startDate).toISOString() : null,
-        end_date: endDate ? new Date(endDate).toISOString() : null,
+        start_date: startDate ? new Date(startDate + 'T00:00:00+09:00').toISOString() : null,
+        end_date: endDate ? new Date(endDate + 'T23:59:59+09:00').toISOString() : null,
       }
       const res = await fetch(`/api/admin/events/${eventId}`, {
         method: 'PATCH', headers: { 'Content-Type': 'application/json' },
@@ -155,7 +155,7 @@ export default function AdminEventDetailPage() {
           <div>
             <label className="block text-xs font-bold mb-1.5" style={{ color: '#4d5f55' }}>시작일시</label>
             <input
-              type="datetime-local"
+              type="date"
               value={startDate}
               onChange={e => setStartDate(e.target.value)}
               className="w-full border rounded-xl px-3 py-2 text-sm outline-none"
@@ -163,9 +163,9 @@ export default function AdminEventDetailPage() {
             />
           </div>
           <div>
-            <label className="block text-xs font-bold mb-1.5" style={{ color: '#4d5f55' }}>종료일시</label>
+            <label className="block text-xs font-bold mb-1.5" style={{ color: '#4d5f55' }}>종료일</label>
             <input
-              type="datetime-local"
+              type="date"
               value={endDate}
               onChange={e => setEndDate(e.target.value)}
               className="w-full border rounded-xl px-3 py-2 text-sm outline-none"

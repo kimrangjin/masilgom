@@ -95,8 +95,8 @@ export default function AdminEventsPage() {
       const body = {
         product_name: form.product_name,
         product_image_url: form.product_image_url,
-        start_date: form.start_date ? new Date(form.start_date).toISOString() : null,
-        end_date: form.end_date ? new Date(form.end_date).toISOString() : null,
+        start_date: form.start_date ? new Date(form.start_date + 'T00:00:00+09:00').toISOString() : null,
+        end_date: form.end_date ? new Date(form.end_date + 'T23:59:59+09:00').toISOString() : null,
         prizes: prizes.map(p => ({ description: p.description, count: Number(p.count), image_url: p.image_url || null })),
       }
       const res = await fetch('/api/admin/events', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
@@ -214,12 +214,12 @@ export default function AdminEventsPage() {
               <label className="block text-sm font-bold mb-1.5" style={{ color: '#183328' }}>📅 응모기간</label>
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <p className="text-xs mb-1" style={{ color: '#8a9e96' }}>시작일시</p>
-                  <input type="datetime-local" value={form.start_date} onChange={e => setForm(p => ({ ...p, start_date: e.target.value }))} className="w-full border rounded-xl px-3 py-2 text-sm outline-none" style={{ borderColor: '#eadcc2', color: '#183328' }} />
+                  <p className="text-xs mb-1" style={{ color: '#8a9e96' }}>시작일</p>
+                  <input type="date" value={form.start_date} onChange={e => setForm(p => ({ ...p, start_date: e.target.value }))} className="w-full border rounded-xl px-3 py-2 text-sm outline-none" style={{ borderColor: '#eadcc2', color: '#183328' }} />
                 </div>
                 <div>
-                  <p className="text-xs mb-1" style={{ color: '#8a9e96' }}>종료일시 (자동추첨)</p>
-                  <input type="datetime-local" value={form.end_date} onChange={e => setForm(p => ({ ...p, end_date: e.target.value }))} className="w-full border rounded-xl px-3 py-2 text-sm outline-none" style={{ borderColor: '#eadcc2', color: '#183328' }} />
+                  <p className="text-xs mb-1" style={{ color: '#8a9e96' }}>종료일 (자동추첨)</p>
+                  <input type="date" value={form.end_date} onChange={e => setForm(p => ({ ...p, end_date: e.target.value }))} className="w-full border rounded-xl px-3 py-2 text-sm outline-none" style={{ borderColor: '#eadcc2', color: '#183328' }} />
                 </div>
               </div>
             </div>
