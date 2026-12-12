@@ -396,23 +396,32 @@ export default function MasilgomBatteryEventPage() {
         {/* ── 오른쪽: 참여 폼 ── */}
         <div className="lg:flex-1 flex flex-col" style={{ background: '#fff' }}>
 
-          {/* 모바일 전용: 상품 + 경품 요약 헤더 */}
+          {/* 모바일 전용: 상품 카드 */}
           <div className="lg:hidden" style={{ background: '#f9f7f2', borderBottom: '1px solid #eadcc2' }}>
-            <div className="flex items-center gap-4 p-5">
-              <div className="relative flex-shrink-0 rounded-2xl overflow-hidden"
-                style={{ width: 80, height: 80, background: '#fff', border: '1px solid #eadcc2' }}>
-                <Image src="/images/masilgom-battery.webp" alt="마실곰 보조배터리" fill className="object-contain p-1" sizes="80px" />
-              </div>
-              <div className="flex-1 min-w-0">
-                <p className="text-xs font-bold mb-0.5" style={{ color: '#8a9e96' }}>공구 예시 👀 미리보기</p>
-                <p className="text-lg font-bold" style={{ color: '#183328' }}>마실곰 꿀템 공구 구매 인증 이벤트</p>
-                <div className="flex items-center gap-2 mt-1.5">
-                  <div className="relative flex-shrink-0 rounded-lg overflow-hidden" style={{ width: 24, height: 24 }}>
-                    <Image src="/images/naverpay-coupon.webp" alt="네이버페이" fill className="object-contain" sizes="24px" />
-                  </div>
-                  <span className="text-sm font-bold" style={{ color: '#183328' }}>네이버페이 3,000원</span>
-                  <span className="text-xs" style={{ color: '#f2b866', background: '#183328', borderRadius: 20, padding: '2px 8px' }}>10명 추첨</span>
+            {/* 상품 이미지 */}
+            <div className="relative mx-auto" style={{ height: 240, background: '#fff', borderBottom: '1px solid #eadcc2' }}>
+              <Image src="/images/masilgom-battery.webp" alt="마실곰 보조배터리" fill className="object-contain" style={{ padding: '5%' }} sizes="100vw" />
+            </div>
+            {/* 이벤트 정보 */}
+            <div className="px-5 pt-4 pb-3">
+              <p className="text-xs font-bold mb-1" style={{ color: '#8a9e96' }}>공구 예시 👀 미리보기</p>
+              <p className="text-xl font-bold leading-snug mb-3" style={{ color: '#183328' }}>마실곰 꿀템 공구<br />구매 인증 이벤트</p>
+              {/* 경품 카드 */}
+              <div className="flex items-center gap-3 rounded-2xl p-3 mb-3"
+                style={{ background: '#183328' }}>
+                <div className="relative flex-shrink-0 rounded-xl overflow-hidden" style={{ width: 48, height: 48, background: '#fff' }}>
+                  <Image src="/images/naverpay-coupon.webp" alt="네이버페이" fill className="object-contain" sizes="48px" />
                 </div>
+                <div>
+                  <p className="text-xs font-bold mb-0.5" style={{ color: '#8aad9d' }}>구매인증 시 추첨 지급</p>
+                  <p className="text-base font-bold text-white">네이버페이 3,000원</p>
+                  <p className="text-xs font-bold" style={{ color: '#f2b866' }}>총 10명 추첨</p>
+                </div>
+              </div>
+              {/* 참여 현황 */}
+              <div className="flex items-center gap-2 pb-1">
+                <span className="text-base">👥</span>
+                <span className="text-sm font-bold" style={{ color: '#183328' }}>300명 참여 중</span>
               </div>
             </div>
           </div>
