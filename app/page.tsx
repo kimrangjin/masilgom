@@ -63,7 +63,7 @@ export default async function Home() {
                 <a
                   href="/live"
                   className="flex items-center justify-center h-[48px] px-7 rounded-btn font-bold text-sm transition-opacity hover:opacity-90"
-                  style={{ background: '#c8e6d4', color: '#183328' }}
+                  style={{ background: '#bae6fd', color: '#0c4a6e' }}
                 >
                   공구중인 상품
                 </a>

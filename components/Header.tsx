@@ -109,7 +109,7 @@ export default function Header() {
             <Link
               href="/live"
               className="text-sm font-bold py-3 border-b"
-              style={{borderColor:'#f0ebe0', color:'#2a6645'}}
+              style={{borderColor:'#f0ebe0', color:'#0369a1'}}
               onClick={() => setMenuOpen(false)}
             >
               공구중인 상품

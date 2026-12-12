@@ -28,7 +28,7 @@ export default function HomeProductTabs({ influencerProducts }: Props) {
             <Link
               href="/live"
               className="px-4 py-2 rounded-lg text-sm font-bold whitespace-nowrap transition-opacity hover:opacity-80"
-              style={{background:'#c8e6d4', color:'#183328'}}
+              style={{background:'#bae6fd', color:'#0c4a6e'}}
             >
               공구중인 상품
             </Link>
