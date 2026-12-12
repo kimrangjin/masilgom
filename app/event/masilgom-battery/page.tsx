@@ -342,18 +342,18 @@ export default function MasilgomBatteryEventPage() {
       <div className="flex flex-col lg:flex-row flex-1">
 
         {/* ── 왼쪽: 상품 + 경품 (데스크톱) ── */}
-        <div className="hidden lg:flex lg:flex-1 flex-col p-14 gap-5 border-r"
+        <div className="hidden lg:flex lg:w-96 flex-col p-10 gap-5 border-r sticky top-0 self-start"
           style={{ background: '#f9f7f2', borderColor: '#eadcc2' }}>
-          <div className="flex-1 rounded-3xl flex flex-col overflow-hidden"
+          <div className="rounded-3xl flex flex-col overflow-hidden"
             style={{ background: '#fff', border: '1.5px solid #eadcc2', boxShadow: '0 4px 24px rgba(24,51,40,0.07)' }}>
-            <div className="flex-1 relative" style={{ minHeight: 280 }}>
+            <div className="relative" style={{ height: 320 }}>
               <Image
                 src="/images/masilgom-battery.webp"
                 alt="마실곰 보조배터리"
                 fill
                 className="object-contain"
-                style={{ padding: '8%' }}
-                sizes="600px"
+                style={{ padding: '4%' }}
+                sizes="400px"
               />
             </div>
             <div className="px-6 py-4 border-t" style={{ borderColor: '#f0ebe0' }}>
