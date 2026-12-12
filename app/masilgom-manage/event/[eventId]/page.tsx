@@ -115,6 +115,25 @@ export default function AdminEventDetailPage() {
   const winners = entries.filter(e => e.is_winner).length
   const paid = entries.filter(e => e.prize_paid).length
 
+  const downloadExcel = () => {
+    const header = ['신청일시', '인스타계정명', '주문번호', '당첨여부', '지급완료']
+    const rows = entries.map(e => [
+      new Date(e.created_at).toLocaleString('ko-KR'),
+      e.pii_deleted ? '(파기됨)' : (e.name ?? ''),
+      e.pii_deleted ? '-' : (e.order_number ?? ''),
+      e.is_winner ? '당첨' : '-',
+      e.prize_paid ? '완료' : '-',
+    ])
+    const csv = [header, ...rows].map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n')
+    const blob = new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8;' })
+    const url = URL.createObjectURL(blob)
+    const a = document.createElement('a')
+    a.href = url
+    a.download = `응모목록_${eventInfo?.product_name ?? eventId}_${new Date().toLocaleDateString('ko-KR').replace(/\./g, '').replace(/ /g, '')}.csv`
+    a.click()
+    URL.revokeObjectURL(url)
+  }
+
   return (
     <div className="max-w-6xl mx-auto px-4 py-8">
       <div className="flex items-start justify-between mb-6 gap-4 flex-wrap">
@@ -236,8 +255,16 @@ export default function AdminEventDetailPage() {
       </div>
 
       <div className="bg-white rounded-2xl overflow-hidden" style={{ border: '1px solid #eadcc2' }}>
-        <div className="px-6 py-4 border-b" style={{ borderColor: '#eadcc2' }}>
+        <div className="px-6 py-4 border-b flex items-center justify-between gap-3" style={{ borderColor: '#eadcc2' }}>
           <h2 className="font-bold" style={{ color: '#183328' }}>응모 목록 ({total}건)</h2>
+          <button
+            onClick={downloadExcel}
+            disabled={entries.length === 0}
+            className="flex items-center gap-1.5 text-xs font-bold px-4 py-2 rounded-xl disabled:opacity-40"
+            style={{ background: '#217346', color: '#fff' }}
+          >
+            📥 엑셀 다운로드
+          </button>
         </div>
         {isLoading ? (
           <div className="text-center py-12" style={{ color: '#8a9e96' }}>불러오는 중...</div>
