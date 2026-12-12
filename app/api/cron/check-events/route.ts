@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 import { createAdminClient } from '@/lib/supabase/admin'
+import { filterByCooldown } from '@/lib/winner-cooldown'
 
 export const dynamic = 'force-dynamic'
 
@@ -44,18 +45,21 @@ export async function GET(req: Request) {
 
     // 이름+휴대번호 기준 중복 제거
     const seen = new Set<string>()
-    const unique: { id: string }[] = []
+    const unique: { id: string; name: string | null }[] = []
     for (const e of allEntries) {
       const key = `${(e.name ?? '').trim()}|${(e.phone ?? '').trim()}`
-      if (!seen.has(key)) { seen.add(key); unique.push({ id: e.id }) }
+      if (!seen.has(key)) { seen.add(key); unique.push({ id: e.id, name: e.name }) }
     }
+
+    // 3개월 쿨다운 필터 적용
+    const { pool: cooldownPool } = await filterByCooldown(supabase, unique, event.winner_count)
 
     // 경품 종류별 순서대로 추첨
     const prizes: Array<{ description: string; image_url?: string; count: number }> = event.prizes ?? []
     let totalWinners = 0
 
     if (prizes.length > 0) {
-      let pool = [...unique].sort(() => Math.random() - 0.5)
+      let pool = [...cooldownPool].sort(() => Math.random() - 0.5)
       for (const prize of prizes) {
         const batch = pool.slice(0, prize.count)
         if (batch.length === 0) break
@@ -67,7 +71,7 @@ export async function GET(req: Request) {
       }
     } else {
       // prizes 없으면 기존 방식 (winner_count 사용)
-      const shuffled = unique.sort(() => Math.random() - 0.5)
+      const shuffled = [...cooldownPool].sort(() => Math.random() - 0.5)
       const winnerIds = shuffled.slice(0, event.winner_count).map(u => u.id)
       await supabase.from('event_entries').update({ is_winner: true }).in('id', winnerIds)
       totalWinners = winnerIds.length
