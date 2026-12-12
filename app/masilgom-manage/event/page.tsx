@@ -19,12 +19,14 @@ interface EventItem {
 
 type UploadTarget = 'create_product' | 'create_prize' | 'edit_product' | 'edit_prize'
 
+
 export default function AdminEventsPage() {
   const router = useRouter()
   const createProductRef = useRef<HTMLInputElement>(null)
   const createPrizeRef = useRef<HTMLInputElement>(null)
   const editProductRef = useRef<HTMLInputElement>(null)
   const editPrizeRef = useRef<HTMLInputElement>(null)
+  const currentPrizeIdxRef = useRef<number>(0)
 
   const [events, setEvents] = useState<EventItem[]>([])
   const [isLoading, setIsLoading] = useState(true)
@@ -35,9 +37,10 @@ export default function AdminEventsPage() {
   const [isSaving, setIsSaving] = useState(false)
   const [editingEvent, setEditingEvent] = useState<EventItem | null>(null)
 
-  const [form, setForm] = useState({ product_name: '', prize_description: '', winner_count: 1, product_image_url: '', prize_image_url: '' })
+  interface PrizeTier { description: string; count: number; image_url: string; preview: string }
+  const [form, setForm] = useState({ product_name: '', product_image_url: '', start_date: '', end_date: '' })
+  const [prizes, setPrizes] = useState<PrizeTier[]>([{ description: '', count: 1, image_url: '', preview: '' }])
   const [createProductPreview, setCreateProductPreview] = useState('')
-  const [createPrizePreview, setCreatePrizePreview] = useState('')
 
   const [editForm, setEditForm] = useState({ product_name: '', prize_description: '', winner_count: 1, product_image_url: '', prize_image_url: '' })
   const [editProductPreview, setEditProductPreview] = useState('')
@@ -67,7 +70,10 @@ export default function AdminEventsPage() {
       if (!res.ok) { toast(data.error); return }
       const url: string = data.url
       if (target === 'create_product') { setForm(p => ({ ...p, product_image_url: url })); setCreateProductPreview(url) }
-      if (target === 'create_prize') { setForm(p => ({ ...p, prize_image_url: url })); setCreatePrizePreview(url) }
+      if (target === 'create_prize') {
+        const idx = currentPrizeIdxRef.current
+        setPrizes(prev => prev.map((p, i) => i === idx ? { ...p, image_url: url, preview: url } : p))
+      }
       if (target === 'edit_product') { setEditForm(p => ({ ...p, product_image_url: url })); setEditProductPreview(url) }
       if (target === 'edit_prize') { setEditForm(p => ({ ...p, prize_image_url: url })); setEditPrizePreview(url) }
       toast('이미지 업로드 완료!')
@@ -82,15 +88,24 @@ export default function AdminEventsPage() {
 
   const handleCreate = async (e: React.FormEvent) => {
     e.preventDefault()
-    if (!form.product_name.trim() || !form.prize_description.trim()) return
+    if (!form.product_name.trim()) return
+    if (prizes.some(p => !p.description.trim())) { toast('경품 내역을 모두 입력해 주세요.'); return }
     setIsCreating(true)
     try {
-      const res = await fetch('/api/admin/events', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(form) })
+      const body = {
+        product_name: form.product_name,
+        product_image_url: form.product_image_url,
+        start_date: form.start_date ? new Date(form.start_date).toISOString() : null,
+        end_date: form.end_date ? new Date(form.end_date).toISOString() : null,
+        prizes: prizes.map(p => ({ description: p.description, count: Number(p.count), image_url: p.image_url || null })),
+      }
+      const res = await fetch('/api/admin/events', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
       const data = await res.json()
       if (res.ok) {
         toast('이벤트 생성 완료!')
-        setForm({ product_name: '', prize_description: '', winner_count: 1, product_image_url: '', prize_image_url: '' })
-        setCreateProductPreview(''); setCreatePrizePreview('')
+        setForm({ product_name: '', product_image_url: '', start_date: '', end_date: '' })
+        setPrizes([{ description: '', count: 1, image_url: '', preview: '' }])
+        setCreateProductPreview('')
         setShowCreate(false); fetchEvents()
       } else { toast(data.error) }
     } finally { setIsCreating(false) }
@@ -153,7 +168,7 @@ export default function AdminEventsPage() {
         {preview && (
           <button type="button" onClick={() => {
             if (target === 'create_product') { setCreateProductPreview(''); setForm(p => ({ ...p, product_image_url: '' })) }
-            if (target === 'create_prize') { setCreatePrizePreview(''); setForm(p => ({ ...p, prize_image_url: '' })) }
+            if (target === 'create_prize') { /* prize images managed in prizes state */ }
             if (target === 'edit_product') { setEditProductPreview(''); setEditForm(p => ({ ...p, product_image_url: '' })) }
             if (target === 'edit_prize') { setEditPrizePreview(''); setEditForm(p => ({ ...p, prize_image_url: '' })) }
           }} className="mt-1 text-xs" style={{ color: '#8a9e96' }}>✕ 제거</button>
@@ -188,26 +203,64 @@ export default function AdminEventsPage() {
         <form onSubmit={handleCreate} className="rounded-2xl p-6 mb-6" style={{ background: '#fff', border: '2px solid #f2b866' }}>
           <h2 className="font-bold text-lg mb-4" style={{ color: '#183328' }}>새 이벤트 만들기</h2>
           <div className="grid gap-4">
-            <div>
-              <label className="block text-sm font-bold mb-1.5" style={{ color: '#183328' }}>상품명 *</label>
-              <input value={form.product_name} onChange={e => setForm(p => ({ ...p, product_name: e.target.value }))} placeholder="예: 다지기, 올리브유, 가습기" className="w-full border rounded-xl px-4 py-3 text-sm outline-none" style={{ borderColor: '#eadcc2', color: '#183328' }} required />
-            </div>
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label className="block text-sm font-bold mb-1.5" style={{ color: '#183328' }}>경품 내역 *</label>
-                <input value={form.prize_description} onChange={e => setForm(p => ({ ...p, prize_description: e.target.value }))} placeholder="예: 네이버페이 5,000원" className="w-full border rounded-xl px-4 py-3 text-sm outline-none" style={{ borderColor: '#eadcc2', color: '#183328' }} required />
+                <label className="block text-sm font-bold mb-1.5" style={{ color: '#183328' }}>상품명 *</label>
+                <input value={form.product_name} onChange={e => setForm(p => ({ ...p, product_name: e.target.value }))} placeholder="예: 다지기, 올리브유, 가습기" className="w-full border rounded-xl px-4 py-3 text-sm outline-none" style={{ borderColor: '#eadcc2', color: '#183328' }} required />
               </div>
-              <div>
-                <label className="block text-sm font-bold mb-1.5" style={{ color: '#183328' }}>당첨자 수 *</label>
-                <input type="number" min={1} max={100} value={form.winner_count} onChange={e => setForm(p => ({ ...p, winner_count: Number(e.target.value) }))} className="w-full border rounded-xl px-4 py-3 text-sm outline-none" style={{ borderColor: '#eadcc2', color: '#183328' }} required />
-              </div>
-            </div>
-            <div className="grid grid-cols-2 gap-4">
               <ImageUploadBox preview={createProductPreview} target="create_product" label="상품 이미지 (선택)" hint="공구 상품 사진" />
-              <ImageUploadBox preview={createPrizePreview} target="create_prize" label="경품 이미지 (선택)" hint="네이버페이, 상품권 등" />
+            </div>
+            <div>
+              <label className="block text-sm font-bold mb-1.5" style={{ color: '#183328' }}>📅 응모기간</label>
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <p className="text-xs mb-1" style={{ color: '#8a9e96' }}>시작일시</p>
+                  <input type="datetime-local" value={form.start_date} onChange={e => setForm(p => ({ ...p, start_date: e.target.value }))} className="w-full border rounded-xl px-3 py-2 text-sm outline-none" style={{ borderColor: '#eadcc2', color: '#183328' }} />
+                </div>
+                <div>
+                  <p className="text-xs mb-1" style={{ color: '#8a9e96' }}>종료일시 (자동추첨)</p>
+                  <input type="datetime-local" value={form.end_date} onChange={e => setForm(p => ({ ...p, end_date: e.target.value }))} className="w-full border rounded-xl px-3 py-2 text-sm outline-none" style={{ borderColor: '#eadcc2', color: '#183328' }} />
+                </div>
+              </div>
+            </div>
+            <div>
+              <div className="flex items-center justify-between mb-2">
+                <label className="text-sm font-bold" style={{ color: '#183328' }}>🎁 경품 종류 *</label>
+                <button type="button" onClick={() => setPrizes(p => [...p, { description: '', count: 1, image_url: '', preview: '' }])}
+                  className="text-xs font-bold px-3 py-1 rounded-full" style={{ background: '#e6f4ed', color: '#183328' }}>+ 경품 추가</button>
+              </div>
+              <div className="flex flex-col gap-3">
+                {prizes.map((prize, idx) => (
+                  <div key={idx} className="rounded-xl p-3 flex gap-3 items-start" style={{ background: '#f9f7f0', border: '1px solid #eadcc2' }}>
+                    <div className="flex-1 grid grid-cols-2 gap-2">
+                      <div>
+                        <p className="text-xs font-bold mb-1" style={{ color: '#4d5f55' }}>{idx + 1}등 경품 내역 *</p>
+                        <input value={prize.description} onChange={e => setPrizes(p => p.map((x, i) => i === idx ? { ...x, description: e.target.value } : x))}
+                          placeholder="예: 네이버페이 5,000원" className="w-full border rounded-lg px-3 py-2 text-sm outline-none" style={{ borderColor: '#eadcc2', color: '#183328' }} />
+                      </div>
+                      <div>
+                        <p className="text-xs font-bold mb-1" style={{ color: '#4d5f55' }}>당첨자 수 *</p>
+                        <input type="number" min={1} max={100} value={prize.count} onChange={e => setPrizes(p => p.map((x, i) => i === idx ? { ...x, count: Number(e.target.value) } : x))}
+                          className="w-full border rounded-lg px-3 py-2 text-sm outline-none" style={{ borderColor: '#eadcc2', color: '#183328' }} />
+                      </div>
+                    </div>
+                    <div className="flex flex-col items-center gap-1">
+                      <button type="button" onClick={() => { currentPrizeIdxRef.current = idx; createPrizeRef.current?.click() }}
+                        className="text-xs px-2 py-1 rounded-lg border whitespace-nowrap" style={{ borderColor: '#eadcc2', color: '#4d5f55', background: '#fff' }}>
+                        {prize.preview ? '이미지변경' : '이미지업로드'}
+                      </button>
+                      {prize.preview && <img src={prize.preview} alt="경품" className="w-10 h-10 object-contain rounded" />}
+                    </div>
+                    {prizes.length > 1 && (
+                      <button type="button" onClick={() => setPrizes(p => p.filter((_, i) => i !== idx))}
+                        className="text-xs font-bold flex-shrink-0" style={{ color: '#ef4444' }}>✕</button>
+                    )}
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
-          <button type="submit" disabled={isCreating || !form.product_name || !form.prize_description} className="mt-5 w-full py-3 rounded-xl font-bold text-sm disabled:opacity-40" style={{ background: '#183328', color: '#f2b866' }}>
+          <button type="submit" disabled={isCreating || !form.product_name} className="mt-5 w-full py-3 rounded-xl font-bold text-sm disabled:opacity-40" style={{ background: '#183328', color: '#f2b866' }}>
             {isCreating ? '생성 중...' : '이벤트 생성하기'}
           </button>
         </form>

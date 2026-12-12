@@ -16,7 +16,7 @@ export async function GET(req: Request) {
   // 기간 종료된 active 이벤트 조회
   const { data: expired, error } = await supabase
     .from('events')
-    .select('id, winner_count')
+    .select('id, winner_count, prizes')
     .eq('status', 'active')
     .not('end_date', 'is', null)
     .lt('end_date', now)
@@ -37,29 +37,44 @@ export async function GET(req: Request) {
       .order('created_at', { ascending: true })
 
     if (!allEntries?.length) {
-      // 응모자 없어도 진행완료로 변경
       await supabase.from('events').update({ status: 'completed' }).eq('id', event.id)
       results.push({ id: event.id, winners: 0 })
       continue
     }
 
-    // 이름+휴대번호 기준 중복 제거 (먼저 응모한 건 유지)
+    // 이름+휴대번호 기준 중복 제거
     const seen = new Set<string>()
-    const unique: string[] = []
+    const unique: { id: string }[] = []
     for (const e of allEntries) {
       const key = `${(e.name ?? '').trim()}|${(e.phone ?? '').trim()}`
-      if (!seen.has(key)) { seen.add(key); unique.push(e.id) }
+      if (!seen.has(key)) { seen.add(key); unique.push({ id: e.id }) }
     }
 
-    // 랜덤 추첨
-    const shuffled = unique.sort(() => Math.random() - 0.5)
-    const winnerIds = shuffled.slice(0, event.winner_count)
+    // 경품 종류별 순서대로 추첨
+    const prizes: Array<{ description: string; image_url?: string; count: number }> = event.prizes ?? []
+    let totalWinners = 0
 
-    // 당첨 처리 + 진행완료
-    await supabase.from('event_entries').update({ is_winner: true }).in('id', winnerIds)
+    if (prizes.length > 0) {
+      let pool = [...unique].sort(() => Math.random() - 0.5)
+      for (const prize of prizes) {
+        const batch = pool.slice(0, prize.count)
+        if (batch.length === 0) break
+        await supabase.from('event_entries')
+          .update({ is_winner: true, prize_description: prize.description })
+          .in('id', batch.map(b => b.id))
+        pool = pool.slice(batch.length)
+        totalWinners += batch.length
+      }
+    } else {
+      // prizes 없으면 기존 방식 (winner_count 사용)
+      const shuffled = unique.sort(() => Math.random() - 0.5)
+      const winnerIds = shuffled.slice(0, event.winner_count).map(u => u.id)
+      await supabase.from('event_entries').update({ is_winner: true }).in('id', winnerIds)
+      totalWinners = winnerIds.length
+    }
+
     await supabase.from('events').update({ status: 'completed' }).eq('id', event.id)
-
-    results.push({ id: event.id, winners: winnerIds.length })
+    results.push({ id: event.id, winners: totalWinners })
   }
 
   return NextResponse.json({ ok: true, processed: results.length, results })
