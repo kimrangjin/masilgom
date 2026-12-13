@@ -30,6 +30,7 @@ function GroupBuyCard({ product }: { product: Product }) {
   const discount = calcDiscount(product.store_price, product.group_price)
   const dateRange = formatDateRange(product.start_date, product.end_date)
   const isUpcoming = product.status === 'upcoming'
+  const [showModal, setShowModal] = useState(false)
 
   return (
     <div className="bg-white rounded-card shadow-card hover:shadow-card-hover transition-shadow overflow-hidden flex flex-col">
@@ -57,12 +58,14 @@ function GroupBuyCard({ product }: { product: Product }) {
         )}
         <div className="absolute top-3 right-3">
           {isUpcoming ? (
-            <span className="text-xs font-bold px-2.5 py-1 rounded-full text-white" style={{ background: '#e8a33d' }}>
-              🔜 곧 공구 예정
+            <span className="text-xs font-semibold px-2.5 py-1 rounded-full"
+              style={{ background: 'rgba(255,255,255,0.92)', color: '#b45309', border: '1px solid #fcd34d', backdropFilter: 'blur(4px)' }}>
+              곧 공구 예정
             </span>
           ) : (
-            <span className="text-xs font-bold px-2.5 py-1 rounded-full text-white" style={{ background: '#24a850' }}>
-              🛒 공구 진행 중
+            <span className="text-xs font-semibold px-2.5 py-1 rounded-full"
+              style={{ background: 'rgba(255,255,255,0.92)', color: '#15803d', border: '1px solid #86efac', backdropFilter: 'blur(4px)' }}>
+              ● 공구 진행 중
             </span>
           )}
         </div>
@@ -104,38 +107,88 @@ function GroupBuyCard({ product }: { product: Product }) {
         </div>
 
         <div className="mt-auto flex flex-col gap-2">
-          {!isUpcoming && product.reels_url && (
+          {product.reels_url && (
             <a
               href={product.reels_url}
               target="_blank"
               rel="noopener noreferrer"
-              className="block text-center text-sm font-bold py-2.5 rounded-btn text-white transition-opacity hover:opacity-90"
-              style={{ background: 'linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%)' }}
+              className="flex items-center justify-center gap-1.5 text-sm font-bold py-2.5 rounded-btn transition-opacity hover:opacity-90"
+              style={{ background: '#fff0f3', color: '#be185d', border: '1.5px solid #fbcfe8' }}
             >
-              공구 릴스 보기
+              ❤️ 공구 릴스 보기
             </a>
           )}
-          {product.slug ? (
-            <Link
-              href={`/products/${product.slug}`}
-              className="block text-center text-sm font-bold py-2.5 rounded-btn text-white transition-opacity hover:opacity-90"
-              style={{ background: '#183328' }}
-            >
-              {isUpcoming ? '공구 예정 상세보기' : '지금 결제하기 →'}
-            </Link>
-          ) : product.payment_url ? (
-            <a
-              href={product.payment_url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="block text-center text-sm font-bold py-2.5 rounded-btn text-white transition-opacity hover:opacity-90"
-              style={{ background: '#183328' }}
-            >
-              {isUpcoming ? '공구 예정 알림 신청' : '지금 결제하기 →'}
-            </a>
-          ) : null}
+          {product.payment_url && (
+            isUpcoming ? (
+              <button
+                onClick={() => setShowModal(true)}
+                className="flex items-center justify-center gap-2 text-sm font-bold py-3 rounded-btn text-white w-full transition-all hover:brightness-110"
+                style={{ background: 'linear-gradient(135deg, #6b7280 0%, #9ca3af 100%)', letterSpacing: '0.02em', boxShadow: '0 2px 8px rgba(0,0,0,0.12)' }}
+              >
+                구매 예정
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                  <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+                </svg>
+              </button>
+            ) : (
+              <a
+                href={product.payment_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center gap-2 text-sm font-bold py-3 rounded-btn text-white transition-all hover:brightness-110"
+                style={{ background: 'linear-gradient(135deg, #183328 0%, #24593c 100%)', letterSpacing: '0.02em', boxShadow: '0 2px 8px rgba(24,51,40,0.25)' }}
+              >
+                지금 구매하기
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                  <polyline points="9 18 15 12 9 6"/>
+                </svg>
+              </a>
+            )
+          )}
         </div>
       </div>
+
+      {/* 공구 예정 안내 모달 */}
+      {showModal && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4"
+          style={{ background: 'rgba(0,0,0,0.5)' }}
+          onClick={() => setShowModal(false)}
+        >
+          <div
+            className="bg-white rounded-2xl p-7 max-w-sm w-full shadow-xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="text-center mb-5">
+              <div className="text-4xl mb-3">🗓️</div>
+              <h3 className="text-lg font-bold mb-2" style={{ color: '#183328' }}>아직 공구 오픈 전이에요!</h3>
+              <p className="text-sm leading-relaxed" style={{ color: '#4d5f55' }}>
+                {dateRange
+                  ? <>공구 기간 <strong style={{ color: '#183328' }}>{dateRange}</strong> 에<br />구매하실 수 있습니다.</>
+                  : '공구 오픈 일정을 기다려 주세요!'}
+              </p>
+            </div>
+            {product.reels_url && (
+              <a
+                href={product.reels_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center gap-1.5 w-full text-sm font-bold py-2.5 rounded-btn mb-2 transition-opacity hover:opacity-90"
+                style={{ background: '#fff0f3', color: '#be185d', border: '1.5px solid #fbcfe8' }}
+              >
+                ❤️ 공구 릴스 미리보기
+              </a>
+            )}
+            <button
+              onClick={() => setShowModal(false)}
+              className="w-full text-sm font-bold py-2.5 rounded-btn transition-opacity hover:opacity-80"
+              style={{ background: '#f3ede2', color: '#4d5f55' }}
+            >
+              닫기
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   )
 }
