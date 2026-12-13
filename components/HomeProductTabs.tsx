@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { Product } from '@/lib/types'
@@ -144,8 +144,16 @@ export default function HomeProductTabs({ activeGroupBuys, influencerProducts }:
   const hasGroupBuys = activeGroupBuys.length > 0
   const [tab, setTab] = useState<'partner' | 'groupbuy'>('partner')
 
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search)
+    if (params.get('tab') === 'groupbuy') {
+      setTab('groupbuy')
+      window.scrollTo({ top: document.getElementById('product-tabs')?.offsetTop ?? 0, behavior: 'smooth' })
+    }
+  }, [])
+
   return (
-    <section className="py-8 bg-white">
+    <section id="product-tabs" className="py-8 bg-white">
       <div className="container-main">
         <div className="flex flex-wrap items-center justify-between gap-3 mb-8">
           <div className="flex items-center gap-2 flex-wrap">
@@ -173,7 +181,7 @@ export default function HomeProductTabs({ activeGroupBuys, influencerProducts }:
             </div>
             {!hasGroupBuys && (
               <Link
-                href="/live"
+                href="/?tab=groupbuy"
                 className="px-4 py-2 rounded-lg text-sm font-bold whitespace-nowrap transition-opacity hover:opacity-80"
                 style={{ background: '#bae6fd', color: '#0c4a6e' }}
               >

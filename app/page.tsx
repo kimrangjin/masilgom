@@ -61,7 +61,7 @@ export default async function Home() {
                   공구 파트너 모집
                 </a>
                 <a
-                  href="/live"
+                  href="/?tab=groupbuy"
                   className="flex items-center justify-center h-[48px] px-7 rounded-btn font-bold text-sm transition-opacity hover:opacity-90"
                   style={{ background: '#bae6fd', color: '#0c4a6e' }}
                 >
