@@ -19,21 +19,21 @@ export default function HomeProductTabs({ influencerProducts }: Props) {
           <div className="flex items-center gap-2 flex-wrap">
             <div className="flex gap-1 p-1 rounded-xl" style={{ background: '#f3ede2' }}>
               <span className="px-4 py-2 rounded-lg text-sm font-bold whitespace-nowrap"
-                style={{ background: '#f2b866', color: '#183328' }}>
+                style={{ background: '#CCE1F2', color: '#1C334E' }}>
                 공구 파트너 모집
               </span>
             </div>
             <Link
               href="/groupbuy"
               className="px-4 py-2 rounded-lg text-sm font-bold whitespace-nowrap transition-opacity hover:opacity-80"
-              style={{ background: '#B9C99B', color: '#2d3a1e' }}
+              style={{ background: '#F5A623', color: '#2D1905' }}
             >
-              공구중인 상품
+              공구 꿀템 보기 🍯
             </Link>
             <Link
               href="/event"
               className="px-4 py-2 rounded-lg text-sm font-bold whitespace-nowrap transition-opacity hover:opacity-80"
-              style={{ background: '#F6D5C8', color: '#8B3A2A' }}
+              style={{ background: '#F5D2C8', color: '#4A1B16' }}
             >
               공구 참여 혜택 ❤️
             </Link>

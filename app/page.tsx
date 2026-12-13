@@ -53,21 +53,21 @@ export default async function Home() {
                 <a
                   href="/products"
                   className="flex items-center justify-center h-[48px] px-7 rounded-btn font-bold text-sm transition-opacity hover:opacity-90"
-                  style={{ background: '#f2b866', color: '#183328' }}
+                  style={{ background: '#CCE1F2', color: '#1C334E' }}
                 >
                   공구 파트너 모집
                 </a>
                 <a
                   href="/groupbuy"
                   className="flex items-center justify-center h-[48px] px-7 rounded-btn font-bold text-sm transition-opacity hover:opacity-90"
-                  style={{ background: '#B9C99B', color: '#2d3a1e' }}
+                  style={{ background: '#F5A623', color: '#2D1905' }}
                 >
-                  공구중인 상품
+                  공구 꿀템 보기 🍯
                 </a>
                 <Link
                   href="/event"
                   className="flex items-center justify-center h-[48px] px-7 rounded-btn font-bold text-sm transition-opacity hover:opacity-90"
-                  style={{ background: '#F6D5C8', color: '#8B3A2A' }}
+                  style={{ background: '#F5D2C8', color: '#4A1B16' }}
                 >
                   공구 참여 혜택 ❤️
                 </Link>
