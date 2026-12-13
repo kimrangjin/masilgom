@@ -113,9 +113,9 @@ function GroupBuyCard({ product }: { product: Product }) {
           {/* 릴스 버튼 */}
           {product.reels_url && (
             isUpcoming ? (
-              <button onClick={() => setShowModal(true)} className="w-full flex items-center justify-center gap-2 text-sm font-bold py-3 rounded-btn border transition-opacity hover:opacity-80"
-                style={{ border: '1.5px solid #d1d5db', color: '#9ca3af', background: 'white' }}>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg>
+              <button onClick={() => setShowModal(true)} className="w-full flex items-center justify-center gap-2 text-sm font-bold py-3 rounded-btn text-white transition-opacity hover:opacity-80"
+                style={{ background: 'linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%)', opacity: 0.6 }}>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="white"/></svg>
                 인스타 릴스 보기
               </button>
             ) : (
