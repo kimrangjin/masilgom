@@ -114,16 +114,16 @@ function GroupBuyCard({ product }: { product: Product }) {
           {product.reels_url && (
             isUpcoming ? (
               <button onClick={() => setShowModal(true)} className="w-full flex items-center justify-center gap-2 text-sm font-bold py-3 rounded-btn text-white transition-opacity hover:opacity-80"
-                style={{ background: 'linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%)', opacity: 0.6 }}>
+                style={{ background: 'linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%)', opacity: 0.55 }}>
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="white"/></svg>
-                인스타 릴스 보기
+                공구 셀러 릴스 보기
               </button>
             ) : (
               <a href={product.reels_url} target="_blank" rel="noopener noreferrer"
                 className="flex items-center justify-center gap-2 text-sm font-bold py-3 rounded-btn text-white transition-opacity hover:opacity-90"
                 style={{ background: 'linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%)' }}>
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="white"/></svg>
-                인스타 릴스 보기
+                공구 셀러 릴스 보기
               </a>
             )
           )}
