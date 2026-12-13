@@ -83,14 +83,9 @@ function GroupBuyCard({ product }: { product: Product }) {
         </p>
 
         {keyTags.length > 0 && (
-          <div className="flex flex-wrap gap-1.5">
-            {keyTags.map((tag, i) => (
-              <span key={i} className="text-xs font-medium px-2.5 py-1 rounded-full"
-                style={{ background: '#f3f4f6', color: '#374151' }}>
-                {tag}
-              </span>
-            ))}
-          </div>
+          <p className="text-sm font-medium px-3 py-2.5 rounded-lg" style={{ background: '#111111', color: '#ffffff', wordBreak: 'keep-all' }}>
+            {keyTags.join(' ')}
+          </p>
         )}
 
         {/* 가격 */}
