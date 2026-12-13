@@ -59,7 +59,7 @@ function GroupBuyCard({ product }: { product: Product }) {
           {isUpcoming ? (
             <span className="text-xs font-bold px-3 py-1.5 rounded-full text-white flex items-center gap-1"
               style={{ background: '#f97316' }}>
-              ⏰ 곧 공구 예정
+              ⏰ 공구 예정
             </span>
           ) : (
             <span className="text-xs font-bold px-3 py-1.5 rounded-full text-white flex items-center gap-1"
