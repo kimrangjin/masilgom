@@ -125,9 +125,9 @@ function GroupBuyCard({ product }: { product: Product }) {
               </button>
             ) : (
               <a href={product.reels_url} target="_blank" rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 text-sm font-bold py-3 rounded-btn border transition-opacity hover:opacity-80"
-                style={{ border: '1.5px solid #f9a8d4', color: '#be185d', background: 'white' }}>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg>
+                className="flex items-center justify-center gap-2 text-sm font-bold py-3 rounded-btn text-white transition-opacity hover:opacity-90"
+                style={{ background: 'linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%)' }}>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="white"/></svg>
                 인스타 릴스 보기
               </a>
             )
