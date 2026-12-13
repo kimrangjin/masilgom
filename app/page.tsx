@@ -20,16 +20,13 @@ export default async function Home() {
   ])
 
   const [
-    { data: activeData },
     { data: influencerData },
     { data: closedGroupBuyData },
   ] = await Promise.all([
-    supabase.from('products').select('*').in('type', ['active_groupbuy', 'both']).not('status', 'in', '("closed","dropped")').order('sort_order', { ascending: true }),
     supabase.from('products').select('*').in('type', ['influencer_available', 'both']).not('status', 'in', '("closed","dropped")').order('sort_order', { ascending: true }),
     supabase.from('products').select('*').in('type', ['active_groupbuy', 'both']).eq('status', 'closed').order('sort_order', { ascending: true }),
   ])
 
-  const activeGroupBuys: Product[] = (activeData as Product[]) || []
   const influencerProducts: Product[] = [
     ...((influencerData as Product[]) || []),
     ...((closedGroupBuyData as Product[]) || []),
