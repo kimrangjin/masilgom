@@ -52,30 +52,30 @@ export default async function Home() {
               <div className="flex flex-col sm:flex-row gap-3 flex-wrap">
                 <a
                   href="/products"
-                  className="flex items-center justify-center h-[48px] px-7 rounded-btn font-bold text-sm transition-opacity hover:opacity-90"
-                  style={{ background: 'linear-gradient(90deg,#43e0d3,#3a86d4,#6c5ce7)', color: '#fff' }}
+                  className="flex items-center justify-center gap-2 h-[48px] px-7 rounded-full font-bold text-sm transition-opacity hover:opacity-90"
+                  style={{ background: 'rgba(255,255,255,0.12)', border: '1.5px solid rgba(255,255,255,0.3)', color: '#fff' }}
                 >
-                  공구 파트너 모집
+                  🤝 공구 파트너 모집
                 </a>
                 <a
                   href="/groupbuy"
-                  className="flex items-center justify-center h-[48px] px-7 rounded-btn font-bold text-sm transition-opacity hover:opacity-90"
-                  style={{ background: 'linear-gradient(90deg,#f9f047,#f5a623,#ff6348)', color: '#fff', boxShadow: '0 0 18px rgba(245,166,35,0.6)' }}
+                  className="flex items-center justify-center gap-2 h-[48px] px-7 rounded-full font-bold text-sm transition-opacity hover:opacity-90"
+                  style={{ background: 'linear-gradient(90deg,#f9d423,#f5a623)', color: '#fff', boxShadow: '0 0 20px rgba(245,166,35,0.65)' }}
                 >
-                  공구 꿀템 보기
+                  공구 꿀템 보기 🍯
                 </a>
                 <Link
                   href="/event"
-                  className="flex items-center justify-center h-[48px] px-7 rounded-btn font-bold text-sm transition-opacity hover:opacity-90"
-                  style={{ background: 'linear-gradient(90deg,#00F298,#05C46B)', color: '#fff' }}
+                  className="flex items-center justify-center gap-2 h-[48px] px-7 rounded-full font-bold text-sm transition-opacity hover:opacity-90"
+                  style={{ background: 'linear-gradient(90deg,#ff6fa8,#ff4d6d)', color: '#fff' }}
                 >
-                  공구 참여 혜택 <span style={{ filter: 'brightness(0) invert(1)' }}>❤️</span>
+                  공구 참여 혜택 ❤️
                 </Link>
                 <a
                   href={instaUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-2 h-[48px] px-7 rounded-btn font-bold text-sm transition-opacity hover:opacity-90"
+                  className="flex items-center justify-center gap-2 h-[48px] px-7 rounded-full font-bold text-sm transition-opacity hover:opacity-90"
                   style={{ background: 'linear-gradient(90deg,#f9ce34,#ee2a7b,#6228d7)', color: '#fff' }}
                 >
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="white">
