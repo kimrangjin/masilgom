@@ -60,7 +60,7 @@ export default async function Home() {
                 <a
                   href="/groupbuy"
                   className="flex items-center justify-center h-[48px] px-7 rounded-btn font-bold text-sm transition-opacity hover:opacity-90"
-                  style={{ background: '#F5A623', color: '#2D1905' }}
+                  style={{ background: '#F5A623', color: '#2D1905', boxShadow: '0 0 18px rgba(245,166,35,0.55)' }}
                 >
                   공구 꿀템 보기 🍯
                 </a>

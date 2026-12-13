@@ -26,7 +26,7 @@ export default function HomeProductTabs({ influencerProducts }: Props) {
             <Link
               href="/groupbuy"
               className="px-4 py-2 rounded-lg text-sm font-bold whitespace-nowrap transition-opacity hover:opacity-80"
-              style={{ background: '#F5A623', color: '#2D1905' }}
+              style={{ background: '#F5A623', color: '#2D1905', boxShadow: '0 0 14px rgba(245,166,35,0.5)' }}
             >
               공구 꿀템 보기 🍯
             </Link>
