@@ -24,24 +24,25 @@ export default async function GroupBuyPage() {
   const products: Product[] = (data as Product[]) || []
 
   return (
-    <div className="min-h-screen" style={{ background: '#faf8f4' }}>
+    <div>
       {/* 헤더 */}
-      <section style={{ background: '#183328' }} className="py-10">
+      <section className="py-10 md:py-14" style={{ background: '#1F3C88' }}>
         <div className="container-main">
-          <Link href="/" className="inline-flex items-center gap-1.5 text-sm font-medium mb-6 transition-opacity hover:opacity-70"
-            style={{ color: '#8aad9d' }}>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
-              <polyline points="15 18 9 12 15 6"/>
-            </svg>
-            홈으로
-          </Link>
-          <h1 className="text-3xl md:text-4xl font-bold text-white mb-2">공구중인 상품</h1>
-          <p className="text-sm" style={{ color: '#8aad9d' }}>마실곰이 직접 운영하는 공동구매 상품 목록입니다.</p>
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+              <p className="text-xs font-bold tracking-widest uppercase mb-2" style={{ color: '#B9C99B' }}>FOR SHOPPERS</p>
+              <div className="flex items-center gap-3 mb-2">
+                <h1 className="text-3xl md:text-4xl text-white">공구중인 상품</h1>
+                <span className="text-xs font-bold px-2.5 py-1 rounded-full" style={{ background: '#B9C99B', color: '#2d3a1e' }}>구매자 참여</span>
+              </div>
+              <p className="text-sm text-white opacity-80">마실곰이 직접 운영하는 공동구매 상품 목록입니다.</p>
+            </div>
+          </div>
         </div>
       </section>
 
       {/* 상품 목록 */}
-      <div className="container-main py-10">
+      <div className="container-main py-10 md:py-14 bg-white">
         {products.length === 0 ? (
           <div className="text-center py-20 rounded-2xl bg-white shadow-sm" style={{ color: '#8a9e96' }}>
             <p className="text-5xl mb-4">🛒</p>
