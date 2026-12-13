@@ -62,7 +62,7 @@ export default async function Home() {
                   className="flex items-center justify-center h-[48px] px-7 rounded-btn font-bold text-sm transition-opacity hover:opacity-90"
                   style={{ background: 'linear-gradient(90deg,#f9f047,#f5a623,#ff6348)', color: '#fff', boxShadow: '0 0 18px rgba(245,166,35,0.6)' }}
                 >
-                  공구 꿀템 보기 <span style={{ filter: 'brightness(0) invert(1)' }}>🍯</span>
+                  공구 꿀템 보기
                 </a>
                 <Link
                   href="/event"

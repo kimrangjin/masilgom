@@ -7,7 +7,7 @@ import { usePathname } from 'next/navigation'
 
 const NAV_LINKS = [
   { href: '/products', label: '공구 파트너 모집' },
-  { href: '/groupbuy', label: '공구 꿀템 보기 🍯' },
+  { href: '/groupbuy', label: '공구 꿀템 보기' },
   { href: '/about',    label: '마실곰 소개' },
   { href: '/propose',  label: '브랜드·제조사 제안' },
 ]

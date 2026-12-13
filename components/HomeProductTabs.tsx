@@ -29,7 +29,7 @@ export default function HomeProductTabs({ influencerProducts }: Props) {
               className="px-4 py-2 rounded-lg text-sm font-bold whitespace-nowrap transition-opacity hover:opacity-80"
               style={{ background: 'linear-gradient(90deg,#f9f047,#f5a623,#ff6348)', color: '#fff', boxShadow: '0 0 14px rgba(245,166,35,0.5)' }}
             >
-              공구 꿀템 보기 <span style={{ filter: 'brightness(0) invert(1)' }}>🍯</span>
+              공구 꿀템 보기
             </Link>
             <Link
               href="/event"
