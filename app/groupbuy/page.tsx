@@ -35,7 +35,7 @@ export default async function GroupBuyPage() {
                 <h1 className="text-3xl md:text-4xl text-white">공구중인 상품</h1>
                 <span className="text-xs font-bold px-2.5 py-1 rounded-full" style={{ background: '#B9C99B', color: '#2d3a1e' }}>구매자 참여</span>
               </div>
-              <p className="text-sm text-white opacity-80">마실곰이 직접 운영하는 공동구매 상품 목록입니다.</p>
+              <p className="text-sm text-white opacity-80">마실곰과 셀러가 협업하는 공동구매 상품 목록입니다.</p>
             </div>
           </div>
         </div>
