@@ -17,12 +17,13 @@ export default function HomeProductTabs({ influencerProducts }: Props) {
       <div className="container-main">
         <div className="flex flex-wrap items-center justify-between gap-3 mb-8">
           <div className="flex items-center gap-2 flex-wrap">
-            <div className="flex gap-1 p-1 rounded-xl" style={{ background: '#f3ede2' }}>
-              <span className="px-4 py-2 rounded-lg text-sm font-bold whitespace-nowrap"
-                style={{ background: 'linear-gradient(90deg,#43e0d3,#3a86d4,#6c5ce7)', color: '#fff' }}>
-                공구 파트너 모집
-              </span>
-            </div>
+            <Link
+              href="/products"
+              className="px-4 py-2 rounded-lg text-sm font-bold whitespace-nowrap transition-opacity hover:opacity-80"
+              style={{ background: 'linear-gradient(90deg,#43e0d3,#3a86d4,#6c5ce7)', color: '#fff' }}
+            >
+              공구 파트너 모집
+            </Link>
             <Link
               href="/groupbuy"
               className="px-4 py-2 rounded-lg text-sm font-bold whitespace-nowrap transition-opacity hover:opacity-80"
