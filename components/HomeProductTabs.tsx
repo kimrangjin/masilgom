@@ -34,7 +34,7 @@ export default function HomeProductTabs({ influencerProducts }: Props) {
             <Link
               href="/event"
               className="px-4 py-2 rounded-lg text-sm font-bold whitespace-nowrap transition-opacity hover:opacity-80"
-              style={{ background: 'linear-gradient(90deg,#ff9ff3,#ee2a7b,#c2255c)', color: '#fff' }}
+              style={{ background: 'linear-gradient(90deg,#00F298,#05C46B)', color: '#fff' }}
             >
               공구 참여 혜택 <span style={{ filter: 'brightness(0) invert(1)' }}>❤️</span>
             </Link>

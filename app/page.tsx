@@ -67,7 +67,7 @@ export default async function Home() {
                 <Link
                   href="/event"
                   className="flex items-center justify-center h-[48px] px-7 rounded-btn font-bold text-sm transition-opacity hover:opacity-90"
-                  style={{ background: 'linear-gradient(90deg,#ff9ff3,#ee2a7b,#c2255c)', color: '#fff' }}
+                  style={{ background: 'linear-gradient(90deg,#00F298,#05C46B)', color: '#fff' }}
                 >
                   공구 참여 혜택 <span style={{ filter: 'brightness(0) invert(1)' }}>❤️</span>
                 </Link>
