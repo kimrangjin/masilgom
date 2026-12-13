@@ -212,7 +212,7 @@ export default function HomeProductTabs({ activeGroupBuys, influencerProducts }:
                   onClick={() => setTab('groupbuy')}
                   className="px-4 py-2 rounded-lg text-sm font-bold transition-all whitespace-nowrap"
                   style={tab === 'groupbuy'
-                    ? { background: '#bae6fd', color: '#0c4a6e' }
+                    ? { background: '#B9C99B', color: '#2d3a1e' }
                     : { color: '#8a9e96' }}
                 >
                   공구중인 상품
@@ -223,7 +223,7 @@ export default function HomeProductTabs({ activeGroupBuys, influencerProducts }:
               <Link
                 href="/?tab=groupbuy"
                 className="px-4 py-2 rounded-lg text-sm font-bold whitespace-nowrap transition-opacity hover:opacity-80"
-                style={{ background: '#bae6fd', color: '#0c4a6e' }}
+                style={{ background: '#B9C99B', color: '#2d3a1e' }}
               >
                 공구중인 상품
               </Link>
