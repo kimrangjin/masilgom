@@ -1,207 +1,168 @@
+'use client'
+
+import { useState } from 'react'
 import Image from 'next/image'
-import { Product, SAMPLE_SUPPORT_LABELS, BRAND_SHIPPING_LABELS } from '@/lib/types'
-import { calcDiscount, formatPrice, calcDday } from '@/lib/utils'
+import { Product } from '@/lib/types'
+import { calcDiscount, formatPrice } from '@/lib/utils'
 
-interface Props {
-  product: Product
+function formatDateRange(start: string | null, end: string | null) {
+  const fmt = (d: string) => {
+    const dt = new Date(d)
+    return `${dt.getMonth() + 1}/${dt.getDate()}`
+  }
+  if (start && end) return `${fmt(start)} ~ ${fmt(end)}`
+  if (end) return `~ ${fmt(end)}`
+  if (start) return `${fmt(start)} ~`
+  return null
 }
 
-function formatOpenDate(startDate: string | null): string {
-  if (!startDate) return '오픈 예정'
-  const d = new Date(startDate)
-  return `${d.getMonth() + 1}월 ${d.getDate()}일 오픈 예정`
-}
-
-export default function GroupBuyCard({ product }: Props) {
+export default function GroupBuyCard({ product }: { product: Product }) {
   const discount = calcDiscount(product.store_price, product.group_price)
-  const dday = calcDday(product.end_date)
+  const dateRange = formatDateRange(product.start_date, product.end_date)
   const isUpcoming = product.status === 'upcoming'
-  const isLive = product.status === 'live'
+  const [showModal, setShowModal] = useState(false)
+
+  const keyTags = product.key_benefit
+    ? product.key_benefit.split(/[,/·\s]+/).map(s => s.trim()).filter(Boolean).slice(0, 4)
+    : []
 
   return (
     <div className="bg-white rounded-card shadow-card hover:shadow-card-hover transition-shadow overflow-hidden flex flex-col">
       {/* 이미지 */}
       <div className="relative aspect-square bg-cream">
         {product.image_url ? (
-          <Image
-            src={product.image_url}
-            alt={product.name}
-            fill
+          <Image src={product.image_url} alt={product.name} fill
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-            className="object-contain p-2"
-          />
+            className="object-cover" />
         ) : (
-          <div className="w-full h-full flex items-center justify-center" style={{color:'#c8b89a'}}>
-            <svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor" opacity="0.3">
-              <rect x="3" y="3" width="18" height="18" rx="2"/>
-            </svg>
+          <div className="w-full h-full flex items-center justify-center" style={{ color: '#c8b89a' }}>
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor" opacity="0.3"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
           </div>
         )}
-        {/* 공구 임박 예정 배지 (upcoming) */}
-        {isUpcoming && (
-          <span className="absolute top-3 right-3 text-xs font-bold px-2.5 py-1 rounded-full"
-            style={{background:'#f2b866', color:'#183328'}}>
-            🔔 공구 곧 임박
-          </span>
-        )}
-        {/* D-day 배지 (live) */}
-        {!isUpcoming && dday && dday !== '종료' && (
-          <span className="absolute top-3 right-3 text-xs font-bold px-2.5 py-1 rounded-full text-white"
-            style={{background: dday === 'D-day' ? '#ef4444' : '#183328'}}>
-            {dday}
-          </span>
-        )}
-        {/* 할인율 배지 */}
-        {discount !== null && (
+        {product.category && (
           <span className="absolute top-3 left-3 text-xs font-bold px-2.5 py-1 rounded-full"
-            style={{background:'#f2b866', color:'#183328'}}>
-            {discount}% OFF
+            style={{ background: 'rgba(255,255,255,0.92)', color: '#183328', backdropFilter: 'blur(4px)' }}>
+            {product.category}
           </span>
         )}
+        <div className="absolute top-3 right-3">
+          {isUpcoming ? (
+            <span className="text-xs font-bold px-3 py-1.5 rounded-full text-white flex items-center gap-1"
+              style={{ background: '#f97316' }}>
+              ⏰ 공구 예정
+            </span>
+          ) : (
+            <span className="text-xs font-bold px-3 py-1.5 rounded-full text-white flex items-center gap-1"
+              style={{ background: '#16a34a' }}>
+              ● 공구 진행 중
+            </span>
+          )}
+        </div>
       </div>
 
       {/* 콘텐츠 */}
-      <div className="p-5 flex flex-col flex-1">
-        {product.sales_record && (
-          <span className="inline-block text-xs font-bold px-2.5 py-1 rounded-full mb-1" style={{background:'#fff8ec', color:'#183328', border:'1px solid #eadcc2'}}>
-            #{product.sales_record}
-          </span>
-        )}
-        <p className="font-bold text-base leading-snug mb-1 line-clamp-2" style={{color:'#183328', wordBreak:'keep-all'}}>{product.name}</p>
-
-        {/* 서비스 태그 */}
-        {(product.sample_support || product.brand_handles_shipping || product.brand_handles_cs || product.free_shipping_threshold) && (
-          <div className="flex flex-wrap gap-1.5 mb-2">
-            {product.sample_support && (
-              <span className="text-xs font-bold px-2.5 py-1 rounded-full"
-                style={{
-                  background: product.sample_support === 'free' ? '#e8f5e9' : product.sample_support === 'paid' ? '#fff8ec' : '#e8f0ff',
-                  color: product.sample_support === 'free' ? '#1b5e20' : product.sample_support === 'paid' ? '#7c4a00' : '#1a237e',
-                  border: `1px solid ${product.sample_support === 'free' ? '#a5d6a7' : product.sample_support === 'paid' ? '#f2b866' : '#90caf9'}`
-                }}>
-                🎁 {SAMPLE_SUPPORT_LABELS[product.sample_support]}
-              </span>
-            )}
-            {product.brand_handles_shipping && (
-              <span className="text-xs font-bold px-2.5 py-1 rounded-full"
-                style={{
-                  background: product.brand_handles_shipping === 'free' ? '#e0f2f1' : '#fff3e0',
-                  color: product.brand_handles_shipping === 'free' ? '#004d40' : '#7c4a00',
-                  border: `1px solid ${product.brand_handles_shipping === 'free' ? '#80cbc4' : '#ffcc80'}`
-                }}>
-                🚚 {BRAND_SHIPPING_LABELS[product.brand_handles_shipping]}
-              </span>
-            )}
-            {product.brand_handles_cs && (
-              <span className="text-xs font-bold px-2.5 py-1 rounded-full"
-                style={{background:'#f3e5f5', color:'#4a148c', border:'1px solid #ce93d8'}}>
-                💬 CS 본사 전담
-              </span>
-            )}
-            {product.free_shipping_threshold && (
-              <span className="text-xs font-bold px-2.5 py-1 rounded-full"
-                style={{background:'#e0f7fa', color:'#006064', border:'1px solid #80deea'}}>
-                🚚 {formatPrice(product.free_shipping_threshold)} 이상 무료배송
-              </span>
-            )}
-          </div>
+      <div className="p-5 flex flex-col flex-1 gap-3">
+        {dateRange && (
+          <p className="text-xs font-medium flex items-center gap-1" style={{ color: '#6b7280' }}>
+            📅 공구 기간 {dateRange}
+          </p>
         )}
 
-        {product.promo_text && (
-          <p className="text-sm font-semibold mb-1" style={{color:'#183328', wordBreak:'keep-all'}}>{product.promo_text}</p>
-        )}
-        {product.key_benefit && (
-          <p className="text-sm mb-3 rounded-lg px-3 py-2.5 leading-relaxed font-medium line-clamp-3" style={{background:'#111111', color:'#ffffff', wordBreak:'keep-all'}}>{product.key_benefit}</p>
+        <p className="font-bold text-base leading-snug line-clamp-2" style={{ color: '#111827', wordBreak: 'keep-all' }}>
+          {product.name}
+        </p>
+
+        {keyTags.length > 0 && (
+          <p className="text-sm font-medium px-3 py-2.5 rounded-lg" style={{ background: '#111111', color: '#ffffff', wordBreak: 'keep-all' }}>
+            {keyTags.join(' ')}
+          </p>
         )}
 
         {/* 가격 */}
-        <div className="mt-auto">
+        <div className="flex flex-col gap-1 mt-1">
+          {discount !== null && (
+            <span className="text-xs font-bold px-2.5 py-1 rounded-full self-start"
+              style={{ background: '#fee2e2', color: '#dc2626' }}>
+              {discount}% 할인
+            </span>
+          )}
           {product.store_price && (
-            <p className="text-base line-through mb-0.5" style={{color:'#8a9e96'}}>
+            <p className="text-sm line-through" style={{ color: '#9ca3af' }}>
               스토어가 {formatPrice(product.store_price)}
             </p>
           )}
-          {product.options && product.options.length > 0 ? (
-            <div className="flex flex-col gap-1 mb-3">
-              {product.options.map((opt, i) => {
-                const optDiscount = opt.store_price ? Math.round((1 - opt.price / opt.store_price) * 100) : null
-                return (
-                  <div key={i} className="rounded-lg px-3 py-2" style={{background:'#f9f7f0'}}>
-                    <div className="flex items-center justify-between">
-                      <span className="text-sm font-medium" style={{color:'#4d5f55'}}>{opt.name || `옵션 ${i + 1}`}</span>
-                      <div className="flex items-center gap-1.5">
-                        {optDiscount !== null && optDiscount > 0 && (
-                          <span className="text-xs font-bold px-1.5 py-0.5 rounded-full" style={{background:'#fee3e3', color:'#c0392b'}}>{optDiscount}%</span>
-                        )}
-                        <span className="text-base font-bold" style={{color:'#183328'}}>{formatPrice(opt.price)}</span>
-                      </div>
-                    </div>
-                    {opt.store_price && (
-                      <p className="text-xs line-through mt-0.5" style={{color:'#b0b8b4'}}>정상가 {formatPrice(opt.store_price)}</p>
-                    )}
-                  </div>
-                )
-              })}
-            </div>
-          ) : (
-            <div className="flex items-center gap-2 flex-wrap mb-3">
-              {product.group_price && (
-                <p className="text-xl md:text-2xl font-bold" style={{color:'#183328'}}>
-                  공구가 {formatPrice(product.group_price)}
-                </p>
-              )}
-              {discount !== null && (
-                <span className="text-sm font-bold px-2.5 py-0.5 rounded-full" style={{background:'#fee3e3', color:'#c0392b'}}>
-                  {discount}% 할인
-                </span>
-              )}
-            </div>
+          {product.group_price && (
+            <p className="text-xl font-bold" style={{ color: '#111827' }}>
+              공구가 {formatPrice(product.group_price)}
+            </p>
+          )}
+        </div>
+
+        {/* 버튼 */}
+        <div className="mt-auto flex flex-col gap-2 pt-1">
+          {product.reels_url && (
+            isUpcoming ? (
+              <button onClick={() => setShowModal(true)} className="w-full flex items-center justify-center gap-2 text-sm font-bold py-3 rounded-btn text-white transition-opacity hover:opacity-80"
+                style={{ background: 'linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%)', opacity: 0.55 }}>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="white"/></svg>
+                공구 셀러 릴스 보기
+              </button>
+            ) : (
+              <a href={product.reels_url} target="_blank" rel="noopener noreferrer"
+                className="flex items-center justify-center gap-2 text-sm font-bold py-3 rounded-btn text-white transition-opacity hover:opacity-90"
+                style={{ background: 'linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%)' }}>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="white"/></svg>
+                공구 셀러 릴스 보기
+              </a>
+            )
           )}
 
-          {/* 네이버 스토어 상세내역 */}
-          {product.sale_url && (
-            <a
-              href={product.sale_url}
-              target='_blank'
-              rel='noopener noreferrer'
-              className='flex items-center justify-center gap-1.5 text-sm font-bold py-2.5 rounded-btn text-white transition-opacity hover:opacity-90'
-              style={{background:'linear-gradient(135deg, #03C75A 0%, #2DB400 100%)'}}
-            >
-              <span className='inline-flex items-center justify-center w-4 h-4 rounded-sm text-xs font-black' style={{background:'white', color:'#03C75A', fontSize:'10px', lineHeight:1}}>N</span>
-              네이버 스토어 상세내역
-            </a>
+          {product.payment_url && (
+            isUpcoming ? (
+              <button onClick={() => setShowModal(true)} className="w-full flex items-center justify-center gap-2 text-sm font-bold py-3.5 rounded-btn text-white transition-opacity hover:opacity-80"
+                style={{ background: '#374151' }}>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+                </svg>
+                구매하기
+              </button>
+            ) : (
+              <a href={product.payment_url} target="_blank" rel="noopener noreferrer"
+                className="flex items-center justify-center gap-2 text-sm font-bold py-3.5 rounded-btn text-white transition-all hover:brightness-110"
+                style={{ background: '#111827', boxShadow: '0 2px 10px rgba(0,0,0,0.22)', letterSpacing: '0.02em' }}>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+                </svg>
+                구매하기
+              </a>
+            )
           )}
-          {/* 버튼: live면 구매 링크, upcoming이면 오픈 예정 */}
-          {isLive && product.payment_url ? (
-            <a
-              href={product.payment_url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="block text-center text-sm font-bold py-2.5 rounded-btn text-white transition-opacity hover:opacity-90"
-              style={{background:'#183328'}}
-            >
-              공구가로 구매하기
-            </a>
-          ) : isUpcoming ? (
-            <div
-              className="block text-center text-sm font-bold py-2.5 rounded-btn"
-              style={{background:'#f3ede2', color:'#8a9e96', cursor:'default'}}
-            >
-              {formatOpenDate(product.start_date)}
-            </div>
-          ) : product.payment_url ? (
-            <a
-              href={product.payment_url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="block text-center text-sm font-bold py-2.5 rounded-btn text-white transition-opacity hover:opacity-90"
-              style={{background:'#183328'}}
-            >
-              공구가로 구매하기
-            </a>
-          ) : null}
         </div>
       </div>
+
+      {showModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4"
+          style={{ background: 'rgba(0,0,0,0.5)' }}
+          onClick={() => setShowModal(false)}>
+          <div className="bg-white rounded-2xl p-7 max-w-sm w-full shadow-xl"
+            onClick={(e) => e.stopPropagation()}>
+            <div className="text-center mb-5">
+              <div className="text-4xl mb-3">🗓️</div>
+              <h3 className="text-lg font-bold mb-2" style={{ color: '#183328' }}>아직 공구 오픈 전이에요!</h3>
+              <p className="text-sm leading-relaxed" style={{ color: '#4d5f55' }}>
+                {dateRange
+                  ? <>공구 기간 <strong style={{ color: '#183328' }}>{dateRange}</strong> 에<br />릴스 보기 및 구매가 가능합니다.</>
+                  : '공구 오픈 일정을 기다려 주세요!'}
+              </p>
+            </div>
+            <button onClick={() => setShowModal(false)}
+              className="w-full text-sm font-bold py-2.5 rounded-btn transition-opacity hover:opacity-80"
+              style={{ background: '#f3ede2', color: '#4d5f55' }}>
+              확인
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   )
 }

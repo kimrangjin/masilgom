@@ -61,7 +61,7 @@ export default async function Home() {
                   공구 파트너 모집
                 </a>
                 <a
-                  href="/?tab=groupbuy"
+                  href="/groupbuy"
                   className="flex items-center justify-center h-[48px] px-7 rounded-btn font-bold text-sm transition-opacity hover:opacity-90"
                   style={{ background: '#B9C99B', color: '#2d3a1e' }}
                 >
@@ -112,7 +112,6 @@ export default async function Home() {
 
       {/* 상품 탭 */}
       <HomeProductTabs
-        activeGroupBuys={activeGroupBuys}
         influencerProducts={influencerProducts}
         kakaoUrl={kakaoUrl}
       />
