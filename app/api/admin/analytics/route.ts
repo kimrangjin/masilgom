@@ -42,10 +42,11 @@ export async function GET(req: NextRequest) {
     const pageMap: Record<string, number> = {}
 
     for (const row of data ?? []) {
-      // UTC → KST 변환 후 날짜 집계
-      const kst = new Date(new Date(row.created_at).getTime() + 9 * 60 * 60 * 1000)
-      const date = kst.toISOString().slice(0, 10)
-      dailyMap[date] = (dailyMap[date] ?? 0) + 1
+      // created_at은 항상 UTC ISO 문자열. 명시적으로 'Z' suffix 붙여 UTC로 강제 파싱
+      const raw = row.created_at.replace(' ', 'T').replace(/([+-]\d{2}:?\d{2}|Z)$/, '') + 'Z'
+      const utcMs = new Date(raw).getTime()
+      const kstDate = new Date(utcMs + 9 * 60 * 60 * 1000).toISOString().slice(0, 10)
+      dailyMap[kstDate] = (dailyMap[kstDate] ?? 0) + 1
       pageMap[row.path] = (pageMap[row.path] ?? 0) + 1
     }
 
