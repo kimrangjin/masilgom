@@ -4,6 +4,8 @@ import Link from 'next/link'
 import { Product } from '@/lib/types'
 import InfluencerProductCard from '@/components/InfluencerProductCard'
 
+
+
 const DM_URL = 'https://ig.me/m/masilgom_market'
 
 interface Props {
@@ -56,11 +58,37 @@ export default function HomeProductTabs({ influencerProducts }: Props) {
             <p className="text-base mb-1">등록된 상품이 없습니다.</p>
             <p className="text-sm">인스타그램 DM으로 문의해 주세요.</p>
           </div>
-        ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {influencerProducts.map(p => <InfluencerProductCard key={p.id} product={p} dmUrl={DM_URL} />)}
-          </div>
-        )}
+        ) : (() => {
+          const grouped: Record<string, Product[]> = {}
+          for (const p of influencerProducts) {
+            const cat = p.category || '기타'
+            ;(grouped[cat] ??= []).push(p)
+          }
+          const categories = Object.keys(grouped)
+          if (categories.length <= 1) {
+            return (
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                {influencerProducts.map(p => <InfluencerProductCard key={p.id} product={p} dmUrl={DM_URL} />)}
+              </div>
+            )
+          }
+          return (
+            <div className="flex flex-col gap-10">
+              {categories.map(cat => (
+                <div key={cat}>
+                  <div className="flex items-center gap-3 mb-5">
+                    <h3 className="font-bold text-base whitespace-nowrap" style={{ color: '#183328' }}>{cat}</h3>
+                    <div className="flex-1 h-px" style={{ background: '#eadcc2' }} />
+                    <span className="text-xs" style={{ color: '#8a9e96' }}>{grouped[cat].length}개</span>
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                    {grouped[cat].map(p => <InfluencerProductCard key={p.id} product={p} dmUrl={DM_URL} />)}
+                  </div>
+                </div>
+              ))}
+            </div>
+          )
+        })()}
       </div>
     </section>
   )

@@ -2,7 +2,6 @@ import { Metadata } from 'next'
 import { createClient } from '@/lib/supabase/server'
 import { Product } from '@/lib/types'
 import InfluencerProductCard from '@/components/InfluencerProductCard'
-import Pagination from '@/components/Pagination'
 
 export const revalidate = 0
 
@@ -12,26 +11,16 @@ export const metadata: Metadata = {
 }
 
 const DM_URL = 'https://ig.me/m/masilgom_market'
-const PER_PAGE = 9
 
-export default async function ProductsPage({
-  searchParams,
-}: {
-  searchParams: { page?: string }
-}) {
-  const page = Math.max(1, Number(searchParams.page ?? 1))
-  const from = (page - 1) * PER_PAGE
-  const to = from + PER_PAGE - 1
-
+export default async function ProductsPage() {
   const supabase = createClient()
 
-  const { data: influencerData, count: influencerCount } = await supabase
+  const { data: influencerData } = await supabase
     .from('products')
-    .select('*', { count: 'exact' })
+    .select('*')
     .eq('type', 'influencer_available')
     .not('status', 'in', '("closed","dropped")')
     .order('sort_order', { ascending: true })
-    .range(from, to)
 
   const { data: closedGroupBuyData } = await supabase
     .from('products')
@@ -45,7 +34,12 @@ export default async function ProductsPage({
     ...((closedGroupBuyData as Product[]) || []),
   ]
 
-  const totalPages = Math.ceil((influencerCount ?? 0) / PER_PAGE)
+  const grouped: Record<string, Product[]> = {}
+  for (const p of products) {
+    const cat = p.category || '기타'
+    ;(grouped[cat] ??= []).push(p)
+  }
+  const categories = Object.keys(grouped)
 
   return (
     <div>
@@ -73,15 +67,29 @@ export default async function ProductsPage({
               <p className="text-lg mb-2">등록된 상품이 없습니다.</p>
               <p className="text-sm">인스타그램 DM으로 문의해 주세요.</p>
             </div>
+          ) : categories.length <= 1 ? (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              {products.map((product) => (
+                <InfluencerProductCard key={product.id} product={product} dmUrl={DM_URL} />
+              ))}
+            </div>
           ) : (
-            <>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-                {products.map((product) => (
-                  <InfluencerProductCard key={product.id} product={product} dmUrl={DM_URL} />
-                ))}
-              </div>
-              <Pagination currentPage={page} totalPages={totalPages} basePath="/products" />
-            </>
+            <div className="flex flex-col gap-12">
+              {categories.map(cat => (
+                <div key={cat}>
+                  <div className="flex items-center gap-3 mb-5">
+                    <h2 className="font-bold text-lg whitespace-nowrap" style={{color:'#183328'}}>{cat}</h2>
+                    <div className="flex-1 h-px" style={{background:'#eadcc2'}} />
+                    <span className="text-sm" style={{color:'#8a9e96'}}>{grouped[cat].length}개</span>
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                    {grouped[cat].map(p => (
+                      <InfluencerProductCard key={p.id} product={p} dmUrl={DM_URL} />
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
           )}
         </div>
       </section>
