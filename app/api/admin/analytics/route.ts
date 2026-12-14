@@ -11,15 +11,29 @@ export async function GET(req: NextRequest) {
     }
 
     const supabase = createClient()
-    const days = Number(req.nextUrl.searchParams.get('days') ?? '14')
+    const startParam = req.nextUrl.searchParams.get('start')
+    const endParam = req.nextUrl.searchParams.get('end')
 
-    const since = new Date()
-    since.setDate(since.getDate() - days)
+    let sinceISO: string
+    let untilISO: string
+
+    if (startParam && endParam) {
+      // KST 날짜 범위를 UTC ISO로 변환 (KST = UTC+9)
+      sinceISO = new Date(`${startParam}T00:00:00+09:00`).toISOString()
+      untilISO = new Date(`${endParam}T23:59:59+09:00`).toISOString()
+    } else {
+      const days = Number(req.nextUrl.searchParams.get('days') ?? '14')
+      const since = new Date()
+      since.setDate(since.getDate() - days)
+      sinceISO = since.toISOString()
+      untilISO = new Date().toISOString()
+    }
 
     const { data, error } = await supabase
       .from('page_views')
       .select('path, created_at')
-      .gte('created_at', since.toISOString())
+      .gte('created_at', sinceISO)
+      .lte('created_at', untilISO)
       .order('created_at', { ascending: true })
 
     if (error) return NextResponse.json({ error: error.message }, { status: 500 })
@@ -28,7 +42,9 @@ export async function GET(req: NextRequest) {
     const pageMap: Record<string, number> = {}
 
     for (const row of data ?? []) {
-      const date = row.created_at.slice(0, 10)
+      // UTC → KST 변환 후 날짜 집계
+      const kst = new Date(new Date(row.created_at).getTime() + 9 * 60 * 60 * 1000)
+      const date = kst.toISOString().slice(0, 10)
       dailyMap[date] = (dailyMap[date] ?? 0) + 1
       pageMap[row.path] = (pageMap[row.path] ?? 0) + 1
     }
