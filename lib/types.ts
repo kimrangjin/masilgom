@@ -88,6 +88,7 @@ export interface Product {
   brand_handles_shipping: BrandShipping | null
   brand_handles_cs: boolean
   free_shipping_threshold: number | null
+  brand: string | null
 }
 
 export interface ProductRequest {

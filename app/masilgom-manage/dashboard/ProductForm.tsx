@@ -47,6 +47,7 @@ export default function ProductForm({ onSuccess, editProduct, onCancelEdit }: Pr
   const [brandHandlesShipping, setBrandHandlesShipping] = useState<BrandShipping | ''>('')
   const [brandHandlesCs, setBrandHandlesCs] = useState(false)
   const [freeShippingThreshold, setFreeShippingThreshold] = useState('')
+  const [brand, setBrand] = useState('')
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState('')
 
@@ -86,6 +87,7 @@ export default function ProductForm({ onSuccess, editProduct, onCancelEdit }: Pr
       setBrandHandlesShipping(editProduct.brand_handles_shipping || '')
       setBrandHandlesCs(editProduct.brand_handles_cs || false)
       setFreeShippingThreshold(editProduct.free_shipping_threshold?.toString() || '')
+      setBrand(editProduct.brand || '')
     } else {
       setType('influencer_available')
       setName(''); setSlug(''); setSummary(''); setCategory(''); setKeyBenefit('')
@@ -96,7 +98,7 @@ export default function ProductForm({ onSuccess, editProduct, onCancelEdit }: Pr
       setShippingFee(''); setShippingSchedule(''); setExchangePolicy('')
       setCsContact(''); setProductInfo(''); setSellerInfo(''); setSalesRecord('')
       setSampleSupport(''); setBrandHandlesShipping(''); setBrandHandlesCs(false)
-      setFreeShippingThreshold('')
+      setFreeShippingThreshold(''); setBrand('')
     }
     setError('')
   }, [editProduct])
@@ -161,6 +163,7 @@ export default function ProductForm({ onSuccess, editProduct, onCancelEdit }: Pr
         brand_handles_shipping: brandHandlesShipping || null,
         brand_handles_cs: brandHandlesCs,
         free_shipping_threshold: freeShippingThreshold ? Number(freeShippingThreshold) : null,
+        brand: brand || null,
         payment_url: paymentUrl || null,
         reels_url: reelsUrl || null,
         sale_url: saleUrl || null,
@@ -263,6 +266,13 @@ export default function ProductForm({ onSuccess, editProduct, onCancelEdit }: Pr
         <div>
           <label className="block text-sm font-medium mb-1.5" style={{color:'#183328'}}>카테고리</label>
           <input type="text" value={category} onChange={(e) => setCategory(e.target.value)} placeholder="예: 오일, 김, 참깨" className={cls} style={st} maxLength={6} />
+        </div>
+        <div>
+          <label className="block text-sm font-medium mb-1.5" style={{color:'#183328'}}>
+            브랜드명
+            <span className="ml-2 text-xs font-normal" style={{color:'#8a9e96'}}>같은 브랜드 2개↑ → 라인업으로 묶음 표시</span>
+          </label>
+          <input type="text" value={brand} onChange={(e) => setBrand(e.target.value)} placeholder="예: 클렌하임" className={cls} style={st} />
         </div>
         <div>
           <label className="block text-sm font-medium mb-1.5" style={{color:'#183328'}}>
