@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { Product } from '@/lib/types'
 import InfluencerProductCard from '@/components/InfluencerProductCard'
+import BrandLineupSection from '@/components/BrandLineupSection'
 import { getCategoryGroup, sortedGroups } from '@/lib/category-groups'
 
 const DM_URL = 'https://ig.me/m/masilgom_market'
@@ -13,8 +14,29 @@ interface Props {
 }
 
 export default function HomeProductTabs({ influencerProducts }: Props) {
-  const grouped: Record<string, Product[]> = {}
+  // 브랜드 라인업 분리
+  const brandMap: Record<string, Product[]> = {}
+  const regularProducts: Product[] = []
+
   for (const p of influencerProducts) {
+    if (p.brand) {
+      ;(brandMap[p.brand] ??= []).push(p)
+    } else {
+      regularProducts.push(p)
+    }
+  }
+
+  const lineupBrands: string[] = []
+  for (const brand of Object.keys(brandMap)) {
+    if (brandMap[brand].length >= 2) {
+      lineupBrands.push(brand)
+    } else {
+      regularProducts.push(...brandMap[brand])
+    }
+  }
+
+  const grouped: Record<string, Product[]> = {}
+  for (const p of regularProducts) {
     const g = getCategoryGroup(p.category)
     ;(grouped[g] ??= []).push(p)
   }
@@ -48,24 +70,41 @@ export default function HomeProductTabs({ influencerProducts }: Props) {
             <p className="text-base mb-1">등록된 상품이 없습니다.</p>
             <p className="text-sm">인스타그램 DM으로 문의해 주세요.</p>
           </div>
-        ) : groups.length <= 1 ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {influencerProducts.map(p => <InfluencerProductCard key={p.id} product={p} dmUrl={DM_URL} />)}
-          </div>
         ) : (
           <div className="flex flex-col gap-8">
-            {groups.map(g => (
-              <div key={g}>
-                <div className="flex items-center gap-3 mb-4">
-                  <h3 className="font-bold text-sm whitespace-nowrap" style={{ color: '#183328' }}>{g}</h3>
-                  <div className="flex-1 h-px" style={{ background: '#eadcc2' }} />
-                  <span className="text-xs" style={{ color: '#8a9e96' }}>{grouped[g].length}개</span>
-                </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                  {grouped[g].map(p => <InfluencerProductCard key={p.id} product={p} dmUrl={DM_URL} />)}
-                </div>
-              </div>
+            {/* 브랜드 라인업 섹션 */}
+            {lineupBrands.map(brand => (
+              <BrandLineupSection
+                key={brand}
+                brand={brand}
+                products={brandMap[brand]}
+                dmUrl={DM_URL}
+              />
             ))}
+
+            {/* 일반 카드 */}
+            {regularProducts.length > 0 && (
+              groups.length <= 1 ? (
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                  {regularProducts.map(p => <InfluencerProductCard key={p.id} product={p} dmUrl={DM_URL} />)}
+                </div>
+              ) : (
+                <div className="flex flex-col gap-8">
+                  {groups.map(g => (
+                    <div key={g}>
+                      <div className="flex items-center gap-3 mb-4">
+                        <h3 className="font-bold text-sm whitespace-nowrap" style={{ color: '#183328' }}>{g}</h3>
+                        <div className="flex-1 h-px" style={{ background: '#eadcc2' }} />
+                        <span className="text-xs" style={{ color: '#8a9e96' }}>{grouped[g].length}개</span>
+                      </div>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                        {grouped[g].map(p => <InfluencerProductCard key={p.id} product={p} dmUrl={DM_URL} />)}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )
+            )}
           </div>
         )}
       </div>
